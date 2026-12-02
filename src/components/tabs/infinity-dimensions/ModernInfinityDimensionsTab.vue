@@ -32,6 +32,10 @@ export default {
     };
   },
   computed: {
+    ec8PurchasesText() {
+      return this.t("infdim.ec8PurchasesLeft", "You have {0} left within Eternity Challenge 8.",
+        quantifyInt("purchase", this.EC8PurchasesLeft), formatInt(this.EC8PurchasesLeft));
+    },
     tesseractCountString() {
       const extra = this.extraTesseracts > 0 ? ` + ${format(this.extraTesseracts, 2, 2)}` : "";
       return `${formatInt(this.boughtTesseracts)}${extra}`;
@@ -49,7 +53,9 @@ export default {
         this.dimMultiplier.copyFrom(this.infinityPower.pow(this.conversionRate).max(1));
       }
       this.powerPerSecond.copyFrom(InfinityDimension(1).productionPerSecond);
-      this.incomeType = EternityChallenge(7).isRunning ? "Seventh Dimensions" : "Infinity Power";
+      this.incomeType = EternityChallenge(7).isRunning
+        ? this.t("infdim.income.seventhDimensions", "Seventh Dimensions")
+        : this.t("infdim.income.infinityPower", "Infinity Power");
       this.isEC8Running = EternityChallenge(8).isRunning;
       if (this.isEC8Running) {
         this.EC8PurchasesLeft = player.eterc8ids;
@@ -86,34 +92,34 @@ export default {
         class="o-primary-btn--subtab-option"
         @click="maxAll"
       >
-        Max all
+        {{ t("infdim.maxAll", "Max all") }}
       </PrimaryButton>
       <PrimaryButton
         v-if="isAnyAutobuyerUnlocked && !isEC8Running"
         class="o-primary-btn--subtab-option"
         @click="toggleAllAutobuyers"
       >
-        Toggle all autobuyers
+        {{ t("infdim.toggleAllAutobuyers", "Toggle all autobuyers") }}
       </PrimaryButton>
     </div>
     <div>
       <p>
-        You have
+        {{ t("infdim.youHave", "You have") }}
         <span class="c-infinity-dim-description__accent">{{ format(infinityPower, 2, 1) }}</span>
-        Infinity Power,
+        {{ t("infdim.infinityPowerComma", "Infinity Power,") }}
         <br>
         <span v-if="!isEC9Running">
-          increased by
+          {{ t("infdim.increasedBy", "increased by") }}
           <span class="c-infinity-dim-description__accent">{{ formatPow(conversionRate, 2, 3) }}</span>
         </span>
         <span v-else>
-          translated
+          {{ t("infdim.translated", "translated") }}
         </span>
-        to a
+        {{ t("infdim.toA", "to a") }}
         <span class="c-infinity-dim-description__accent">{{ formatX(dimMultiplier, 2, 1) }}</span>
-        multiplier on all
-        <span v-if="!isEC9Running">Antimatter Dimensions.</span>
-        <span v-else>Time Dimensions due to Eternity Challenge 9.</span>
+        {{ t("infdim.multiplierOnAll", "multiplier on all") }}
+        <span v-if="!isEC9Running">{{ t("infdim.antimatterDimensions", "Antimatter Dimensions.") }}</span>
+        <span v-else>{{ t("infdim.timeDimensionsEC9", "Time Dimensions due to Eternity Challenge 9.") }}</span>
       </p>
     </div>
     <div
@@ -129,25 +135,34 @@ export default {
         @click="buyTesseract"
       >
         <p>
-          Buy a Tesseract ({{ tesseractCountString }})
+          {{ t("infdim.buyTesseract", "Buy a Tesseract ({0})", tesseractCountString) }}
         </p>
-        <p>Increase dimension caps by {{ format(nextDimCapIncrease, 2) }}</p>
-        <p><b>Costs: {{ format(tesseractCost) }} IP</b></p>
+        <p>
+          {{ t("infdim.tesseractCapIncreaseShort", "Increase dimension caps by {0}",
+               format(nextDimCapIncrease, 2)) }}
+        </p>
+        <p><b>{{ t("infdim.tesseractCost", "Costs: {0} IP", format(tesseractCost)) }}</b></p>
       </button>
     </div>
     <div v-if="isEnslavedRunning">
-      All Infinity Dimensions are limited to a single purchase.
+      {{ t("infdim.enslavedSinglePurchase", "All Infinity Dimensions are limited to a single purchase.") }}
     </div>
     <div v-else>
-      All Infinity Dimensions except for the 8th are limited to a maximum of {{ format(totalDimCap, 2) }}
-      purchases each.
+      {{
+        t("infdim.dimCapNote",
+          "All Infinity Dimensions except for the 8th are limited to a maximum of {0} purchases each.",
+          format(totalDimCap, 2))
+      }}
     </div>
-    <div>You are getting {{ format(powerPerSecond, 2, 0) }} {{ incomeType }} per second.</div>
+    <div>
+      {{ t("infdim.gettingPerSecond", "You are getting {0} {1} per second.",
+           format(powerPerSecond, 2, 0), incomeType) }}
+    </div>
     <b
       v-if="isEC8Running"
       class="l-infinity-dim-tab__ec8-purchases"
     >
-      You have {{ quantifyInt("purchase", EC8PurchasesLeft) }} left within Eternity Challenge 8.
+      {{ ec8PurchasesText }}
     </b>
     <div class="l-dimensions-container">
       <InfinityDimensionRow
@@ -157,7 +172,7 @@ export default {
       />
     </div>
     <div v-if="showLockedDimCostNote">
-      Hold shift to see the Infinity Point cost for locked Infinity Dimensions.
+      {{ t("infdim.shiftCostNote", "Hold shift to see the Infinity Point cost for locked Infinity Dimensions.") }}
     </div>
   </div>
 </template>

@@ -111,34 +111,30 @@ export default {
   >
     <!-- Cannot Crunch -->
     <template v-if="!canCrunch">
-      Reach {{ format(infinityGoal, 2, 2) }}
-      <br>
-      antimatter
+      {{ t("header.reachAM", "Reach {0} antimatter", format(infinityGoal, 2, 2)) }}
     </template>
 
     <!-- Can Crunch in challenge -->
     <template v-else-if="inAntimatterChallenge">
-      Big Crunch to
-      <br>
-      complete the challenge
+      {{ t("header.crunchForChallenge", "Big Crunch to complete the challenge") }}
     </template>
 
     <!-- Can Crunch -->
     <template v-else>
       <div v-if="!showIPRate" />
       <b>
-        Big Crunch for
+        {{ t("header.bigCrunchForPrefix", "Big Crunch for") }}
         <span :style="amountStyle">{{ format(gainedIP, 2) }}</span>
         <span v-if="showIPRate"> IP</span>
-        <span v-else> Infinity {{ pluralize("Point", gainedIP) }}</span>
+        <span v-else> {{ t("header.infinityPoints", "Infinity Points") }}</span>
       </b>
       <template v-if="showIPRate">
         <br>
-        Current: {{ format(currentIPRate, 2) }} IP/min
+        {{ t("header.currentIPRate", "Current: {0} IP/min", format(currentIPRate, 2)) }}
         <br>
-        Peak: {{ format(peakIPRate, 2) }} IP/min
+        {{ t("header.peakIPRate", "Peak: {0} IP/min", format(peakIPRate, 2)) }}
         <br>
-        at {{ format(peakIPRateVal, 2) }} IP
+        {{ t("header.atIP", "at {0} IP", format(peakIPRateVal, 2)) }}
       </template>
       <div v-else />
     </template>
@@ -151,7 +147,7 @@ export default {
     @click="switchToInfinity"
   >
     <b>
-      You have enough Infinity Points to buy a Tesseract
+      {{ t("header.tesseractAffordable", "You have enough Infinity Points to buy a Tesseract") }}
     </b>
   </button>
 </template>

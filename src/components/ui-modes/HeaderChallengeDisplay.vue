@@ -1,4 +1,6 @@
 <script>
+import { t, tr } from "@/core/i18n";
+
 import FailableEcText from "./FailableEcText";
 import PrimaryButton from "@/components/PrimaryButton";
 
@@ -24,7 +26,7 @@ export default {
       // won't trigger display update if we, say, switch from one challenge to another
       function celestialReality(celestial, name, tab) {
         return {
-          name: () => `${name} Reality`,
+          name: () => t(`header.reality.${tab}`, `${name} Reality`),
           isActive: token => token,
           activityToken: () => celestial.isRunning,
           tabName: () => tab,
@@ -38,22 +40,22 @@ export default {
         celestialReality(Ra, "Ra's", "ra"),
         celestialReality(Laitela, "Lai'tela's", "laitela"),
         {
-          name: () => "Time Dilation",
+          name: () => t("header.timeDilation", "Time Dilation"),
           isActive: token => token,
           activityToken: () => player.dilation.active
         },
         {
-          name: token => `Eternity Challenge ${token}`,
+          name: token => t("header.eternityChallenge", "Eternity Challenge {0}", token),
           isActive: token => token > 0,
           activityToken: () => player.challenge.eternity.current
         },
         {
-          name: token => `Infinity Challenge ${token}`,
+          name: token => t("header.infinityChallenge", "Infinity Challenge {0}", token),
           isActive: token => token > 0,
           activityToken: () => player.challenge.infinity.current
         },
         {
-          name: token => `${NormalChallenge(token).config.name} Challenge`,
+          name: token => t("header.normalChallenge", "{0} Challenge", tr(NormalChallenge(token).config.name)),
           isActive: token => token > 0,
           activityToken: () => player.challenge.normal.current
         },
@@ -91,11 +93,12 @@ export default {
     },
     challengeDisplay() {
       if (this.inPelle && this.activeChallengeNames.length > 0) {
-        return `${this.activeChallengeNames.join(" + ")} in a Doomed Reality. Good luck.`;
+        return this.t("header.inDoomedRealityWith",
+          "{0} in a Doomed Reality. Good luck.", this.activeChallengeNames.join(" + "));
       }
-      if (this.inPelle) return "a Doomed Reality. Good luck.";
+      if (this.inPelle) return this.t("header.inDoomedReality", "a Doomed Reality. Good luck.");
       if (this.activeChallengeNames.length === 0) {
-        return "the Antimatter Universe (no active challenges)";
+        return this.t("header.antimatterUniverse", "the Antimatter Universe (no active challenges)");
       }
       return this.activeChallengeNames.join(" + ");
     },
@@ -177,7 +180,11 @@ export default {
       else Tab.celestials[celestial].show(true);
     },
     exitDisplay() {
-      if (Player.isInAnyChallenge) return player.options.retryChallenge ? "Retry Challenge" : "Exit Challenge";
+      if (Player.isInAnyChallenge) {
+        return player.options.retryChallenge
+          ? this.t("header.retryChallenge", "Retry Challenge")
+          : this.t("header.exitChallenge", "Exit Challenge");
+      }
       if (player.dilation.active) return "Exit Dilation";
       if (this.resetCelestial) return "Restart Reality";
       return "Exit Reality";
@@ -201,7 +208,7 @@ export default {
       :class="textClassObject()"
       @click="textClicked"
     >
-      You are currently in {{ challengeDisplay }}
+      {{ t("header.currentlyIn", "You are currently in {0}", challengeDisplay) }}
     </span>
     <FailableEcText v-if="isInFailableEC" />
     <span class="l-padding-line" />

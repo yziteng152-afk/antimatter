@@ -2,15 +2,18 @@
 // Chinese (Simplified) dictionary.
 
 import { zhAchievements2 } from "./i18n-zh-achievements2";
-import { zhNotify } from "./i18n-zh-notify";
 import { zhAutobuyers } from "./i18n-zh-autobuyers";
 import { zhAutomator } from "./i18n-zh-automator";
+import { zhInf1 } from "./i18n-zh-inf1";
+import { zhInf2 } from "./i18n-zh-inf2";
+import { zhInf3 } from "./i18n-zh-inf3";
 import { zhModalGlyph } from "./i18n-zh-modal-glyph";
 import { zhModalMisc } from "./i18n-zh-modal-misc";
 import { zhModalPrestige } from "./i18n-zh-modal-prestige";
 import { zhModals } from "./i18n-zh-modals";
 import { zhModals2 } from "./i18n-zh-modals2";
 import { zhModalSave } from "./i18n-zh-modal-save";
+import { zhNotify } from "./i18n-zh-notify";
 import { zhStats } from "./i18n-zh-stats";
 //
 // Rules for this file:
@@ -551,6 +554,48 @@ const base = {
   "ach.bhMult": "黑洞强度：{0}",
   "ach.ttMult": "时间定理产出：{0}",
 
+  // ---------------------------------------------------------------- shared display prefixes / challenge boxes
+  "effect.capped": "已封顶",
+  "effect.label.Currently": "当前",
+  "effect.label.Next": "下次",
+  "effect.label.Effect": "效果",
+  "effect.separator": "：",
+  "cost.label.cost": "费用：",
+  "challenge.running": "进行中",
+  "challenge.completed": "已完成",
+  "challenge.start": "开始",
+  "challenge.locked": "未解锁",
+  "challenge.autoRetry": "自动重试挑战：",
+  "challenge.showAll": "显示所有已知挑战：",
+  "challenge.autoEC": "自动永恒挑战：",
+  "challenge.restart": "重试挑战",
+  "challenge.exit": "退出挑战",
+  "header.period": "。",
+  // ---------------------------------------------------------------- game header (infinity stage)
+  "header.reachAM": "达到 {0} 反物质",
+  "header.crunchForChallenge": "大坍缩以完成挑战",
+  "header.bigCrunchForPrefix": "大坍缩获得",
+  "header.infinityPoints": "无限点数",
+  "header.currentIPRate": "当前：{0} IP/分钟",
+  "header.peakIPRate": "峰值：{0} IP/分钟",
+  "header.atIP": "于 {0} IP 时",
+  "header.tesseractAffordable": "你的无限点数已足够购买一个四维立方",
+  "header.reality.teresa": "特蕾莎的现实",
+  "header.reality.effarig": "埃法里格的现实",
+  "header.reality.enslaved": "无名者的现实",
+  "header.reality.v": "V 的现实",
+  "header.reality.ra": "拉的现实",
+  "header.reality.laitela": "莱特拉的现实",
+  "header.timeDilation": "时间膨胀",
+  "header.eternityChallenge": "永恒挑战 {0}",
+  "header.infinityChallenge": "无限挑战 {0}",
+  "header.normalChallenge": "{0}挑战",
+  "header.inDoomedRealityWith": "{0}，位于毁灭现实中。祝你好运。",
+  "header.inDoomedReality": "毁灭现实中。祝你好运。",
+  "header.antimatterUniverse": "反物质宇宙（无进行中的挑战）",
+  "header.currentlyIn": "你当前处于{0}。",
+  "header.retryChallenge": "重试挑战",
+  "header.exitChallenge": "退出挑战",
   // ---------------------------------------------------------------- quantified units (quantify/quantifyInt)
   "unit.Alchemy Resource": "个炼金资源",
   "unit.Antimatter": "反物质",
@@ -781,6 +826,6 @@ for (const [name, entry] of Object.entries(h2pEntries)) {
   h2pFlat[`h2p.${name}.body`] = entry.body;
 }
 
-export const zh = { ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...h2pFlat };
+export const zh = { ...zhInf1, ...zhInf2, ...zhInf3, ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...h2pFlat };
 
 export const h2pZh = h2pEntries;

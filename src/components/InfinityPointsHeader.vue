@@ -21,9 +21,9 @@ export default {
     v-show="isVisible"
     class="c-infinity-tab__header"
   >
-    You have
+    {{ t("inf.header.have", "You have") }}
     <span class="c-infinity-tab__infinity-points">{{ format(infinityPoints, 2) }}</span>
-    {{ pluralize("Infinity Point", infinityPoints) }}.
+    {{ t("inf.header.points", "{0}.", pluralize("Infinity Point", infinityPoints)) }}
   </div>
 </template>
 

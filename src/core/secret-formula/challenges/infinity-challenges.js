@@ -1,5 +1,7 @@
 import { DC } from "../../constants";
 
+import { t } from "../../i18n";
+
 export const infinityChallenges = [
   {
     id: 1,
@@ -16,14 +18,16 @@ export const infinityChallenges = [
   },
   {
     id: 2,
-    description: () => `Dimensional Sacrifice happens automatically every ${formatInt(400)} milliseconds once you have
-      an 8th Antimatter Dimension.`,
+    description: () => t("ic.desc.2",
+      "Dimensional Sacrifice happens automatically every {0} milliseconds once you have an 8th Antimatter Dimension.",
+      formatInt(400)),
     goal: DC.E10500,
     isQuickResettable: false,
     reward: {
-      description: () => `Dimensional Sacrifice autobuyer and stronger Dimensional Sacrifice
-        ${Sacrifice.getSacrificeDescription({ "InfinityChallenge2isCompleted": false })} ➜
-        ${Sacrifice.getSacrificeDescription({ "InfinityChallenge2isCompleted": true })}`,
+      description: () => t("ic.reward.2",
+        "Dimensional Sacrifice autobuyer and stronger Dimensional Sacrifice {0} ➜ {1}",
+        Sacrifice.getSacrificeDescription({ "InfinityChallenge2isCompleted": false }),
+        Sacrifice.getSacrificeDescription({ "InfinityChallenge2isCompleted": true })),
     },
     unlockAM: DC.E11000,
   },
@@ -102,8 +106,9 @@ export const infinityChallenges = [
         InfinityChallenge(7).reward,
         TimeStudy(81)
       );
-      return `you cannot buy Antimatter Galaxies. Base Dimension Boost multiplier is increased to a maximum
-        of ${formatX(10)}. (Current base multiplier: ${formatX(mult, 2, 1)})`;
+      return t("ic.desc.7",
+        "You cannot buy Antimatter Galaxies. Base Dimension Boost multiplier is increased to a maximum of {0}. " +
+        "(Current base multiplier: {1})", formatX(10), formatX(mult, 2, 1));
     },
     goal: DC.E10000,
     isQuickResettable: false,

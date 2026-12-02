@@ -127,20 +127,22 @@ export default {
         :class="disChargeClassObject"
         @click="disCharge = !disCharge"
       >
-        Respec Charged Infinity Upgrades on next Reality
+        {{ t("inf.charged.respec", "Respec Charged Infinity Upgrades on next Reality") }}
       </PrimaryButton>
     </div>
     <div v-if="chargeUnlocked">
-      You have charged {{ formatInt(chargesUsed) }}/{{ formatInt(totalCharges) }} Infinity Upgrades.
-      Charged Infinity Upgrades have their effect altered.
+      {{ t("inf.charged.summary",
+           "You have charged {0}/{1} Infinity Upgrades. Charged Infinity Upgrades have their effect altered.",
+           formatInt(chargesUsed), formatInt(totalCharges)) }}
       <br>
-      Hold shift to show Charged Infinity Upgrades. You can freely respec your choices on Reality.
+      {{ t("inf.charged.hint",
+           "Hold shift to show Charged Infinity Upgrades. You can freely respec your choices on Reality.") }}
     </div>
     <div v-if="isUseless">
-      You cannot Charge Infinity Upgrades while Doomed.
+      {{ t("inf.charged.doomed", "You cannot Charge Infinity Upgrades while Doomed.") }}
     </div>
     <br>
-    Within each column, the upgrades must be purchased from top to bottom.
+    {{ t("inf.grid.order", "Within each column, the upgrades must be purchased from top to bottom.") }}
     <br>
     <div class="l-infinity-upgrade-grid l-infinity-upgrades-tab__grid">
       <div
@@ -171,10 +173,11 @@ export default {
       />
     </div>
     <div v-if="eternityUnlocked && bottomRowUnlocked">
-      The Infinity Point multiplier becomes more expensive
+      {{ t("inf.ipMult.cost1", "The Infinity Point multiplier becomes more expensive",
+           formatPostBreak(ipMultSoftCap), formatPostBreak(ipMultHardCap)) }}
       <br>
-      above {{ formatPostBreak(ipMultSoftCap) }} Infinity Points, and cannot be purchased past
-      {{ formatPostBreak(ipMultHardCap) }} Infinity Points.
+      {{ t("inf.ipMult.cost2", "above {0} Infinity Points, and cannot be purchased past {1} Infinity Points.",
+           formatPostBreak(ipMultSoftCap), formatPostBreak(ipMultHardCap)) }}
     </div>
   </div>
 </template>

@@ -22,14 +22,14 @@ export default {
   computed: {
     resetActionDisplay() {
       return this.isDivideUnlocked && !Pelle.isDoomed
-        ? `Divide Replicanti by ${format(Number.MAX_VALUE, 1, 1)}`
-        : "Reset Replicanti amount";
+        ? this.t("rep.divideReplicanti", "Divide Replicanti by {0}", format(Number.MAX_VALUE, 1, 1))
+        : this.t("rep.resetReplicanti", "Reset Replicanti amount");
     },
     galaxyCountDisplay() {
       const bought = this.boughtGalaxies;
       const extra = this.extraGalaxies;
       const galaxyCount = extra > 0 ? `${formatInt(bought)}+${formatInt(extra)}` : formatInt(bought);
-      return `Currently: ${galaxyCount}`;
+      return this.t("rep.currently", "Currently: {0}", galaxyCount);
     },
     autobuyer() {
       return Autobuyer.replicantiGalaxy;
@@ -37,7 +37,9 @@ export default {
     autobuyerTextDisplay() {
       const auto = this.isAutoActive;
       const disabled = !this.isAutoEnabled;
-      return `Auto Galaxy ${auto ? "ON" : "OFF"}${disabled ? " (disabled)" : ""}`;
+      const autoText = auto ? this.t("rep.autoOn", "ON") : this.t("rep.autoOff", "OFF");
+      const disabledText = disabled ? this.t("rep.autoDisabled", " (disabled)") : "";
+      return this.t("rep.autoGalaxyStatus", "Auto Galaxy {0}{1}", autoText, disabledText);
     },
   },
   methods: {
@@ -70,7 +72,7 @@ export default {
       class="o-primary-btn--replicanti-galaxy"
       @click="handleClick"
     >
-      {{ resetActionDisplay }} for a Replicanti Galaxy
+      {{ t("rep.forRG", "{0} for a Replicanti Galaxy", resetActionDisplay) }}
       <br>
       {{ galaxyCountDisplay }}
     </PrimaryButton>

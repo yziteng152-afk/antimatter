@@ -38,9 +38,9 @@ export default {
     class="c-prestige-button-container"
   >
     <div class="c-infinity-points">
-      You have
+      {{ t("header.youHave", "You have") }}
       <span class="c-game-header__ip-amount">{{ format(infinityPoints, 2) }}</span>
-      {{ pluralize("Infinity Point", infinityPoints) }}.
+      {{ t("header.infinityPoints", "Infinity Points") }}{{ t("header.period", ".") }}
       <span
         v-if="isTesseractUnlocked"
         v-html="tesseractText"

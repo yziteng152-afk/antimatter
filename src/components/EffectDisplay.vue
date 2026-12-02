@@ -43,7 +43,10 @@ export default {
       if (this.config.noLabel) {
         return "";
       }
-      return `${this.reachedCap && !this.ignoreCapped ? "Capped" : this.label}: `;
+      const label = this.reachedCap && !this.ignoreCapped
+        ? this.t("effect.capped", "Capped")
+        : this.t(`effect.label.${this.label}`, this.label);
+      return `${label}${this.t("effect.separator", ": ")}`;
     },
     effectDisplay() {
       return this.formatEffect(this.reachedCap ? this.cap : this.effectValue);

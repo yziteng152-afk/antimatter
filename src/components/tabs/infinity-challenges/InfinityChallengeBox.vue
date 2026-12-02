@@ -56,6 +56,7 @@ export default {
       <EffectDisplay
         v-if="isRunning"
         :config="config"
+        :label="t('ic.currently', 'Currently')"
       />
     </template>
     <template #bottom>
@@ -67,6 +68,7 @@ export default {
         />
         <EffectDisplay
           :config="config.reward"
+          :label="t('ic.currently', 'Currently')"
         />
       </div>
     </template>

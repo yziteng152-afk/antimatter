@@ -30,6 +30,13 @@ export default {
       cost: 0
     };
   },
+  computed: {
+    costLabel() {
+      if (!this.label) return "";
+      if (this.label === "Cost:") return this.t("cost.label.cost", "Cost: ");
+      return this.label;
+    },
+  },
   watch: {
     config: {
       immediate: true,
@@ -88,6 +95,6 @@ export default {
 <template>
   <span v-if="isVisible">
     <br v-if="br">
-    {{ label }} {{ quantify(name, cost, 0, 0, formatCost) }}
+    {{ costLabel }}{{ quantify(name, cost, 0, 0, formatCost) }}
   </span>
 </template>

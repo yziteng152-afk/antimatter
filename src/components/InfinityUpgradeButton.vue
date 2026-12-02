@@ -95,7 +95,8 @@ export default {
         player.challenge.normal.bestTimes.sum() < Number.MAX_VALUE;
       const worstChallengeTime = GameCache.worstChallengeTime.value;
       const worstChallengeIndex = 2 + player.challenge.normal.bestTimes.indexOf(worstChallengeTime);
-      this.worstChallengeString = `(Challenge ${worstChallengeIndex}: ${timeDisplayShort(worstChallengeTime)})`;
+      this.worstChallengeString = this.t("inf.upgrade.worstChallenge", "(Challenge {0}: {1})",
+        worstChallengeIndex, timeDisplayShort(worstChallengeTime));
     }
   }
 };
@@ -123,7 +124,7 @@ export default {
       />
       <template v-if="!isDisabled && isImprovedByTS31">
         <br>
-        After TS31: {{ formatX(ts31Effect, 2, 2) }}
+        {{ t("inf.upgrade.afterTS31", "After TS31: {0}", formatX(ts31Effect, 2, 2)) }}
       </template>
     </span>
     <CostDisplay

@@ -20,12 +20,17 @@ export default {
       };
     },
     tooltip() {
-      if (this.isEnslaved) return "...eons stacked on eons stacked on eons stacked on eons stacked on ...";
+      if (this.isEnslaved) {
+        return this.t("inf.break.tooltipEons",
+          "...eons stacked on eons stacked on eons stacked on eons stacked on ...");
+      }
       return undefined;
     },
     text() {
-      if (this.isEnslaved) return "FEEL ETERNITY";
-      return this.isBroken ? "INFINITY IS BROKEN" : "BREAK INFINITY";
+      if (this.isEnslaved) return this.t("inf.break.feelEternity", "FEEL ETERNITY");
+      return this.isBroken
+        ? this.t("inf.break.isBroken", "INFINITY IS BROKEN")
+        : this.t("inf.break.breakInfinity", "BREAK INFINITY");
     }
   },
   methods: {

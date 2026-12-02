@@ -59,8 +59,9 @@ export default {
 <template>
   <div class="l-break-infinity-tab">
     <div v-if="!isUnlocked">
-      Reduce the interval of Automatic Big Crunch Autobuyer to
-      {{ format(0.1, 1, 1) }} seconds to unlock Break Infinity.
+      {{ t("inf.break.unlock",
+           "Reduce the interval of Automatic Big Crunch Autobuyer to {0} seconds to unlock Break Infinity.",
+           format(0.1, 1, 1)) }}
     </div>
     <BreakInfinityButton class="l-break-infinity-tab__break-btn" />
     <div

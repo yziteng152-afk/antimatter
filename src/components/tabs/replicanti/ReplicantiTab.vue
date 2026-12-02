@@ -48,13 +48,13 @@ export default {
     replicantiChanceSetup() {
       return new ReplicantiUpgradeButtonSetup(
         ReplicantiUpgrade.chance,
-        value => `Replicate chance: ${formatPercents(value)}`,
-        cost => `+${formatPercents(0.01)} Costs: ${format(cost)} IP`
+        value => this.t("rep.chanceDescription", "Replicate chance: {0}", formatPercents(value)),
+        cost => this.t("rep.upgradeCost", "+{0} Costs: {1} IP", formatPercents(0.01), format(cost))
       );
     },
     replicantiIntervalSetup() {
       const upgrade = ReplicantiUpgrade.interval;
-      function formatInterval(interval) {
+      const formatInterval = interval => {
         const actualInterval = upgrade.applyModifiers(interval);
         const intervalNum = actualInterval.toNumber();
         if (
@@ -65,16 +65,19 @@ export default {
           // Checking isCapped() prevents text overflow when formatted as "__ ➜ __"
           return TimeSpan.fromMilliseconds(intervalNum).toStringShort(false);
         }
-        if (actualInterval.lt(0.01)) return `< ${format(0.01, 2, 2)}ms`;
-        if (actualInterval.gt(1000))
-          return `${format(actualInterval.div(1000), 2, 2)}s`;
-        return `${format(actualInterval, 2, 2)}ms`;
-      }
+        if (actualInterval.lt(0.01)) {
+          return this.t("rep.intervalUnderMs", "< {0}ms", format(0.01, 2, 2));
+        }
+        if (actualInterval.gt(1000)) {
+          return this.t("rep.intervalSeconds", "{0}s", format(actualInterval.div(1000), 2, 2));
+        }
+        return this.t("rep.intervalMilliseconds", "{0}ms", format(actualInterval, 2, 2));
+      };
       return new ReplicantiUpgradeButtonSetup(
         upgrade,
-        value => `Interval: ${formatInterval(value)}`,
-        cost =>
-          `➜ ${formatInterval(upgrade.nextValue)} Costs: ${format(cost)} IP`
+        value => this.t("rep.intervalDescription", "Interval: {0}", formatInterval(value)),
+        cost => this.t("rep.upgradeCostArrow", "➜ {0} Costs: {1} IP",
+          formatInterval(upgrade.nextValue), format(cost))
       );
     },
     maxGalaxySetup() {
@@ -82,7 +85,7 @@ export default {
       return new ReplicantiUpgradeButtonSetup(
         upgrade,
         value => {
-          let description = `Max Replicanti Galaxies: `;
+          let description = this.t("rep.maxGalaxiesLabel", "Max Replicanti Galaxies: ");
           const extra = upgrade.extra;
           if (extra > 0) {
             const total = value + extra;
@@ -92,36 +95,76 @@ export default {
           }
           return description;
         },
-        cost => `+${formatInt(1)} Costs: ${format(cost)} IP`
+        cost => this.t("rep.upgradeCost", "+{0} Costs: {1} IP", formatInt(1), format(cost))
       );
     },
     boostText() {
       const boostList = [];
-      boostList.push(`a <span class="c-replicanti-description__accent">${formatX(this.mult, 2, 2)}</span>
-        multiplier on all Infinity Dimensions`);
+      boostList.push(this.t("rep.boostID", "a {0} multiplier on all Infinity Dimensions",
+        `<span class="c-replicanti-description__accent">${formatX(this.mult, 2, 2)}</span>`));
       if (this.hasTDMult) {
-        boostList.push(`a <span class="c-replicanti-description__accent">${formatX(this.multTD, 2, 2)}</span>
-          multiplier on all Time Dimensions from a Dilation Upgrade`);
+        boostList.push(this.t("rep.boostTD", "a {0} multiplier on all Time Dimensions from a Dilation Upgrade",
+          `<span class="c-replicanti-description__accent">${formatX(this.multTD, 2, 2)}</span>`));
       }
       if (this.hasDTMult) {
-        const additionalEffect = GlyphAlteration.isAdded("replication") ? "and Replicanti speed " : "";
-        boostList.push(`a <span class="c-replicanti-description__accent">${formatX(this.multDT, 2, 2)}</span>
-          multiplier to Dilated Time ${additionalEffect}from Glyphs`);
+        const hasAlteration = GlyphAlteration.isAdded("replication");
+        const key = hasAlteration ? "rep.boostDTReplication" : "rep.boostDT";
+        const fallback = hasAlteration
+          ? "a {0} multiplier to Dilated Time and Replicanti speed from Glyphs"
+          : "a {0} multiplier to Dilated Time from Glyphs";
+        boostList.push(this.t(key, fallback,
+          `<span class="c-replicanti-description__accent">${formatX(this.multDT, 2, 2)}</span>`));
       }
       if (this.hasIPMult) {
-        boostList.push(`a <span class="c-replicanti-description__accent">${formatX(this.multIP)}</span>
-          multiplier to Infinity Points from Glyph Alchemy`);
+        boostList.push(this.t("rep.boostIP", "a {0} multiplier to Infinity Points from Glyph Alchemy",
+          `<span class="c-replicanti-description__accent">${formatX(this.multIP)}</span>`));
       }
-      if (boostList.length === 1) return `${boostList[0]}.`;
-      if (boostList.length === 2) return `${boostList[0]}<br> and ${boostList[1]}.`;
-      return `${boostList.slice(0, -1).join(",<br>")},<br> and ${boostList[boostList.length - 1]}.`;
+      if (boostList.length === 1) return this.t("rep.boostSingle", "{0}.", boostList[0]);
+      if (boostList.length === 2) {
+        return this.t("rep.boostDouble", "{0}<br> and {1}.", boostList[0], boostList[1]);
+      }
+      const listText = boostList.slice(0, -1).join(this.t("rep.boostListSeparator", ",<br>"));
+      return this.t("rep.boostMany", "{0},<br> and {1}.", listText, boostList[boostList.length - 1]);
     },
     hasMaxText: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     toMaxTooltip() {
       if (this.amount.lte(this.replicantiCap)) return null;
       return this.estimateToMax.lt(0.01)
-        ? "Currently Increasing"
+        ? this.t("rep.currentlyIncreasing", "Currently Increasing")
         : TimeSpan.fromSeconds(this.estimateToMax.toNumber()).toStringShort();
+    },
+    capRemovedText() {
+      return this.t("rep.capRemoved",
+        "Your Replicanti cap has been removed due to the second {0} milestone.",
+        this.scrambledText);
+    },
+    effarigRewardsText() {
+      return this.t("rep.effarigRewards",
+        "Completion of Effarig's Infinity is giving you the following rewards:");
+    },
+    raisedCapText() {
+      return this.t("rep.capWithoutTS192", "Your Replicanti cap without TS192 is now {0}",
+        format(this.replicantiCap, 2));
+    },
+    capMultDisplay() {
+      return this.t("rep.parenthesized", " ({0})", this.capMultText);
+    },
+    nextEffarigRGText() {
+      return this.t("rep.nextRGAtCap", " (Next Replicanti Galaxy at {0} cap)",
+        format(this.nextEffarigRGThreshold, 2));
+    },
+    ec8PurchasesLeftText() {
+      return this.t("rep.ec8PurchasesLeft", "You have {0} left within Eternity Challenge 8.",
+        quantifyInt("purchase", this.ec8Purchases));
+    },
+    maxGalaxyNoteBeforeText() {
+      return this.t("rep.maxGalaxyNoteBefore",
+        "The Max Replicanti Galaxy upgrade can be purchased endlessly, but costs increase");
+    },
+    maxGalaxyNoteAfterText() {
+      return this.t("rep.maxGalaxyNoteAfter",
+        "more rapidly above {0} Replicanti Galaxies and even more so above {1} Replicanti Galaxies.",
+        formatInt(this.distantRG), formatInt(this.remoteRG));
     }
   },
   methods: {
@@ -155,7 +198,8 @@ export default {
       if (this.hasRaisedCap) {
         const mult = this.replicantiCap.div(Decimal.NUMBER_MAX_VALUE);
         this.capMultText = TimeStudy(31).canBeApplied
-          ? `Base: ${formatX(mult.pow(1 / TimeStudy(31).effectValue), 2)}; after TS31: ${formatX(mult, 2)}`
+          ? this.t("rep.capMultWithTS31", "Base: {0}; after TS31: {1}",
+            formatX(mult.pow(1 / TimeStudy(31).effectValue), 2), formatX(mult, 2))
           : formatX(mult, 2);
       }
       this.distantRG = ReplicantiUpgrade.galaxies.distantRGStart;
@@ -170,7 +214,7 @@ export default {
       this.estimateToMax = this.calculateEstimate();
     },
     vacuumText() {
-      return wordShift.wordCycle(PelleRifts.vacuum.name);
+      return wordShift.wordCycle(PelleRifts.vacuum.name.map(name => this.tr(name)));
     },
     // This is copied out of a short segment of ReplicantiGainText with comments and unneeded variables stripped
     calculateEstimate() {
@@ -195,33 +239,31 @@ export default {
       class="o-primary-btn--replicanti-unlock"
       onclick="Replicanti.unlock();"
     >
-      Unlock Replicanti
+      {{ t("rep.unlock", "Unlock Replicanti") }}
       <br>
-      Cost: {{ format(unlockCost) }} IP
+      {{ t("rep.unlockCost", "Cost: {0} IP", format(unlockCost)) }}
     </PrimaryButton>
     <template v-else>
       <div
         v-if="isDoomed"
         class="modified-cap"
       >
-        Your Replicanti cap has been removed due to the second {{ scrambledText }} milestone.
+        {{ capRemovedText }}
       </div>
       <div
         v-else-if="hasRaisedCap"
         class="modified-cap"
       >
-        Completion of Effarig's Infinity is giving you the following rewards:
+        {{ effarigRewardsText }}
         <br>
-        Your Replicanti cap without TS192 is now {{ format(replicantiCap, 2) }}
-        ({{ capMultText }})
+        {{ raisedCapText }}{{ capMultDisplay }}
         <br>
-        {{ quantifyInt("extra Replicanti Galaxy", effarigInfinityBonusRG) }}
-        (Next Replicanti Galaxy at {{ format(nextEffarigRGThreshold, 2) }} cap)
+        {{ quantifyInt("extra Replicanti Galaxy", effarigInfinityBonusRG) }}{{ nextEffarigRGText }}
       </div>
       <p class="c-replicanti-description">
-        You have
+        {{ t("rep.youHave", "You have") }}
         <span class="c-replicanti-description__accent">{{ format(amount, 2, 0) }}</span>
-        Replicanti, translated to
+        {{ t("rep.replicantiTranslated", "Replicanti, translated to") }}
         <br>
         <span v-html="boostText" />
       </p>
@@ -229,15 +271,15 @@ export default {
         v-if="hasMaxText"
         class="c-replicanti-description"
       >
-        Your maximum Replicanti reached this Reality is
+        {{ t("rep.maxThisRealityPrefix", "Your maximum Replicanti reached this Reality is") }}
         <span
           v-tooltip="toMaxTooltip"
           class="max-accent"
-        >{{ format(maxReplicanti, 2) }}</span>.
+        >{{ format(maxReplicanti, 2) }}</span>{{ t("rep.maxThisRealitySuffix", ".") }}
       </div>
       <br>
       <div v-if="isInEC8">
-        You have {{ quantifyInt("purchase", ec8Purchases) }} left within Eternity Challenge 8.
+        {{ ec8PurchasesLeftText }}
       </div>
       <div class="l-replicanti-upgrade-row">
         <ReplicantiUpgradeButton :setup="replicantiChanceSetup" />
@@ -245,10 +287,9 @@ export default {
         <ReplicantiUpgradeButton :setup="maxGalaxySetup" />
       </div>
       <div>
-        The Max Replicanti Galaxy upgrade can be purchased endlessly, but costs increase
+        {{ maxGalaxyNoteBeforeText }}
         <br>
-        more rapidly above {{ formatInt(distantRG) }} Replicanti Galaxies
-        and even more so above {{ formatInt(remoteRG) }} Replicanti Galaxies.
+        {{ maxGalaxyNoteAfterText }}
       </div>
       <br><br>
       <ReplicantiGainText />

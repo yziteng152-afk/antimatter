@@ -20,14 +20,21 @@ export default {
     challenges() {
       return InfinityChallenges.all;
     },
+    crunchAutobuyerNote() {
+      return this.t("ic.crunchAutobuyerNote",
+        "An active Big Crunch Autobuyer will Crunch immediately when reaching an Infinity Challenge's " +
+        "antimatter goal, regardless of settings.");
+    },
     nextAtDisplay() {
       const first = this.nextIC?.id === 1;
       const next = InfinityChallenges.nextICUnlockAM;
 
-      if (first) return `The first Infinity Challenge unlocks at ${format(next)} antimatter.`;
+      if (first) {
+        return this.t("ic.firstUnlock", "The first Infinity Challenge unlocks at {0} antimatter.", format(next));
+      }
       return next === undefined
-        ? "All Infinity Challenges unlocked"
-        : `Next Infinity Challenge unlocks at ${format(next)} antimatter.`;
+        ? this.t("ic.allUnlocked", "All Infinity Challenges unlocked")
+        : this.t("ic.nextUnlock", "Next Infinity Challenge unlocks at {0} antimatter.", format(next));
     }
   },
   methods: {
@@ -45,10 +52,7 @@ export default {
 <template>
   <div class="l-challenges-tab">
     <ChallengeTabHeader />
-    <div>
-      An active Big Crunch Autobuyer will Crunch immediately when
-      reaching an Infinity Challenge's antimatter goal, regardless of settings.
-    </div>
+    <div>{{ crunchAutobuyerNote }}</div>
     <div>{{ nextAtDisplay }}</div>
     <ChallengeGrid
       v-slot="{ challenge }"
