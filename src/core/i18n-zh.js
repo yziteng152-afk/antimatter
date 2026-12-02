@@ -67,7 +67,7 @@ Reality 更新之后生成的合法存档字符串，以
 - <b>NC</b>：普通挑战<br>
 - <b>IC</b>：无限挑战<br>
 - <b>ID</b>：无限维度<br>
-- <b>RG</b>：复制人星系<br>
+- <b>RG</b>：复制器星系<br>
 - <b>EP</b>：永恒点数<br>
 - <b>TT</b>：时间定理<br>
 - <b>TD</b>：时间维度<br>
@@ -249,7 +249,7 @@ Reality 更新之后生成的合法存档字符串，以
     title: "无限挑战",
   },
   "Replicanti": {
-    title: "复制人",
+    title: "复制器",
   },
   "Eternity": {
     title: "永恒",
@@ -383,7 +383,7 @@ const base = {
   "subtab.challenges.eternity": "永恒挑战",
   "subtab.infinity.upgrades": "无限升级",
   "subtab.infinity.break": "突破无限",
-  "subtab.infinity.replicanti": "复制人",
+  "subtab.infinity.replicanti": "复制器",
   "subtab.eternity.studies": "时间研究",
   "subtab.eternity.upgrades": "永恒升级",
   "subtab.eternity.milestones": "永恒里程碑",
@@ -596,6 +596,17 @@ const base = {
   "header.currentlyIn": "你当前处于{0}。",
   "header.retryChallenge": "重试挑战",
   "header.exitChallenge": "退出挑战",
+  // ---------------------------------------------------------------- normal challenges
+  "nc.desc.2": "购买反物质维度或加速升级会使所有反物质维度的产量停止。产量会在 {0} 分钟内逐渐恢复正常。",
+  "nc.desc.5": "加速升级的购买倍率改为从 {0} 开始，而非 {1}。",
+  "nc.desc.6": "升级每个反物质维度改为消耗其下方 {0} 阶的反物质维度，而不是反物质。反物质维度的价格会被调整。",
+  "nc.desc.7": "购买 {0} 个反物质维度带来的倍率降低为 {1}。每次维度提升使其提高 {2}，最高 {3}，且不受任何升级影响。",
+  "nc.desc.9": "每当你购买加速升级或 {0} 个反物质维度时，其他所有同费用的购买项都会提升到下一费用档。",
+  "nc.desc.10": "只存在 {0} 个反物质维度。维度提升与反物质星系的价格会被调整。",
+  "nc.desc.11": "存在一种普通物质，在你拥有至少 {0} 个第 2 反物质维度后开始上涨。若它超过你的反物质，就会在不提供加成的情况下触发维度提升。",
+  "nc.desc.12": "每个反物质维度改为生产其下方 {0} 阶的维度，而不是 {1} 阶。第 1 与第 2 反物质维度都会生产反物质。第 2、4、6 反物质维度被强化以作补偿。",
+  "nc.headerRequirements": "部分普通挑战需要满足条件才能开始。",
+  "nc.headerAutobuyer": "如果「自动大坍缩」处于开启状态，它会在达到无限反物质时尽快进行大坍缩。",
   // ---------------------------------------------------------------- quantified units (quantify/quantifyInt)
   "unit.Alchemy Resource": "个炼金资源",
   "unit.Antimatter": "反物质",
@@ -623,7 +634,7 @@ const base = {
   "unit.Reality Shard": "个现实碎片",
   "unit.Relic Shard": "个遗物碎片",
   "unit.Remnant": "份残余",
-  "unit.Replicanti Galaxy": "个复制人星系",
+  "unit.Replicanti Galaxy": "个复制器星系",
   "unit.Singularity": "个奇点",
   "unit.Space Theorem": "个空间定理",
   "unit.Tachyon Particle": "超光速粒子",
@@ -632,7 +643,7 @@ const base = {
   "unit.Triad Study": "项三重研究",
   "unit.V-Achievement": "个 V 成就",
   "unit.completion": "次完成",
-  "unit.extra Replicanti Galaxy": "个额外复制人星系",
+  "unit.extra Replicanti Galaxy": "个额外复制器星系",
   "unit.in-game second": "游戏内秒",
   "unit.invalid input": "个无效输入",
   "unit.level": "级",
@@ -670,7 +681,7 @@ const base = {
   "catchup.desc.normalChallenges": "挑战要求你在更苛刻的条件下把反物质提升到 {0}。完成挑战可以升级你的自动购买器。",
   "catchup.desc.breakInfinity": "将大坍缩自动购买器升到满级后，你就可以突破 {0} 反物质；反物质越多，获得的无限点数越多。",
   "catchup.desc.infinityChallenges": "无限挑战的目标反物质高于 {0}。完成它们会奖励升级与产量加成。",
-  "catchup.desc.replicanti": "复制人会随时间自我增长，并为所有无限维度提供倍率。当复制人达到 {0} 时，可以重置为 {1} 以获得一个额外的星系，且不会提高反物质星系的费用。它们也会在每次无限后重置。",
+  "catchup.desc.replicanti": "复制器会随时间自我增长，并为所有无限维度提供倍率。当复制器达到 {0} 时，可以重置为 {1} 以获得一个额外的星系，且不会提高反物质星系的费用。它们也会在每次无限后重置。",
   "catchup.desc.eternity": "永恒是第二个主要重置层级。当无限点数达到 {0} 时，你可以重置此前的一切，以获取新的内容与资源。",
   "catchup.desc.timeDilation": "时间膨胀是一种特殊的永恒：加速与所有维度倍率都会被大幅削弱。完成膨胀永恒可以获得超光速粒子。",
   "catchup.desc.tachyonParticles": "超光速粒子无法靠挂机积累，需要在膨胀永恒中获得更多反物质来提高数量。超光速粒子会生产膨胀时间。",
@@ -698,8 +709,8 @@ const base = {
   "away.antimatterGalaxies": "反物质星系",
   "away.infinities": "无限次数",
   "away.infinityPoints": "无限点数",
-  "away.replicanti": "复制人",
-  "away.replicantiGalaxies": "复制人星系",
+  "away.replicanti": "复制器",
+  "away.replicantiGalaxies": "复制器星系",
   "away.eternities": "永恒次数",
   "away.eternityPoints": "永恒点数",
   "away.tachyonParticles": "超光速粒子",
@@ -774,7 +785,7 @@ const base = {
   "sidebar.1": "团块",
   "sidebar.2": "反物质",
   "sidebar.3": "无限点数",
-  "sidebar.4": "复制人",
+  "sidebar.4": "复制器",
   "sidebar.5": "永恒点数",
   "sidebar.6": "总时间定理",
   "sidebar.7": "超光速粒子",

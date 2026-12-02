@@ -78,9 +78,11 @@ export const zhChallenges = {
   "Further reduce Antimatter Dimension cost multiplier growth":
     "进一步降低反物质维度费用倍率的增长",
   "1st Time Dimension produces 8th Infinity Dimensions": "第 1 时间维度生产第 8 无限维度",
-  "Infinity Power strengthens Replicanti Galaxies": "无限之力强化复制人星系",
+  "Infinity Power strengthens Replicanti Galaxies": "无限之力强化复制器星系",
   "Infinity Dimension multiplier based on Time Shards": "根据时间碎片获得无限维度倍率",
   "Time Dimension multiplier based on Infinities": "根据无限次数获得时间维度倍率",
   "Further reduce Tickspeed cost multiplier growth": "进一步降低加速费用倍率的增长",
   "Infinity Dimension cost multipliers are reduced": "无限维度费用倍率降低",
+  "reach Infinity for the first time.": "首次达成无限。",
+  "reach Infinity for the first time outside of a challenge.": "首次在挑战之外达成无限。",
 };

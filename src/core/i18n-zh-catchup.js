@@ -14,7 +14,7 @@ export const zhCatchup = {
   "Break Infinity": "突破无限",
   "Infinity Dimensions": "无限维度",
   "Infinity Challenges": "无限挑战",
-  "Replicanti": "复制人",
+  "Replicanti": "复制器",
   "Eternity": "永恒",
   "Eternity Points": "永恒点数",
   "Time Studies": "时间研究",

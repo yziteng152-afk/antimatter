@@ -74,7 +74,7 @@ export const zhModals2 = {
   "hotkey.name.Antimatter Galaxy": "反物质星系",
   "hotkey.name.Single Antimatter Galaxy": "单次反物质星系",
   "hotkey.name.Big Crunch": "大坍缩",
-  "hotkey.name.Replicanti Galaxy": "复制人星系",
+  "hotkey.name.Replicanti Galaxy": "复制器星系",
   "hotkey.name.Eternity": "永恒",
   "hotkey.name.Toggle Time Study respec": "切换时间研究洗点",
   "hotkey.name.Enter/Exit Dilation": "进入/退出膨胀",
