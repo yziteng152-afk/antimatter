@@ -26,10 +26,20 @@ export default {
       return availableSortModes;
     },
     questionMarkTooltip() {
-      return `The automatic settings below will apply after every Reality`;
+      return this.t("real.autosort.tooltip", "The automatic settings below will apply after every Reality");
     },
     keepTooltip() {
-      return "If set to ON, Glyphs which your filter accepts will never be auto-purged even if they are worse";
+      return this.t("real.autosort.keepTooltip",
+        "If set to ON, Glyphs which your filter accepts will never be auto-purged even if they are worse");
+    },
+    sortModeLabels() {
+      return this.sortModes.map(mode => this.t(`real.autosort.mode.${mode}`, {
+        NONE: "NONE",
+        LEVEL: "LEVEL",
+        POWER: "POWER",
+        EFFECT: "EFFECT",
+        SCORE: "SCORE",
+      }[mode]));
     }
   },
   watch: {
@@ -68,30 +78,36 @@ export default {
       >
         ?
       </div>
-      Auto Glyph Arrangement:
+      {{ t("real.autosort.header", "Auto Glyph Arrangement:") }}
     </div>
     <ButtonCycle
       v-model="autoSort"
       class="c-glyph-inventory-option"
-      text="Auto-sort Mode:"
-      :labels="sortModes"
+      :text="t('real.autosort.modeText', 'Auto-sort Mode:')"
+      :labels="sortModeLabels"
     />
     <ToggleButton
       v-model="autoCollapse"
       class="c-glyph-inventory-option"
-      label="Auto-collapse space:"
+      :label="t('real.autosort.autoCollapse', 'Auto-collapse space:')"
+      :on="t('common.on', 'ON')"
+      :off="t('common.off', 'OFF')"
     />
     <ToggleButton
       v-if="showAutoAutoClean"
       v-model="autoAutoClean"
       class="c-glyph-inventory-option"
-      label="Auto-purge on Realities:"
+      :label="t('real.autosort.autoPurge', 'Auto-purge on Realities:')"
+      :on="t('common.on', 'ON')"
+      :off="t('common.off', 'OFF')"
     />
     <ToggleButton
       v-if="showAutoAutoClean"
       v-model="applyFilterToPurge"
       class="c-glyph-inventory-option"
-      label="Never Auto-purge Glyphs accepted by filter:"
+      :label="t('real.autosort.filterKeep', 'Never Auto-purge Glyphs accepted by filter:')"
+      :on="t('common.on', 'ON')"
+      :off="t('common.off', 'OFF')"
       tooltip-class="c-glyph-inventory-option__tooltip"
       :tooltip-content="keepTooltip"
     />

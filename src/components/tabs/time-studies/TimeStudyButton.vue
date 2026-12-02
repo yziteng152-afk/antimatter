@@ -192,7 +192,7 @@ export class TimeStudySetup {
       name="Time Theorem"
     />
     <div v-else-if="!doomedRealityStudy && !isDisabledByEnslaved">
-      Cost: {{ customCostStr }}
+      {{ t("dim.cost", "Cost: ") }}{{ customCostStr }}
     </div>
   </button>
 </template>

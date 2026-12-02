@@ -70,23 +70,24 @@ export default {
       @click="purchaseUpgrade"
     >
       <div :class="{ 'o-pelle-disabled': isDoomed }">
-        Multiply Eternity Points from all sources by {{ formatX(5) }}
+        {{ t("et.epMult.multiply",
+             "Multiply Eternity Points from all sources by {0}", formatX(5)) }}
         <br>
-        Currently: {{ formatX(multiplier, 2, 0) }}
+        {{ t("et.epMult.currently", "Currently: {0}", formatX(multiplier, 2, 0)) }}
       </div>
       <br>
-      Cost: {{ quantify("Eternity Point", cost, 2, 0) }}
+      {{ t("et.epMult.cost", "Cost: {0}", quantify("Eternity Point", cost, 2, 0)) }}
     </button>
     <PrimaryButton
       class="l--spoon-btn-group__little-spoon o-primary-btn--small-spoon"
       @click="upgrade.buyMax(false)"
     >
-      Max Eternity Point mult
+      {{ t("et.epMult.buyMax", "Max Eternity Point mult") }}
     </PrimaryButton>
     <PrimaryToggleButton
       v-if="isAutoUnlocked"
       v-model="isAutobuyerActive"
-      label="Autobuy EP mult"
+      :label="t('et.epMult.autobuy', 'Autobuy EP mult')"
       class="l--spoon-btn-group__little-spoon o-primary-btn--small-spoon"
     />
   </div>

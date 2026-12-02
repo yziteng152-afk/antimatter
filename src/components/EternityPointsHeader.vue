@@ -16,9 +16,9 @@ export default {
 
 <template>
   <div class="c-eternity-tab__header">
-    You have
+    {{ t("header.youHave", "You have") }}
     <span class="c-eternity-tab__eternity-points">{{ format(eternityPoints, 2) }}</span>
-    {{ pluralize("Eternity Point", eternityPoints) }}.
+    {{ t("hdr.eternityPointsUnit", "{0}.", pluralize("Eternity Point", eternityPoints)) }}
   </div>
 </template>
 

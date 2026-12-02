@@ -77,14 +77,14 @@ export default {
     },
     buttonText() {
       if (this.overrideLabel.length) return this.overrideLabel;
-      if (this.isRunning) return "Running";
+      if (this.isRunning) return this.t("challenge.running", "Running");
       if (this.isCompleted) {
-        if (this.isUnlocked) return "Redo";
-        return "Completed";
+        if (this.isUnlocked) return this.t("ts.ec.redo", "Redo");
+        return this.t("challenge.completed", "Completed");
       }
-      if (this.isUnlocked) return "Start";
-      if (this.canBeUnlocked) return "Unlock";
-      return "Locked";
+      if (this.isUnlocked) return this.t("challenge.start", "Start");
+      if (this.canBeUnlocked) return this.t("ts.ec.unlock", "Unlock");
+      return this.t("challenge.locked", "Locked");
     }
   }
 };

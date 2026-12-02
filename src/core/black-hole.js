@@ -1,5 +1,6 @@
+import { t, tr } from "./i18n";
+
 import { DC } from "./constants";
-import { t } from "./i18n";
 
 class BlackHoleUpgradeState {
   constructor(config) {
@@ -196,19 +197,25 @@ class BlackHoleState {
 
   // The logic to determine what state the black hole is in for displaying is nontrivial and used in multiple places
   get displayState() {
-    if (Pelle.isDisabled("blackhole")) return `<i class="fas fa-ban"></i> Disabled`;
+    if (Pelle.isDisabled("blackhole")) return t("hdr.bh.state.disabled", `<i class="fas fa-ban"></i> Disabled`);
     if (Enslaved.isAutoReleasing) {
-      if (Enslaved.autoReleaseTick < 3) return `<i class="fas fa-compress-arrows-alt u-fa-padding"></i> Pulsing`;
-      return `<i class="fas fa-expand-arrows-alt u-fa-padding"></i> Pulsing`;
+      if (Enslaved.autoReleaseTick < 3) {
+        return t("hdr.bh.state.pulsingCompress",
+          `<i class="fas fa-compress-arrows-alt u-fa-padding"></i> Pulsing`);
+      }
+      return t("hdr.bh.state.pulsingExpand",
+        `<i class="fas fa-expand-arrows-alt u-fa-padding"></i> Pulsing`);
     }
-    if (Enslaved.isStoringGameTime) return `<i class="fas fa-compress-arrows-alt"></i> Charging`;
-    if (BlackHoles.areNegative) return `<i class="fas fa-caret-left"></i> Inverted`;
-    if (BlackHoles.arePaused) return `<i class="fas fa-pause"></i> Paused`;
-    if (this.isPermanent) return `<i class="fas fa-infinity"></i> Permanent`;
+    if (Enslaved.isStoringGameTime) {
+      return t("hdr.bh.state.charging", `<i class="fas fa-compress-arrows-alt"></i> Charging`);
+    }
+    if (BlackHoles.areNegative) return t("hdr.bh.state.inverted", `<i class="fas fa-caret-left"></i> Inverted`);
+    if (BlackHoles.arePaused) return t("hdr.bh.state.paused", `<i class="fas fa-pause"></i> Paused`);
+    if (this.isPermanent) return t("hdr.bh.state.permanent", `<i class="fas fa-infinity"></i> Permanent`);
 
     const timeString = TimeSpan.fromSeconds(this.timeToNextStateChange).toStringShort(true);
-    if (this.isActive) return `<i class="fas fa-play"></i> Active (${timeString})`;
-    return `<i class="fas fa-redo"></i> Inactive (${timeString})`;
+    if (this.isActive) return t("hdr.bh.state.active", `<i class="fas fa-play"></i> Active ({0})`, timeString);
+    return t("hdr.bh.state.inactive", `<i class="fas fa-redo"></i> Inactive ({0})`, timeString);
   }
 
   get isActive() {
@@ -256,7 +263,7 @@ class BlackHoleState {
         this._data.phase -= this.duration;
         this._data.active = false;
         if (GameUI.notify.showBlackHoles) {
-          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);
+          GameUI.notify.blackHole(t("hdr.bh.notifyEnded", "{0} duration ended.", this.description(true)));
         }
       }
     } else if (this.phase >= this.interval) {
@@ -264,7 +271,7 @@ class BlackHoleState {
       this._data.activations++;
       this._data.active = true;
       if (GameUI.notify.showBlackHoles) {
-        GameUI.notify.blackHole(`${this.description(true)} has activated!`);
+        GameUI.notify.blackHole(t("hdr.bh.notifyActivated", "{0} has activated!", this.description(true)));
       }
     }
   }
@@ -309,9 +316,9 @@ class BlackHoleState {
 
   description(capitalized) {
     if (RealityUpgrade(20).isBought) {
-      return `Black Hole ${this.id}`;
+      return tr(`Black Hole ${this.id}`);
     }
-    return capitalized ? "The Black Hole" : "the Black Hole";
+    return tr(capitalized ? "The Black Hole" : "the Black Hole");
   }
 }
 
@@ -355,7 +362,7 @@ export const BlackHoles = {
     if (!BlackHoles.areUnlocked) return;
     const maxInversion = player.requirementChecks.reality.slowestBH <= 1e-300;
     if (ImaginaryUpgrade(24).isLockingMechanics && Ra.isRunning && maxInversion) {
-      if (!automatic) ImaginaryUpgrade(24).tryShowWarningModal("uninvert your Black Hole");
+      if (!automatic) ImaginaryUpgrade(24).tryShowWarningModal(t("hdr.bh.uninvertYourBH", "uninvert your Black Hole"));
       return;
     }
     if (player.blackHolePause) player.requirementChecks.reality.slowestBH = 1;

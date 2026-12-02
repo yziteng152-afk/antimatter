@@ -57,7 +57,7 @@ export default {
       label=""
     />
     <div v-else>
-      (Unlocked)
+      {{ t("cel1.effarig.unlocked", "(Unlocked)") }}
     </div>
   </button>
 </template>

@@ -87,7 +87,7 @@ export const zhNotify = {
 
   // ---------------------------------------------------------------- 升级 / 主题 / 选项
   "notify.reality.upgradeUnlocked": "已解锁现实升级：{0}",
-  "notify.imaginary.upgradeUnlocked": "已解锁幻想升级：{0}",
+  "notify.imaginary.upgradeUnlocked": "已解锁想象升级：{0}",
   "notify.theme.unlocked": "已解锁 {0} 主题！",
   "notify.option.completeGameFirst": "请先完成一次游戏！",
 

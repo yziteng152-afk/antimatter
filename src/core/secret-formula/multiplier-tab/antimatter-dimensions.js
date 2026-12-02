@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
@@ -8,10 +9,12 @@ import { MultiplierTabIcons } from "./icons";
 export const AD = {
   total: {
     name: dim => {
-      if (dim) return `AD ${dim} Multiplier`;
+      if (dim) return t("stats.mult.adDimMultiplier", "AD {0} Multiplier", dim);
       if (NormalChallenge(12).isRunning) {
         if (MultiplierTabHelper.actualNC12Production().eq(0)) return "Base AD Production from All Dimensions";
-        return `Base AD Production from ${MultiplierTabHelper.isNC12ProducingEven() ? "Even" : "Odd"} Dimensions`;
+        return MultiplierTabHelper.isNC12ProducingEven()
+          ? t("stats.mult.baseADProductionEven", "Base AD Production from Even Dimensions")
+          : t("stats.mult.baseADProductionOdd", "Base AD Production from Odd Dimensions");
       }
       return "Base AD Production";
     },
@@ -23,12 +26,14 @@ export const AD = {
         return formatX(singleMult, 2, 2);
       }
       const maxTier = EternityChallenge(7).isRunning ? 7 : MultiplierTabHelper.activeDimCount("AD");
-      if (NormalChallenge(12).isRunning) return `${format(MultiplierTabHelper.actualNC12Production(), 2)}/sec`;
-      return `${format(AntimatterDimensions.all
+      if (NormalChallenge(12).isRunning) {
+        return t("stats.mult.perSecond", "{0}/sec", format(MultiplierTabHelper.actualNC12Production(), 2));
+      }
+      return t("stats.mult.perSecond", "{0}/sec", format(AntimatterDimensions.all
         .filter(ad => ad.isProducing)
         .map(ad => ad.multiplier)
         .reduce((x, y) => x.times(y), DC.D1)
-        .times(AntimatterDimension(maxTier).totalAmount), 2)}/sec`;
+        .times(AntimatterDimension(maxTier).totalAmount), 2));
     },
     multValue: dim => {
       if (NormalChallenge(12).isRunning) {
@@ -60,7 +65,7 @@ export const AD = {
     icon: dim => MultiplierTabIcons.DIMENSION("AD", dim),
   },
   purchase: {
-    name: dim => (dim ? `Purchased AD ${dim}` : "Purchases"),
+    name: dim => (dim ? t("stats.mult.purchasedAD", "Purchased AD {0}", dim) : "Purchases"),
     multValue: dim => {
       const getPurchases = ad => (Laitela.continuumActive
         ? AntimatterDimension(ad).continuumValue
@@ -90,7 +95,7 @@ export const AD = {
   },
 
   dimboost: {
-    name: dim => (dim ? `Dimboosts on AD ${dim}` : "Dimboosts"),
+    name: dim => (dim ? t("stats.mult.dimboostsOnAD", "Dimboosts on AD {0}", dim) : "Dimboosts"),
     multValue: dim => (dim
       ? DimBoost.multiplierToNDTier(dim)
       : AntimatterDimensions.all
@@ -160,7 +165,7 @@ export const AD = {
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
   infinityUpgrade: {
-    name: dim => (dim ? `Infinity Upgrades (AD ${dim})` : "Infinity Upgrades"),
+    name: dim => (dim ? t("stats.mult.infinityUpgradesOnAD", "Infinity Upgrades (AD {0})", dim) : "Infinity Upgrades"),
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
         InfinityUpgrade.totalTimeMult,
@@ -232,7 +237,9 @@ export const AD = {
     icon: MultiplierTabIcons.INFINITY_POWER,
   },
   infinityChallenge: {
-    name: dim => (dim ? `Infinity Challenges (AD ${dim})` : "Infinity Challenges"),
+    name: dim => (dim
+      ? t("stats.mult.infinityChallengesOnAD", "Infinity Challenges (AD {0})", dim)
+      : "Infinity Challenges"),
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
         InfinityChallenge(3),
@@ -258,7 +265,7 @@ export const AD = {
     icon: MultiplierTabIcons.CHALLENGE("infinity"),
   },
   timeStudy: {
-    name: dim => (dim ? `Time Studies (AD ${dim})` : "Time Studies"),
+    name: dim => (dim ? t("stats.mult.timeStudiesOnAD", "Time Studies (AD {0})", dim) : "Time Studies"),
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
         TimeStudy(91),
@@ -365,7 +372,9 @@ export const AD = {
   },
 
   effectNC: {
-    name: dim => (dim ? `Normal Challenge Effect (AD ${dim})` : "Normal Challenge Effects"),
+    name: dim => (dim
+      ? t("stats.mult.normalChallengeEffectOnAD", "Normal Challenge Effect (AD {0})", dim)
+      : "Normal Challenge Effects"),
     // Depending on the challenge itself and the game state, this could be either a nerf or a buff, so we make
     // sure to render a x or / conditionally. This requires we calculate the value itself again, however
     displayOverride: dim => {
@@ -432,7 +441,9 @@ export const AD = {
     icon: MultiplierTabIcons.CHALLENGE("infinity"),
   },
   nerfIC: {
-    name: dim => (dim ? `Infinity Challenge Nerf (AD ${dim})` : "Infinity Challenge Nerf"),
+    name: dim => (dim
+      ? t("stats.mult.infinityChallengeNerfOnAD", "Infinity Challenge Nerf (AD {0})", dim)
+      : "Infinity Challenge Nerf"),
     multValue: dim => {
       let dimMults = Array.repeat(DC.D1, 9);
       if (InfinityChallenge(4).isRunning) {

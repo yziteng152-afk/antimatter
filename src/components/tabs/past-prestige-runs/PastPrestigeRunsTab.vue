@@ -47,13 +47,13 @@ export default {
     resourceText() {
       switch (this.resourceType) {
         case RECENT_PRESTIGE_RESOURCE.ABSOLUTE_GAIN:
-          return "total resource gain";
+          return this.t("stats.pastRuns.totalResourceGain", "total resource gain");
         case RECENT_PRESTIGE_RESOURCE.RATE:
-          return "resource gain rate";
+          return this.t("stats.pastRuns.resourceGainRate", "resource gain rate");
         case RECENT_PRESTIGE_RESOURCE.CURRENCY:
-          return "prestige currency";
+          return this.t("stats.pastRuns.prestigeCurrency", "prestige currency");
         case RECENT_PRESTIGE_RESOURCE.PRESTIGE_COUNT:
-          return "prestige count";
+          return this.t("stats.pastRuns.prestigeCount", "prestige count");
         default:
           throw new Error("Unrecognized Statistics tab resource type");
       }
@@ -78,7 +78,7 @@ export default {
         class="o-primary-btn o-primary-btn--subtab-option"
         @click="cycleButton()"
       >
-        Showing {{ resourceText }}
+        {{ t("stats.pastRuns.showing", "Showing {0}", resourceText) }}
       </button>
     </div>
     <PastPrestigeRunsContainer

@@ -13,25 +13,30 @@ export default {
   },
   computed: {
     removeString() {
-      if (this.isRefining) return "Refine";
-      if (this.glyphSacrificeUnlocked) return "Sacrifice";
-      return "Delete";
+      if (this.isRefining) return this.t("real.clean.refine", "Refine");
+      if (this.glyphSacrificeUnlocked) return this.t("real.clean.sacrifice", "Sacrifice");
+      return this.t("real.clean.delete", "Delete");
     },
     autoCleanTooltip() {
-      return `${this.removeString} Glyphs that are worse in every way than
-        enough other Glyphs${this.hasPerkShop ? " (ignores customized Glyphs)" : ""}`;
+      return this.t("real.clean.autoTooltip",
+        "{0} Glyphs that are worse in every way than enough other Glyphs{1}", this.removeString,
+        this.hasPerkShop ? this.t("real.clean.ignoreCustom", " (ignores customized Glyphs)") : "");
     },
     harshAutoCleanTooltip() {
-      return `${this.removeString} Glyphs that are worse in every way than
-        ANY other Glyph${this.hasPerkShop ? " (includes customized Glyphs)" : ""}`;
+      return this.t("real.clean.harshAutoTooltip",
+        "{0} Glyphs that are worse in every way than ANY other Glyph{1}", this.removeString,
+        this.hasPerkShop ? this.t("real.clean.includeCustom", " (includes customized Glyphs)") : "");
     },
     deleteRejectedTooltip() {
       const negativeWarning = AutoGlyphProcessor.hasNegativeEffectScore()
-        ? " You also have some negative Effect Filter scores; this may remove some Glyphs you normally want to keep!"
+        ? this.t("real.clean.negativeWarning",
+          " You also have some negative Effect Filter scores; this may remove some Glyphs you normally want to keep!")
         : "";
       return this.removeCount === 0
-        ? `This will not remove any Glyphs, adjust your Filter settings to remove some.`
-        : `This will remove ${quantifyInt("Glyph", this.removeCount)}!${negativeWarning}`;
+        ? this.t("real.clean.removeNone",
+          "This will not remove any Glyphs, adjust your Filter settings to remove some.")
+        : this.t("real.clean.removeCount", "This will remove {0}!{1}",
+          quantifyInt("Glyph", this.removeCount), negativeWarning);
     }
   },
   methods: {
@@ -87,13 +92,13 @@ export default {
     class="o-glyph-inventory-management-group"
   >
     <div class="l-glyph-sacrifice-options__header">
-      Remove weaker Glyphs:
+      {{ t("real.clean.header", "Remove weaker Glyphs:") }}
     </div>
     <button
       class="c-glyph-inventory-option"
       @click="autoClean"
     >
-      Purge Glyphs
+      {{ t("real.clean.purge", "Purge Glyphs") }}
       <div class="c-glyph-inventory-option__tooltip">
         {{ autoCleanTooltip }}
       </div>
@@ -102,7 +107,7 @@ export default {
       class="c-glyph-inventory-option"
       @click="harshAutoClean"
     >
-      Harsh Purge Glyphs
+      {{ t("real.clean.harshPurge", "Harsh Purge Glyphs") }}
       <div class="c-glyph-inventory-option__tooltip">
         {{ harshAutoCleanTooltip }}
       </div>
@@ -111,14 +116,14 @@ export default {
       class="c-glyph-inventory-option"
       @click="deleteAllUnprotected"
     >
-      {{ removeString }} all unprotected Glyphs
+      {{ t("real.clean.allUnprotected", "{0} all unprotected Glyphs", removeString) }}
     </button>
     <button
       v-if="hasFilter"
       class="c-glyph-inventory-option"
       @click="deleteAllRejected"
     >
-      {{ removeString }} all Glyphs rejected by filtering
+      {{ t("real.clean.allRejected", "{0} all Glyphs rejected by filtering", removeString) }}
       <div
         class="c-glyph-inventory-option__tooltip l-rejected-tooltip"
       >

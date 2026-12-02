@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 import wordShift from "../../word-shift";
 
 export const pelleRifts = {
@@ -7,7 +8,7 @@ export const pelleRifts = {
     key: "vacuum",
     name: ["Vacuum", "Hollow", "Void"],
     drainResource: "IP",
-    baseEffect: x => `IP gain ${formatX(x, 2, 2)}`,
+    baseEffect: x => t("cel3.riftEffect.ipGain", "IP gain {0}", formatX(x, 2, 2)),
     additionalEffects: () => [PelleRifts.vacuum.milestones[2]],
     strike: () => PelleStrikes.infinity,
     percentage: totalFill => Math.log10(totalFill.plus(1).log10() * 10 + 1) ** 2.5 / 100,
@@ -33,15 +34,17 @@ export const pelleRifts = {
       {
         resource: "vacuum",
         requirement: 0.06,
-        description: () => `Uncap Replicanti and make its unlock and upgrades ${formatX(1e130)} cheaper`,
+        description: () => t("cel3.riftMilestone.vacuumUncapReplicanti",
+          "Uncap Replicanti and make its unlock and upgrades {0} cheaper", formatX(1e130)),
         effect: () => 1e130
       },
       {
         resource: "vacuum",
         requirement: 0.4,
-        description: () => `${wordShift.wordCycle(PelleRifts.vacuum.name)} also affects EP gain`,
+        description: () => t("cel3.riftMilestone.vacuumAlsoEP",
+          "{0} also affects EP gain", wordShift.wordCycle(PelleRifts.vacuum.name)),
         effect: () => Decimal.pow(4, PelleRifts.vacuum.totalFill.log10() / 2 / 308 + 3),
-        formatEffect: x => `EP gain ${formatX(x, 2, 2)}`
+        formatEffect: x => t("cel3.riftEffect.epGain", "EP gain {0}", formatX(x, 2, 2))
       },
     ],
     galaxyGeneratorText: "There is not enough space left for more, you must fill in the $value"
@@ -52,7 +55,7 @@ export const pelleRifts = {
     name: ["Decay", "Collapse", "Disarray"],
     drainResource: "Replicanti",
     spendable: true,
-    baseEffect: x => `Replicanti speed ${formatX(x, 2, 2)}`,
+    baseEffect: x => t("cel3.riftEffect.replicantiSpeed", "Replicanti speed {0}", formatX(x, 2, 2)),
     additionalEffects: () => [PelleRifts.decay.milestones[0], PelleRifts.decay.milestones[2]],
     strike: () => PelleStrikes.powerGalaxies,
     // 0 - 1
@@ -72,13 +75,14 @@ export const pelleRifts = {
           const x = player.celestials.pelle.rebuyables.antimatterDimensionMult;
           return Decimal.pow(1e50, x - 9);
         },
-        formatEffect: x => `1st Infinity Dimension ${formatX(x, 2, 2)}`
+        formatEffect: x => t("cel3.riftEffect.firstID", "1st Infinity Dimension {0}", formatX(x, 2, 2))
       },
       {
         resource: "decay",
         requirement: 0.6,
-        description: () => `When Replicanti exceeds ${format(DC.E1300)},
-          all Galaxies are ${formatPercents(0.1)} more effective`,
+        description: () => t("cel3.riftMilestone.decayReplicantiGalaxies",
+          "When Replicanti exceeds {0}, all Galaxies are {1} more effective",
+          format(DC.E1300), formatPercents(0.1)),
         effect: () => (Replicanti.amount.gt(DC.E1300) ? 1.1 : 1)
       },
       {
@@ -89,7 +93,7 @@ export const pelleRifts = {
           const x = PelleRifts.totalMilestones();
           return x ** 2 - 2 * x;
         },
-        formatEffect: x => `Max RG count +${formatInt(x)}`
+        formatEffect: x => t("cel3.riftEffect.maxRG", "Max RG count +{0}", formatInt(x))
       },
     ],
     galaxyGeneratorText: "There's not enough antimatter to form new Galaxies, you need to reverse the $value"
@@ -99,7 +103,7 @@ export const pelleRifts = {
     key: "chaos",
     name: ["Chaos", "Disorder", "Impurity"],
     drainResource: ["Decay", "Collapse", "Disarray"],
-    baseEffect: x => `Time Dimensions ${formatX(x, 2, 2)}`,
+    baseEffect: x => t("cel3.riftEffect.timeDimensions", "Time Dimensions {0}", formatX(x, 2, 2)),
     strike: () => PelleStrikes.eternity,
     percentage: totalFill => totalFill / 10,
     percentageToFill: percentage => 10 * percentage,
@@ -125,8 +129,8 @@ export const pelleRifts = {
       {
         resource: "chaos",
         requirement: 0.09,
-        description: () => `${wordShift.wordCycle(PelleRifts.decay.name)} \
-        effect is always maxed and milestones always active`
+        description: () => t("cel3.riftMilestone.chaosDecayMaxed",
+          "{0} effect is always maxed and milestones always active", wordShift.wordCycle(PelleRifts.decay.name))
       },
       {
         resource: "chaos",
@@ -136,7 +140,8 @@ export const pelleRifts = {
       {
         resource: "chaos",
         requirement: 1,
-        description: () => `You gain ${formatPercents(0.01)} of your EP gained on Eternity per second`,
+        description: () => t("cel3.riftMilestone.chaosEPPercent",
+          "You gain {0} of your EP gained on Eternity per second", formatPercents(0.01)),
       },
     ],
     galaxyGeneratorText: "Your Galaxies are too fragmented, you must stabilize the $value"
@@ -146,7 +151,8 @@ export const pelleRifts = {
     key: "recursion",
     name: ["Recursion", "Dispersion", "Destruction"],
     drainResource: "EP",
-    baseEffect: x => `EP formula: log(x)/${formatInt(308)} ➜ log(x)/${formatFloat(308 - x.toNumber(), 2)}`,
+    baseEffect: x => t("cel3.riftEffect.epFormula", "EP formula: log(x)/{0} ➜ log(x)/{1}",
+      formatInt(308), formatFloat(308 - x.toNumber(), 2)),
     additionalEffects: () => [PelleRifts.recursion.milestones[0], PelleRifts.recursion.milestones[1]],
     strike: () => PelleStrikes.ECs,
     percentage: totalFill => totalFill.plus(1).log10() ** 0.4 / 4000 ** 0.4,
@@ -161,14 +167,14 @@ export const pelleRifts = {
         description: "Dimensional Boosts are more powerful based on EC completions",
         effect: () => Math.max(100 * EternityChallenges.completions ** 2, 1) *
           Math.max(1e4 ** (EternityChallenges.completions - 40), 1),
-        formatEffect: x => `Dimension Boost power ${formatX(x, 2, 2)}`
+        formatEffect: x => t("cel3.riftEffect.dimBoostPower", "Dimension Boost power {0}", formatX(x, 2, 2))
       },
       {
         resource: "recursion",
         requirement: 0.15,
         description: "Infinity Dimensions are stronger based on EC completions",
         effect: () => Decimal.pow("1e1500", ((EternityChallenges.completions - 25) / 20) ** 1.7).max(1),
-        formatEffect: x => `Infinity Dimensions ${formatX(x)}`
+        formatEffect: x => t("cel3.riftEffect.infinityDimensions", "Infinity Dimensions {0}", formatX(x))
       },
       {
         resource: "recursion",
@@ -183,7 +189,7 @@ export const pelleRifts = {
     key: "paradox",
     name: ["Paradox", "Contradiction", "Fallacy"],
     drainResource: "Dilated Time",
-    baseEffect: x => `All Dimensions ${formatPow(x, 2, 3)}`,
+    baseEffect: x => t("cel3.riftEffect.allDimensions", "All Dimensions {0}", formatPow(x, 2, 3)),
     additionalEffects: () => [PelleRifts.paradox.milestones[2]],
     strike: () => PelleStrikes.dilation,
     percentage: totalFill => totalFill.plus(1).log10() / 100,
@@ -204,7 +210,8 @@ export const pelleRifts = {
       {
         resource: "paradox",
         requirement: 0.25,
-        description: () => `Dilated Time gain becomes Tachyon Particles ${formatPow(1.4, 1, 1)}`,
+        description: () => t("cel3.riftMilestone.paradoxDTPToTP",
+          "Dilated Time gain becomes Tachyon Particles {0}", formatPow(1.4, 1, 1)),
         effect: 1.4
       },
       {
@@ -215,7 +222,7 @@ export const pelleRifts = {
           1.1075 ** (Object.values(player.dilation.rebuyables).sum() - 60),
           712
         ),
-        formatEffect: x => `Infinity Power Conversion ${formatX(x, 2, 2)}`
+        formatEffect: x => t("cel3.riftEffect.ipConversion", "Infinity Power Conversion {0}", formatX(x, 2, 2))
       },
     ],
     galaxyGeneratorText: "It should be possible to create more, but Pelle has restricted you. Disregard the $value"

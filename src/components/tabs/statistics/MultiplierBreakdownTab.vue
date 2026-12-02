@@ -76,7 +76,7 @@ export default {
         :class="subtabClassObject(option)"
         @click="clickSubtab(index)"
       >
-        {{ option.text }}
+        {{ t(`stats.mult.tab.${option.key}`, option.text) }}
       </button>
     </div>
     <div class="c-list-container">
@@ -95,14 +95,20 @@ export default {
         :is-root="true"
       />
       <div class="c-multiplier-tab-text-line">
-        Note: Entries are only expandable if they contain multiple sources which can be different values.
-        For example, any effects which affect all Dimensions of any type equally will not expand into a
-        list of eight identical numbers.
+        {{
+          t("stats.mult.note1",
+            "Note: Entries are only expandable if they contain multiple sources which can be different values. " +
+              "For example, any effects which affect all Dimensions of any type equally will not expand into a list " +
+              "of eight identical numbers.")
+        }}
         <br>
         <b>
-          Some entries may cause lag if expanded out fully. Resizing happens over 200 ms (instead of instantly)
-          in order to reduce possible adverse effects due to photosensitivity. This may cause some visual weirdness
-          after prestige events.
+          {{
+            t("stats.mult.note2",
+              "Some entries may cause lag if expanded out fully. Resizing happens over 200 ms (instead of " +
+                "instantly) in order to reduce possible adverse effects due to photosensitivity. This may cause some " +
+                "visual weirdness after prestige events.")
+          }}
         </b>
       </div>
     </div>

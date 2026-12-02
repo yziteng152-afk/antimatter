@@ -22,7 +22,8 @@ export default {
       this.visible = GameEnd.endState > END_STATE_MARKERS.SHOW_NEW_GAME && !GameEnd.removeAdditionalEnd;
       this.opacity = (GameEnd.endState - END_STATE_MARKERS.SHOW_NEW_GAME) * 2;
       this.hasMoreCosmetics = GlyphAppearanceHandler.lockedSets.length > 0;
-      this.selectedSetName = GlyphAppearanceHandler.chosenFromModal?.name ?? "None (will choose randomly)";
+      this.selectedSetName = GlyphAppearanceHandler.chosenFromModal?.name ??
+        this.t("cel3.newgame.noneSelected", "None (will choose randomly)");
     },
     startNewGame() {
       NG.startNewGame();
@@ -40,39 +41,47 @@ export default {
     :style="style"
   >
     <h2>
-      Reset the entire game, but keep Automator Scripts, Study Presets, Secret Themes, Secret Achievements, Options,
-      and Companion Glyph.
+      {{ t("cel3.newgame.resetWarning",
+           "Reset the entire game, but keep Automator Scripts, Study Presets, Secret Themes, " +
+             "Secret Achievements, Options, and Companion Glyph.") }}
     </h2>
-    <h3>You can use the button in the top-right to view the game as it is right now.</h3>
+    <h3>
+      {{ t("cel3.newgame.viewCurrent",
+           "You can use the button in the top-right to view the game as it is right now.") }}
+    </h3>
     <div class="c-new-game-button-container">
       <button
         class="c-new-game-button"
         @click="startNewGame"
       >
-        Start over?
+        {{ t("cel3.newgame.startOver", "Start over?") }}
       </button>
     </div>
     <br>
     <h3 v-if="hasMoreCosmetics">
-      For completing the game, you also unlock a new cosmetic set of your choice for Glyphs. These are freely
-      modifiable once you reach Reality again, but are purely visual and offer no gameplay bonuses.
+      {{ t("cel3.newgame.cosmeticReward",
+           "For completing the game, you also unlock a new cosmetic set of your choice for Glyphs. " +
+             "These are freely modifiable once you reach Reality again, " +
+             "but are purely visual and offer no gameplay bonuses.") }}
       <br>
       <button
         class="c-new-game-button"
         @click="openSelectionModal"
       >
-        Choose Cosmetic Set
+        {{ t("cel3.newgame.chooseCosmetic", "Choose Cosmetic Set") }}
       </button>
       <br>
       <br>
-      Selected Set: {{ selectedSetName }}
+      {{ t("cel3.newgame.selectedSet", "Selected Set: {0}", tr(selectedSetName)) }}
     </h3>
     <h3 v-else>
-      You have unlocked all Glyph cosmetic sets!
+      {{ t("cel3.newgame.allCosmetics", "You have unlocked all Glyph cosmetic sets!") }}
     </h3>
     <br>
     <h3>
-      You can also import "speedrun" to start the game again with additional tracking for speedrunning purposes.
+      {{ t("cel3.newgame.speedrun",
+           'You can also import "speedrun" to start the game again with additional tracking ' +
+             "for speedrunning purposes.") }}
     </h3>
   </div>
 </template>

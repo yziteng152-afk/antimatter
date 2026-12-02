@@ -47,14 +47,14 @@ export default {
   <div class="c-remnant-factors-container">
     <ExpandingControlBox
       container-class="c-remnant-factors"
-      label="Remnant Gain Factors"
+      :label="t('cel3.remnant.title', 'Remnant Gain Factors')"
       :style="{ opacity }"
     >
       <template #dropdown>
         <div class="c-remnant-factors-text">
-          Best AM: {{ format(best.am, 2, 2) }}<br>
-          Best IP: {{ format(best.ip, 2, 2) }}<br>
-          Best EP: {{ format(best.ep, 2, 2) }}<br><br>
+          {{ t("cel3.remnant.bestAM", "Best AM: {0}", format(best.am, 2, 2)) }}<br>
+          {{ t("cel3.remnant.bestIP", "Best IP: {0}", format(best.ip, 2, 2)) }}<br>
+          {{ t("cel3.remnant.bestEP", "Best EP: {0}", format(best.ep, 2, 2)) }}<br><br>
           <div class="l-remnant-factors-row">
             <div class="l-remnant-factors-col l-remnant-factors-col--first">
               <div class="l-remnant-factors-item">
@@ -67,16 +67,16 @@ export default {
                 log10(log10(ep){{ dilationMult[2] > 1 ? `*${dilationMult[2]}` : "" }} + 2)
               </div>
               <div class="l-remnant-factors-item">
-                Static divisor
+                {{ t("cel3.remnant.staticDivisor", "Static divisor") }}
               </div>
               <div class="l-remnant-factors-item">
-                Static power
+                {{ t("cel3.remnant.staticPower", "Static power") }}
               </div>
               <div class="l-remnant-factors-item">
-                Existing Remnants
+                {{ t("cel3.remnant.existing", "Existing Remnants") }}
               </div>
               <div class="l-remnant-factors-item">
-                Final amount
+                {{ t("cel3.remnant.final", "Final amount") }}
               </div>
             </div>
             <div class="l-remnant-factors-col">

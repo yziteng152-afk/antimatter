@@ -3,6 +3,7 @@ import { DataSet, Network } from "vis-network";
 
 import { PERK_FAMILY } from "@/core/secret-formula";
 import PerkPointLabel from "./PerkPointLabel";
+import { t as translate } from "@/core/i18n";
 
 export default {
   name: "PerksTab",
@@ -211,7 +212,7 @@ export const PerkNetwork = {
           `<span style='text-decoration: line-through;'>${perk.config.description}</span>`
         )
         : `${perk.config.description} ${perk.config.automatorPoints && !isDisabled(perk)
-          ? `(+${formatInt(perk.config.automatorPoints)} AP)`
+          ? translate("real2.perk.apSuffix", "(+{0} AP)", formatInt(perk.config.automatorPoints))
           : ""}`
       ),
       x: selectPos(perk.config).x,

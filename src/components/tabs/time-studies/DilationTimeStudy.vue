@@ -31,20 +31,26 @@ export default {
     },
     requirement() {
       if (this.id === 1) {
-        return `Requirement: ${formatInt(5)} EC11 and EC12 completions
-          and ${formatInt(this.maxTT)}/${formatInt(TimeStudy.dilation.totalTimeTheoremRequirement)}
-          total Time Theorems`;
+        return this.t("ts.study.dilation.requirement",
+          "Requirement: 5 EC11 and EC12 completions and {0}/{1} total Time Theorems",
+          formatInt(this.maxTT), formatInt(TimeStudy.dilation.totalTimeTheoremRequirement));
       }
       if (this.id === 6) {
-        const achRows = Perk.firstPerk.isBought ? "" : ` and ${formatInt(13)} rows of Achievements`;
-        return `Requirement: ${format("1e4000")} Eternity Points${achRows}`;
+        const achRows = Perk.firstPerk.isBought
+          ? ""
+          : this.t("ts.study.dilation.achRows", " and {0} rows of Achievements", formatInt(13));
+        return this.t("ts.study.dilation.requirementReality", "Requirement: {0} Eternity Points{1}",
+          format("1e4000"), achRows);
       }
       return "";
     },
     theoremTimeEstimate() {
       if (this.study.isBought || !this.study.cost || this.ttGen.eq(0)) return null;
       const time = Decimal.sub(this.study.cost, this.currTT).dividedBy(this.ttGen);
-      return time.gt(0) ? `Enough TT in ${TimeSpan.fromSeconds(time.toNumber()).toStringShort()}` : null;
+      return time.gt(0)
+        ? this.t("ts.study.dilation.ttEstimate", "Enough TT in {0}",
+          TimeSpan.fromSeconds(time.toNumber()).toStringShort())
+        : null;
     }
   },
   methods: {

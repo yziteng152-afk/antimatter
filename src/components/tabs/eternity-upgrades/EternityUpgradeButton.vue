@@ -56,7 +56,7 @@ export default {
       :config="upgrade.config"
     />
     <div v-if="!isBought && hasEU2">
-      Auto: {{ format(upgrade.config.cost / 1e10) }} Eternity Points
+      {{ t("et.upgrade.autoCost", "Auto: {0} Eternity Points", format(upgrade.config.cost / 1e10)) }}
     </div>
     <CostDisplay
       v-else-if="!isBought"

@@ -52,14 +52,14 @@ export default {
     :class="buttonClassObject"
     @click="manualArmageddon"
   >
-    <span v-if="isHeader">You cannot escape a Doomed Reality!<br></span>
+    <span v-if="isHeader">{{ t("cel3.armageddon.escape", "You cannot escape a Doomed Reality!") }}<br></span>
     <span class="c-remnant-gain-display">
-      Armageddon for
+      {{ t("cel3.armageddon.forPrefix", "Armageddon for") }}
       <span class="c-remnant-gain">{{ remnants }}</span>
-      Remnants
+      {{ t("cel3.armageddon.remnantsSuffix", "Remnants") }}
     </span>
     <br>
-    Reality Shards
+    {{ t("cel3.armageddon.shardsPrefix", "Reality Shards") }}
     <span class="c-reality-shard-gain">{{ format(realityShardGain, 2, 2) }}</span>/s ➜
     <span class="c-reality-shard-gain">{{ format(nextRealityShardGain, 2, 2) }}</span>/s
   </button>

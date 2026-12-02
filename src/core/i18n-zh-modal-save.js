@@ -113,7 +113,7 @@ export const zhModalSave = {
   "save.speedrun.cancel": "取消",
 
   // ---------------------------------------------------------------- 升级机制锁定（UpgradeMechanicLockModal）
-  "save.upgradeLock.imaginary": "幻想升级",
+  "save.upgradeLock.imaginary": "想象升级",
   "save.upgradeLock.reality": "现实升级",
   "save.upgradeLock.title": "{0}条件锁定",
   "save.upgradeLock.confirmPrefix": "你确定要",

@@ -42,7 +42,7 @@ export default {
       type="studies"
       class="l-hint-text--time-study"
     >
-      {{ id }} Triad
+      {{ t("ts.study.triad", "{0} Triad", id) }}
     </HintText>
     <DescriptionDisplay :config="study.config" />
     <EffectDisplay

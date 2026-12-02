@@ -16,11 +16,11 @@ export default {
   computed: {
     baseSpeedText() {
       if (this.isStopped) {
-        return "Stopped (storing real time)";
+        return this.t("hdr.speed.stopped", "Stopped (storing real time)");
       }
       const speed = this.formatNumber(this.baseSpeed);
       if (this.isEC12) {
-        return `${speed} (fixed)`;
+        return this.t("hdr.speed.fixed", "{0} (fixed)", speed);
       }
       return `${speed}`;
     },
@@ -30,8 +30,8 @@ export default {
     baseText() {
       if (!this.hasSeenAlteredSpeed) return null;
       return this.baseSpeed === 1
-        ? "The game is running at normal speed."
-        : `Game speed is altered: ${this.baseSpeedText}`;
+        ? this.t("hdr.speed.normal", "The game is running at normal speed.")
+        : this.t("hdr.speed.altered", "Game speed is altered: {0}", this.baseSpeedText);
     }
   },
   methods: {

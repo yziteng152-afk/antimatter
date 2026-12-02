@@ -1,5 +1,7 @@
 import { DC } from "../../constants";
 
+import { t } from "../../i18n";
+
 export const GlyphCombiner = Object.freeze({
   /**
    * @param {number[]} x
@@ -220,17 +222,25 @@ export const glyphEffects = {
     isGenerated: true,
     glyphTypes: ["replication"],
     singleDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `Multiply Dilated Time \n[and Replicanti speed] by \n+{value} per ${format(DC.E10000)} replicanti`
-      : `Multiply Dilated Time gain by \n+{value} per ${format(DC.E10000)} replicanti`),
+      ? t("real.glyphEffect.replicationdtgain.single.added",
+        "Multiply Dilated Time \n[and Replicanti speed] by \n+{value} per {0} replicanti", format(DC.E10000))
+      : t("real.glyphEffect.replicationdtgain.single",
+        "Multiply Dilated Time gain by \n+{value} per {0} replicanti", format(DC.E10000))),
     totalDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `Multiply Dilated Time and Replication speed by +{value} per ${format(DC.E10000)} replicanti`
-      : `Multiply Dilated Time gain by +{value} per ${format(DC.E10000)} replicanti`),
+      ? t("real.glyphEffect.replicationdtgain.total.added",
+        "Multiply Dilated Time and Replication speed by +{value} per {0} replicanti", format(DC.E10000))
+      : t("real.glyphEffect.replicationdtgain.total",
+        "Multiply Dilated Time gain by +{value} per {0} replicanti", format(DC.E10000))),
     genericDesc: () => (GlyphAlteration.isAdded("replication")
-      ? "Dilated Time+Replicanti mult from replicanti"
-      : "Dilated Time gain multiplier from replicanti"),
+      ? t("real.glyphEffect.replicationdtgain.generic.added",
+        "Dilated Time+Replicanti mult from replicanti")
+      : t("real.glyphEffect.replicationdtgain.generic",
+        "Dilated Time gain multiplier from replicanti")),
     shortDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `×DT and repl. by +{value} per ${format(DC.E10000)} replicanti`
-      : `×DT by +{value} per ${format(DC.E10000)} replicanti`),
+      ? t("real.glyphEffect.replicationdtgain.short.added",
+        "×DT and repl. by +{value} per {0} replicanti", format(DC.E10000))
+      : t("real.glyphEffect.replicationdtgain.short",
+        "×DT by +{value} per {0} replicanti", format(DC.E10000))),
     effect: (level, strength) => 0.0003 * Math.pow(level, 0.3) * Math.pow(strength, 0.65),
     formatEffect: x => format(10000 * x, 2, 2),
     formatSingleEffect: x => format(10000 * x, 2, 2),

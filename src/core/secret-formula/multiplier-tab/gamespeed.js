@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
 
@@ -6,8 +8,12 @@ export const gamespeed = {
   total: {
     name: "Game speed",
     displayOverride: () => {
-      if (Enslaved.isStoringRealTime) return `Set to ${format(0)} (storing real time)`;
-      if (EternityChallenge(12).isRunning) return `${formatX(1)}/${formatInt(1000)} (fixed)`;
+      if (Enslaved.isStoringRealTime) {
+        return t("stats.mult.gameSpeedStoringRealTime", "Set to {0} (storing real time)", format(0));
+      }
+      if (EternityChallenge(12).isRunning) {
+        return t("stats.mult.gameSpeedFixed", "{0}/{1} (fixed)", formatX(1), formatInt(1000));
+      }
       const curr = getGameSpeedupFactor();
 
       const bh = MultiplierTabHelper.blackHoleSpeeds();
@@ -17,7 +23,7 @@ export const gamespeed = {
       const avgSpeed = Enslaved.isAutoReleasing
         ? getGameSpeedupForDisplay()
         : curr / currBH * avgBH;
-      const avgString = ` (current) | ${formatX(avgSpeed, 2, 2)} (average)`;
+      const avgString = t("stats.mult.gameSpeedAverage", " (current) | {0} (average)", formatX(avgSpeed, 2, 2));
       return `${formatX(curr, 2, 2)}${curr === avgSpeed ? "" : avgString}`;
     },
     multValue: () => getGameSpeedupForDisplay(),

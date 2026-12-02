@@ -1,4 +1,6 @@
 <script>
+import { t } from "@/core/i18n";
+
 import RealityUpgradeButton from "./RealityUpgradeButton";
 
 export default {
@@ -8,12 +10,13 @@ export default {
   },
   computed: {
     upgrades: () => RealityUpgrades.all,
-    costScalingTooltip: () => `Prices start increasing faster above ${format(1e30)} RM and then even faster
-      above ${format(Decimal.NUMBER_MAX_VALUE, 1)} RM`,
-    possibleTooltip: () => `Checkered upgrades are impossible to unlock this Reality. Striped upgrades are
-      still possible.`,
-    lockTooltip: () => `This will only function if you have not already failed the condition or
-      unlocked the upgrade.`,
+    costScalingTooltip: () => t("real.upg.costScalingTooltip",
+      "Prices start increasing faster above {0} RM and then even faster above {1} RM",
+      format(1e30), format(Decimal.NUMBER_MAX_VALUE, 1)),
+    possibleTooltip: () => t("real.upg.possibleTooltip",
+      "Checkered upgrades are impossible to unlock this Reality. Striped upgrades are still possible."),
+    lockTooltip: () => t("real.upg.lockTooltip",
+      "This will only function if you have not already failed the condition or unlocked the upgrade."),
   },
   methods: {
     id(row, column) {
@@ -26,30 +29,37 @@ export default {
 <template>
   <div class="l-reality-upgrade-grid">
     <div class="c-reality-upgrade-infotext">
-      Mouseover <i class="fas fa-question-circle" /> icons for additional information.
+      {{ t("real.upg.info.mouseoverPrefix", "Mouseover") }} <i class="fas fa-question-circle" />
+      {{ t("real.upg.info.mouseoverSuffix", "icons for additional information.") }}
       <br>
-      The first row of upgrades can be purchased endlessly for increasing costs
+      {{ t("real.upg.info.firstRowPrefix",
+           "The first row of upgrades can be purchased endlessly for increasing costs") }}
       <span :ach-tooltip="costScalingTooltip">
         <i class="fas fa-question-circle" />
-      </span>
-      and the rest are single-purchase.
+      </span>{{ t("real.upg.info.firstRowSuffix", " and the rest are single-purchase.") }}
       <br>
-      Single-purchase upgrades also have requirements which, once completed, permanently unlock the ability
-      to purchase the upgrades at any point.
+      {{ t("real.upg.info.singlePurchase",
+           "Single-purchase upgrades also have requirements which, once completed, permanently unlock the ability " +
+             "to purchase the upgrades at any point.") }}
       <span :ach-tooltip="possibleTooltip">
         <i class="fas fa-question-circle" />
       </span>
       <br>
-      Locked upgrades show their requirement and effect by default; unlocked ones show
-      their effect, current bonus, and cost. Hold shift to swap this behavior.
+      {{ t("real.upg.info.locked",
+           "Locked upgrades show their requirement and effect by default; unlocked ones show " +
+             "their effect, current bonus, and cost. Hold shift to swap this behavior.") }}
       <br>
-      You can shift-click upgrades with <i class="fas fa-lock-open" /> to make the game prevent you
-      from doing anything this Reality which would cause you to fail their unlock condition.
+      {{ t("real.upg.info.lockPrefix", "You can shift-click upgrades with") }}
+      <i class="fas fa-lock-open" />
+      {{ t("real.upg.info.lockSuffix",
+           "to make the game prevent you from doing anything this Reality which would cause you to fail their " +
+             "unlock condition.") }}
       <span :ach-tooltip="lockTooltip">
         <i class="fas fa-question-circle" />
       </span>
       <br>
-      Every completed row of purchased upgrades increases your Glyph level by {{ formatInt(1) }}.
+      {{ t("real.upg.info.rowGlyphLevel",
+           "Every completed row of purchased upgrades increases your Glyph level by {0}.", formatInt(1)) }}
     </div>
     <div
       v-for="row in 5"

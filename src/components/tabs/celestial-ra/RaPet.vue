@@ -49,7 +49,19 @@ export default {
       return this.petConfig.pet;
     },
     name() {
-      return this.pet.name;
+      return this.tr(this.pet.name);
+    },
+    titleName() {
+      return this.pet.id === "enslaved" ? this.t("cel2.ra.pet.nameless", "Nameless") : this.name;
+    },
+    titleText() {
+      return this.t("cel2.ra.pet.levelTitle", "{0} Level {1}/{2}",
+        this.titleName, formatInt(this.level), formatInt(this.levelCap));
+    },
+    memoriesText() {
+      return this.pet.id === "enslaved"
+        ? this.t("cel2.ra.pet.haveMemories", "{0} have {1}", this.name, quantify("Memory", this.memories, 2))
+        : this.t("cel2.ra.pet.hasMemories", "{0} has {1}", this.name, quantify("Memory", this.memories, 2));
     },
     petStyle() {
       return {
@@ -60,10 +72,10 @@ export default {
       return this.pet.unlocks;
     },
     chunkTooltip() {
-      return `Based on ${this.pet.chunkGain}`;
+      return this.t("cel2.ra.pet.basedOn", "Based on {0}", this.tr(this.pet.chunkGain));
     },
     memoryGainTooltip() {
-      return `Based on ${this.pet.memoryGain}`;
+      return this.t("cel2.ra.pet.basedOn", "Based on {0}", this.tr(this.pet.memoryGain));
     },
   },
   methods: {
@@ -138,7 +150,7 @@ export default {
     >
       <div class="c-ra-pet-title">
         <!-- The full name doesn't fit here, so we shorten it as a special case -->
-        {{ pet.id === "enslaved" ? "Nameless" : name }} Level {{ formatInt(level) }}/{{ formatInt(levelCap) }}
+        {{ titleText }}
       </div>
       <div
         v-if="showScalingUpgrade"
@@ -149,7 +161,7 @@ export default {
       <br v-else>
       <div v-if="!isCapped">
         <div>
-          {{ name }} {{ pet.id === "enslaved" ? "have" : "has" }} {{ quantify("Memory", memories, 2) }}
+          {{ memoriesText }}
         </div>
       </div>
       <div
@@ -168,18 +180,18 @@ export default {
                 class="c-ra-pet-upgrade__tooltip"
               >
                 <div class="c-ra-pet-upgrade__tooltip__name">
-                  {{ name }}'s Recollection
+                  {{ t("cel2.ra.pet.recollection", "{0}'s Recollection", name) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__description">
-                  Gain {{ formatPercents(0.3) }} more Memories
+                  {{ t("cel2.ra.pet.memoryGainMore", "Gain {0} more Memories", formatPercents(0.3)) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__footer">
-                  Cost: {{ quantify("Memory", memoryUpgradeCost, 2, 2) }}
+                  {{ t("cel2.ra.pet.cost", "Cost: {0}", quantify("Memory", memoryUpgradeCost, 2, 2)) }}
                   <span v-if="memories <= memoryUpgradeCost">
                     {{ nextMemoryUpgradeEstimate }}
                   </span>
                   <br>
-                  Currently: {{ formatX(currentMemoryMult, 2, 2) }}
+                  {{ t("cel2.ra.pet.currently", "Currently: {0}", formatX(currentMemoryMult, 2, 2)) }}
                 </div>
               </div>
               <div
@@ -187,10 +199,10 @@ export default {
                 class="c-ra-pet-upgrade__tooltip"
               >
                 <div class="c-ra-pet-upgrade__tooltip__name">
-                  {{ name }}'s Recollection
+                  {{ t("cel2.ra.pet.recollection", "{0}'s Recollection", name) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__description">
-                  Capped: {{ formatX(currentMemoryMult, 2, 2) }}
+                  {{ t("cel2.ra.pet.capped", "Capped: {0}", formatX(currentMemoryMult, 2, 2)) }}
                 </div>
               </div>
             </div>
@@ -212,18 +224,18 @@ export default {
                 class="c-ra-pet-upgrade__tooltip"
               >
                 <div class="c-ra-pet-upgrade__tooltip__name">
-                  {{ name }}'s Fragmentation
+                  {{ t("cel2.ra.pet.fragmentation", "{0}'s Fragmentation", name) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__description">
-                  Gain {{ formatPercents(0.5) }} more Memory Chunks
+                  {{ t("cel2.ra.pet.chunkGainMore", "Gain {0} more Memory Chunks", formatPercents(0.5)) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__footer">
-                  Cost: {{ quantify("Memory", chunkUpgradeCost, 2, 2) }}
+                  {{ t("cel2.ra.pet.cost", "Cost: {0}", quantify("Memory", chunkUpgradeCost, 2, 2)) }}
                   <span v-if="memories <= chunkUpgradeCost">
                     {{ nextMemoryChunkUpgradeEstimate }}
                   </span>
                   <br>
-                  Currently: {{ formatX(currentChunkMult, 2, 2) }}
+                  {{ t("cel2.ra.pet.currently", "Currently: {0}", formatX(currentChunkMult, 2, 2)) }}
                 </div>
               </div>
               <div
@@ -231,10 +243,10 @@ export default {
                 class="c-ra-pet-upgrade__tooltip"
               >
                 <div class="c-ra-pet-upgrade__tooltip__name">
-                  {{ name }}'s Fragmentation
+                  {{ t("cel2.ra.pet.fragmentation", "{0}'s Fragmentation", name) }}
                 </div>
                 <div class="c-ra-pet-upgrade__tooltip__description">
-                  Capped: {{ formatX(currentChunkMult, 2, 2) }}
+                  {{ t("cel2.ra.pet.capped", "Capped: {0}", formatX(currentChunkMult, 2, 2)) }}
                 </div>
               </div>
             </div>
@@ -253,17 +265,21 @@ export default {
       </div>
       <div v-if="!isCapped">
         <div>
-          {{ quantify("Memory Chunk", memoryChunks, 2, 2) }}, {{ quantify("Memory", memoriesPerSecond, 2, 2) }}/sec
+          {{ t("cel2.ra.pet.chunksPerSecond", "{0}, {1}/sec",
+               quantify("Memory Chunk", memoryChunks, 2, 2),
+               quantify("Memory", memoriesPerSecond, 2, 2)) }}
         </div>
         <div>
-          Gaining {{ quantify("Memory Chunk", memoryChunksPerSecond, 2, 2) }}/sec
+          {{ t("cel2.ra.pet.gainingPerSecond", "Gaining {0}/sec",
+               quantify("Memory Chunk", memoryChunksPerSecond, 2, 2)) }}
           <span :ach-tooltip="chunkTooltip">
             <i class="fas fa-question-circle" />
           </span>
         </div>
       </div>
       <div v-if="memoryMultiplier > 1 && !isRaCapped">
-        Multiplying all Memory production by {{ format(memoryMultiplier, 2, 3) }}
+        {{ t("cel2.ra.pet.multiplyingMemory", "Multiplying all Memory production by {0}",
+             format(memoryMultiplier, 2, 3)) }}
         <span :ach-tooltip="memoryGainTooltip">
           <i class="fas fa-question-circle" />
         </span>

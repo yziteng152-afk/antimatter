@@ -82,20 +82,23 @@ export default {
       const effarigAlchemyResource = AlchemyResources.all.filter(res => res.unlockedAt === this.level + 1)[0];
       switch (this.pet.name) {
         case "Teresa":
-          return "You can charge an additional Infinity Upgrade";
+          return this.t("cel2.ra.pet.scaling.chargedIU", "You can charge an additional Infinity Upgrade");
         case "Effarig":
-          return `Unlock the ${effarigAlchemyResource.name} resource in Glyph Alchemy, which
-          ${effarigAlchemyResource.description}`;
+          return this.t("cel2.ra.pet.scaling.effarig",
+            "Unlock the {0} resource in Glyph Alchemy, which {1}",
+            this.tr(effarigAlchemyResource.name), this.tr(effarigAlchemyResource.description));
         case "Enslaved":
-          return `${formatX(20)} to stored game time, and you can store an additional hour of real time`;
+          return this.t("cel2.ra.pet.scaling.enslaved",
+            "{0} to stored game time, and you can store an additional hour of real time", formatX(20));
         case "V":
-          return "You can purchase an additional Triad Study";
+          return this.t("cel2.ra.pet.scaling.triad", "You can purchase an additional Triad Study");
         default:
           return "false";
       }
     },
     reward() {
-      return (typeof this.nextUnlock.reward === "function") ? this.nextUnlock.reward() : this.nextUnlock.reward;
+      const unlockReward = this.nextUnlock.reward;
+      return typeof unlockReward === "function" ? this.trNorm(unlockReward()) : this.trNorm(unlockReward);
     }
   },
   methods: {
@@ -130,7 +133,7 @@ export default {
       <span class="fas fa-arrow-up" />
       <div class="c-ra-pet-upgrade__tooltip">
         <div class="c-ra-pet-upgrade__tooltip__name">
-          Level {{ pet.name }} to {{ formatInt(level + 1) }}
+          {{ t("cel2.ra.pet.levelUp", "Level {0} to {1}", tr(pet.name), formatInt(level + 1)) }}
         </div>
         <div class="c-ra-pet-upgrade__tooltip__description">
           {{ reward }}
@@ -142,7 +145,7 @@ export default {
           </div>
         </div>
         <div class="c-ra-pet-upgrade__tooltip__footer">
-          Cost: {{ quantify("Memory", requiredMemories, 2, 2) }}
+          {{ t("cel2.ra.pet.cost", "Cost: {0}", quantify("Memory", requiredMemories, 2, 2)) }}
           <span v-if="memories <= requiredMemories">{{ nextLevelEstimate }}</span>
         </div>
       </div>

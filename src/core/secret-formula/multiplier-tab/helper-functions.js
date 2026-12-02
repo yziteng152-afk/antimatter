@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 
 export const MultiplierTabHelper = {
   // Helper method for counting enabled dimensions
@@ -200,7 +201,9 @@ export const MultiplierTabHelper = {
   },
 
   pluralizeDimensions(dims) {
-    return dims === 1 ? "Dimension\xa0" : "Dimensions";
+    return dims === 1
+      ? t("stats.mult.dimensionSingular", "Dimension\xa0")
+      : t("stats.mult.dimensionPlural", "Dimensions");
   },
 
   // All of the following NC12-related functions are to make the parsing within the GameDB entry easier in terms of

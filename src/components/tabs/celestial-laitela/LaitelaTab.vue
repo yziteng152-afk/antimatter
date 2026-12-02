@@ -43,6 +43,13 @@ export default {
         color: this.isDMCapped ? "var(--color-bad)" : "",
       };
     },
+    maxEverSuffix() {
+      return this.isDoomed
+        ? this.t("cel2.laitela.maxEverEnd", ".")
+        : this.t("cel2.laitela.maxEverContinuum",
+          ", giving {0} more purchases from Continuum.",
+          this.formatPercents(this.matterExtraPurchasePercentage, 2));
+    },
   },
   methods: {
     update() {
@@ -85,35 +92,36 @@ export default {
         class="o-primary-btn--subtab-option"
         @click="showLaitelaHowTo()"
       >
-        Click for Lai'tela info
+        {{ t("cel2.laitela.infoButton", "Click for Lai'tela info") }}
       </PrimaryButton>
       <PrimaryButton
         class="o-primary-btn--subtab-option"
         @click="maxAll"
       >
-        Max all Dark Matter Dimensions
+        {{ t("cel2.laitela.maxAll", "Max all Dark Matter Dimensions") }}
       </PrimaryButton>
     </div>
     <div class="o-laitela-matter-amount">
-      You have
+      {{ t("cel2.laitela.youHave", "You have") }}
       <span :style="styleObject">{{ format(darkMatter, 2) }}</span>
-      Dark Matter<span v-if="isDMCapped"> (capped)</span>.
-      <span v-if="!isDMCapped">(Average: {{ format(darkMatterGain, 2, 2) }}/s)</span>
+      {{ isDMCapped
+        ? t("cel2.laitela.darkMatterCapped", "Dark Matter (capped).")
+        : t("cel2.laitela.darkMatter", "Dark Matter.") }}
+      <span v-if="!isDMCapped">{{ t("cel2.laitela.average", "(Average: {0}/s)", format(darkMatterGain, 2, 2)) }}</span>
     </div>
     <div class="o-laitela-matter-amount">
-      Your maximum Dark Matter ever is
-      <span :style="styleObject">{{ format(maxDarkMatter, 2) }}</span><span v-if="!isDoomed">,
-        giving {{ formatPercents(matterExtraPurchasePercentage, 2) }} more purchases from Continuum</span>.
+      {{ t("cel2.laitela.maxEverPrefix", "Your maximum Dark Matter ever is") }}
+      <span :style="styleObject">{{ format(maxDarkMatter, 2) }}</span>{{ maxEverSuffix }}
     </div>
     <div class="o-laitela-matter-amount">
-      Dark Matter Dimensions are unaffected by storing real time.
+      {{ t("cel2.laitela.unaffectedByStoring", "Dark Matter Dimensions are unaffected by storing real time.") }}
     </div>
     <h2
       v-if="!singularitiesUnlocked"
       class="c-laitela-singularity-container"
     >
-      Unlock Singularities in {{ singularityWaitTime }}.
-      ({{ format(darkEnergy, 2, 2) }}/{{ format(singularityCap, 2) }} Dark Energy)
+      {{ t("cel2.laitela.unlockSingularities", "Unlock Singularities in {0}. ({1}/{2} Dark Energy)",
+           singularityWaitTime, format(darkEnergy, 2, 2), format(singularityCap, 2)) }}
     </h2>
     <SingularityPane v-if="singularitiesUnlocked" />
     <LaitelaAutobuyerPane v-if="autobuyersUnlocked" />

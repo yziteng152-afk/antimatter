@@ -22,7 +22,7 @@ export default {
       const value2 = this.effectConfig.conversion === undefined
         ? ""
         : this.effectConfig.formatSecondaryEffect(this.effectConfig.conversion(baseValue));
-      const desc = this.effectConfig.totalDesc;
+      const desc = this.tr(this.effectConfig.totalDesc);
       return desc
         .replace("{value}", value1)
         .replace("{value2}", value2);

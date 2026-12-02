@@ -137,8 +137,8 @@ export const zhUpgrades = {
 
   // ---------------------------------------------------------------- Imaginary upgrade descriptions
   "Time Dimension power based on total antimatter": "时间维度幂次效果根据反物质总量提升",
-  "Gain free Dimboosts based on Imaginary rebuyable count": "根据已购买的幻想可重复升级数量获得免费维度提升",
-  "Increase Imaginary Machine Cap based on Imaginary Upgrades purchased": "根据已购买的幻想升级数量提高幻想机器上限",
+  "Gain free Dimboosts based on Imaginary rebuyable count": "根据已购买的想象可重复升级数量获得免费维度提升",
+  "Increase Imaginary Machine Cap based on Imaginary Upgrades purchased": "根据已购买的想象升级数量提高幻想机器上限",
   "Unlock the 2nd Dark Matter Dimension": "解锁第 2 暗物质维度",
   "Unlock the 3rd Dark Matter Dimension": "解锁第 3 暗物质维度",
   "Unlock the 4th Dark Matter Dimension": "解锁第 4 暗物质维度",

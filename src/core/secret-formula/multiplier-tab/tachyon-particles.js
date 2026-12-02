@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabIcons } from "./icons";
 
@@ -43,7 +44,7 @@ export const TP = {
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
   dilation: {
-    name: () => `Dilation Upgrade - Repeatable ${formatX(3)} TP`,
+    name: () => t("stats.mult.repeatableDilationUpgrade", "Dilation Upgrade - Repeatable {0} TP", formatX(3)),
     multValue: () => DilationUpgrade.tachyonGain.effectOrDefault(1),
     isActive: () => DilationUpgrade.tachyonGain.canBeApplied,
     icon: MultiplierTabIcons.UPGRADE("dilation"),

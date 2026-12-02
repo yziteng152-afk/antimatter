@@ -33,11 +33,13 @@ export default {
 
 <template>
   <div class="c-reality-currency">
-    You have
+    {{ t("header.youHave", "You have") }}
     <b :class="resourceClass()">
       {{ currencyValue }}
     </b>
-    {{ currencyName }}.
+    {{ isDoomed
+      ? t("hdr.realityShardsUnit", "{0}.", currencyName)
+      : t("hdr.realityMachinesUnit", "{0}.", currencyName) }}
   </div>
 </template>
 

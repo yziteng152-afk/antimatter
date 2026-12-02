@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
@@ -8,13 +9,13 @@ import { MultiplierTabIcons } from "./icons";
 export const ID = {
   total: {
     name: dim => {
-      if (dim) return `ID ${dim} Multiplier`;
+      if (dim) return t("stats.mult.idDimMultiplier", "ID {0} Multiplier", dim);
       if (EternityChallenge(7).isRunning) return "AD7 Production";
       return "Infinity Power Production";
     },
     displayOverride: dim => (dim
       ? formatX(InfinityDimension(dim).multiplier, 2)
-      : `${format(InfinityDimension(1).productionPerSecond, 2)}/sec`
+      : t("stats.mult.perSecond", "{0}/sec", format(InfinityDimension(1).productionPerSecond, 2))
     ),
     multValue: dim => (dim
       ? InfinityDimension(dim).multiplier
@@ -36,7 +37,7 @@ export const ID = {
     icon: dim => MultiplierTabIcons.DIMENSION("ID", dim),
   },
   purchase: {
-    name: dim => (dim ? `Purchased ID ${dim}` : "Purchases"),
+    name: dim => (dim ? t("stats.mult.purchasedID", "Purchased ID {0}", dim) : "Purchases"),
     multValue: dim => {
       const getMult = id => Decimal.pow(InfinityDimension(id).powerMultiplier,
         Math.floor(InfinityDimension(id).baseAmount / 10));
@@ -132,7 +133,7 @@ export const ID = {
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
   timeStudy: {
-    name: dim => (dim ? `Time Studies (ID ${dim})` : "Time Studies"),
+    name: dim => (dim ? t("stats.mult.timeStudiesOnID", "Time Studies (ID {0})", dim) : "Time Studies"),
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
         TimeStudy(82),
@@ -195,7 +196,9 @@ export const ID = {
     icon: MultiplierTabIcons.CHALLENGE("infinity"),
   },
   eternityChallenge: {
-    name: dim => (dim ? `Eternity Challenges (ID ${dim})` : " Eternity Challenges"),
+    name: dim => (dim
+      ? t("stats.mult.eternityChallengesOnID", "Eternity Challenges (ID {0})", dim)
+      : t("stats.mult.eternityChallenges", " Eternity Challenges")),
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
         EternityChallenge(4).reward,
@@ -218,8 +221,8 @@ export const ID = {
       const tickRate = Tickspeed.perSecond;
       const activeDims = MultiplierTabHelper.activeDimCount("ID");
       const dimString = MultiplierTabHelper.pluralizeDimensions(activeDims);
-      return `${format(tickRate, 2, 2)}/sec on ${formatInt(activeDims)} ${dimString}
-        ➜ ${formatX(tickRate.pow(activeDims), 2, 2)}`;
+      return t("stats.mult.tickspeedOnDimensions", "{0}/sec on {1} {2} ➜ {3}",
+        format(tickRate, 2, 2), formatInt(activeDims), dimString, formatX(tickRate.pow(activeDims), 2, 2));
     },
     multValue: () => Tickspeed.perSecond.pow(8),
     isActive: () => EternityChallenge(7).isRunning,

@@ -26,7 +26,7 @@ export default {
       return GlyphAppearanceHandler.getBorderColor(this.glyphType);
     },
     description() {
-      return this.effect.genericDesc;
+      return this.tr(this.effect.genericDesc);
     },
     classObject() {
       return this.isActive ? "c-auto-sac-type-tab__effect-desc--active" : "c-auto-sac-type-tab__effect-desc--inactive";
@@ -39,13 +39,16 @@ export default {
       const effarigSettings = this.effarigSettings;
       if (effarigSettings.RM && effarigSettings.glyph &&
         (this.effect.id === "effarigrm" || this.effect.id === "effarigglyph")) {
-        return "RM multiplier and Glyph instability cannot occur together on the same Glyph!";
+        return this.t("real.autosac.exclusionBoth",
+          "RM multiplier and Glyph instability cannot occur together on the same Glyph!");
       }
       if (this.effect.id === "effarigrm" && effarigSettings.glyph) {
-        return "This effect is mutually exclusive with Glyph instability!";
+        return this.t("real.autosac.exclusionInstability",
+          "This effect is mutually exclusive with Glyph instability!");
       }
       if (this.effect.id === "effarigglyph" && effarigSettings.RM) {
-        return "This effect is mutually exclusive with RM multiplier!";
+        return this.t("real.autosac.exclusionRM",
+          "This effect is mutually exclusive with RM multiplier!");
       }
       return "";
     },

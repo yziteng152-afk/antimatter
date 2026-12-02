@@ -116,14 +116,14 @@ export default {
             <b>{{ t("misc.enslavedHints.exposedCrack", "You have exposed a crack in the Reality:") }}</b>
           </span>
           <br>
-          - {{ entry[1].hintInfo }}
+          - {{ trNorm(entry[1].hintInfo) }}
           <br>
-          - {{ entry[1].hasProgress ? entry[1].completedInfo : "?????" }}
+          - {{ trNorm(entry[1].hasProgress ? entry[1].completedInfo : "?????") }}
         </div>
         <div v-else>
           <i class="fa-solid fa-shapes" /> <b>{{ t("misc.enslavedHints.glyphHint", "Glyph hint:") }}</b>
           <br>
-          {{ entry[1] }}
+          {{ trNorm(entry[1]) }}
         </div>
         <br>
       </div>

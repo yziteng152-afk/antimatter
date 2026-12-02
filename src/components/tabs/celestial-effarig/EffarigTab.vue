@@ -85,7 +85,7 @@ export default {
     },
     startRun() {
       if (this.isDoomed) return;
-      Modal.celestials.show({ name: "Effarig's", number: 1 });
+      Modal.celestials.show({ name: this.t("cel1.effarig.possessive", "Effarig's"), number: 1 });
     },
     createCursedGlyph() {
       Glyphs.giveCursedGlyph();
@@ -100,39 +100,41 @@ export default {
     <div class="l-effarig-shop-and-run">
       <div class="l-effarig-shop">
         <div class="c-effarig-relics">
-          You have {{ quantify("Relic Shard", relicShards, 2, 0) }}.
+          {{ t("cel1.have", "You have {0}.", quantify("Relic Shard", relicShards, 2, 0)) }}
           <br>
           <span v-if="relicShardRarityAlwaysMax">
-            The rarity of new Glyphs is being increased by +{{ formatPercents(shardRarityBoost, 2) }}.
+            {{ t("cel1.effarig.rarityAlwaysMax",
+                 "The rarity of new Glyphs is being increased by +{0}.",
+                 formatPercents(shardRarityBoost, 2)) }}
           </span>
           <span v-else>
-            Each new Glyph will have its rarity increased
+            {{ t("cel1.effarig.rarityLine1", "Each new Glyph will have its rarity increased") }}
             <br>
-            by a random value between +{{ formatPercents(0) }} and +{{ formatPercents(shardRarityBoost, 2) }}.
+            {{ t("cel1.effarig.rarityLine2", "by a random value between +{0} and +{1}.",
+                 formatPercents(0), formatPercents(shardRarityBoost, 2)) }}
           </span>
           <span v-if="shardPower > 1">
             <br>
-            Glyph Sacrifice gain is also being raised to {{ formatPow(shardPower, 0, 2) }}.
+            {{ t("cel1.effarig.sacrificePow",
+                 "Glyph Sacrifice gain is also being raised to {0}", formatPow(shardPower, 0, 2)) }}
           </span>
         </div>
         <div class="c-effarig-relic-description">
-          You will gain {{ quantify("Relic Shard", shardsGained, 2) }} next Reality
-          ({{ format(currentShardsRate, 2) }}/min).
+          {{ t("cel1.effarig.shardsNext", "You will gain {0} next Reality ({1}/min).",
+               quantify("Relic Shard", shardsGained, 2), format(currentShardsRate, 2)) }}
           <span v-if="amplification !== 0">
             <br>
-            Due to amplification of your current Reality,
+            {{ t("cel1.effarig.ampLine1", "Due to amplification of your current Reality,") }}
             <br>
-            you will actually gain a total of
-            {{ quantify("Relic Shard", amplifiedShards, 2) }} ({{ format(amplifiedShardsRate, 2) }}/min).
+            {{ t("cel1.effarig.ampLine2", "you will actually gain a total of {0} ({1}/min).",
+                 quantify("Relic Shard", amplifiedShards, 2), format(amplifiedShardsRate, 2)) }}
           </span>
         </div>
         <div class="c-effarig-relic-description">
           <br>
-          More Eternity Points slightly increases Relic Shards
-          <br>
-          gained. More distinct Glyph effects significantly
-          <br>
-          increases Relic Shards gained.
+          {{ t("cel1.effarig.epGlyphNote",
+               `More Eternity Points slightly increases Relic Shards gained.
+               More distinct Glyph effects significantly increases Relic Shards gained.`) }}
         </div>
         <EffarigUnlockButton
           v-for="(unlock, i) in shopUnlocks"
@@ -148,7 +150,7 @@ export default {
           class="c-effarig-shop-button c-effarig-shop-button--available"
           @click="createCursedGlyph"
         >
-          Get a Cursed Glyph...
+          {{ t("cel1.effarig.cursedGlyph", "Get a Cursed Glyph...") }}
         </button>
       </div>
       <div
@@ -157,7 +159,7 @@ export default {
       >
         <div class="c-effarig-run-description">
           <span :class="{ 'o-pelle-disabled': isDoomed }">
-            Enter Effarig's Reality.
+            {{ t("cel1.effarig.enter", "Enter Effarig's Reality.") }}
           </span>
         </div>
         <div

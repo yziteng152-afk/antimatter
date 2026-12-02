@@ -42,6 +42,6 @@ export default {
     :class="enabledClass"
     @click="action"
   >
-    {{ isLocked ? "Requires an Eternity to unlock" : formatCost(cost) }}
+    {{ isLocked ? t("ts.ttShop.requiresEternity", "Requires an Eternity to unlock") : formatCost(cost) }}
   </button>
 </template>

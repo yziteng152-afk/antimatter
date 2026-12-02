@@ -35,11 +35,12 @@ export default {
     },
     goalDisplay() {
       const config = this.config;
-      let goal = `Goal: ${this.goalAtCompletions(this.completions)} IP`;
+      const goal = this.goalAtCompletions(this.completions);
       if (config.restriction) {
-        goal += ` ${config.formatRestriction(config.restriction(this.completions))}`;
+        return this.t("ts.ec.goalWithRestriction", "Goal: {0} IP {1}",
+          goal, config.formatRestriction(config.restriction(this.completions)));
       }
-      return goal;
+      return this.t("ts.ec.goal", "Goal: {0} IP", goal);
     },
     firstGoal() {
       return this.goalAtCompletions(0);

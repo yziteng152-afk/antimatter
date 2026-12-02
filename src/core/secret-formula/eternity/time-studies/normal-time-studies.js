@@ -1,5 +1,7 @@
 import { DC } from "../../../constants";
 
+import { t } from "../../../i18n";
+
 const thisInfinityMult = thisInfinity => {
   // All "this inf time" or "best inf time" mults are * 10
   const scaledInfinity = thisInfinity * 10 + 1;
@@ -53,8 +55,9 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [11],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Improve Replicanti multiplier formula to
-      (log2(x)${formatPow(2)})+x${formatPow(0.032, 3, 3)}`,
+    description: () => t("ts.study.21.desc",
+      "Improve Replicanti multiplier formula to (log2(x){0})+x{1}",
+      formatPow(2), formatPow(0.032, 3, 3)),
     effect: () => Replicanti.amount.pow(0.032),
     // This is a special case because the study itself is *added* to the existing formula, but it makes more sense
     // to display a multiplicative increase just like every other study. We need to do the calculation in here in order
@@ -70,7 +73,8 @@ export const normalTimeStudies = [
     cost: 2,
     requirement: [11],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Base Replicanti interval limit ${formatInt(50)}ms ➜ ${formatInt(1)}ms`,
+    description: () => t("ts.study.22.desc", "Base Replicanti interval limit {0}ms ➜ {1}ms",
+      formatInt(50), formatInt(1)),
     effect: 1
   },
   {
@@ -78,7 +82,8 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [21],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Powers up multipliers that are based on your Infinities (Bonuses${formatPow(4)})`,
+    description: () => t("ts.study.31.desc",
+      "Powers up multipliers that are based on your Infinities (Bonuses{0})", formatPow(4)),
     effect: 4
   },
   {
@@ -102,7 +107,8 @@ export const normalTimeStudies = [
     cost: 4,
     requirement: [31],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `All Galaxies give a ${formatX(DC.D1_2, 1, 1)} multiplier to Infinity Points gained`,
+    description: () => t("ts.study.41.desc",
+      "All Galaxies give a {0} multiplier to Infinity Points gained", formatX(DC.D1_2, 1, 1)),
     effect: () => DC.D1_2.pow(Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies),
     formatEffect: value => formatX(value, 2, 1)
   },
@@ -111,8 +117,9 @@ export const normalTimeStudies = [
     cost: 6,
     requirement: [32],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Antimatter Galaxy requirement increases by ${formatInt(52)}
-      8th Dimensions instead of ${formatInt(60)}`,
+    description: () => t("ts.study.42.desc",
+      "Antimatter Galaxy requirement increases by {0} 8th Dimensions instead of {1}",
+      formatInt(52), formatInt(60)),
     effect: 52
   },
   {
@@ -120,7 +127,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [41, 42],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain ${formatX(1e15)} more Infinity Points`,
+    description: () => t("ts.study.51.desc", "You gain {0} more Infinity Points", formatX(1e15)),
     effect: 1e15
   },
   {
@@ -128,7 +135,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [51],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain ${formatX(15)} more Eternity Points`,
+    description: () => t("ts.study.61.desc", "You gain {0} more Eternity Points", formatX(15)),
     effect: 15
   },
   {
@@ -136,7 +143,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [42, () => Perk.bypassEC5Lock.isBought || EternityChallenge(5).completions > 0],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `You gain Replicanti ${formatInt(3)} times faster`,
+    description: () => t("ts.study.62.desc", "You gain Replicanti {0} times faster", formatInt(3)),
     effect: 3
   },
   {
@@ -176,7 +183,7 @@ export const normalTimeStudies = [
     cost: 4,
     requirement: [71],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Base Dimension Boost power becomes ${formatX(10)}`,
+    description: () => t("ts.study.81.desc", "Base Dimension Boost power becomes {0}", formatX(10)),
     effect: 10
   },
   {
@@ -261,8 +268,10 @@ export const normalTimeStudies = [
     requirement: [101, 102, 103],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: () => (Achievement(103).canBeApplied
-      ? `Make the Infinity Point formula better log(x)/${formatFloat(307.8, 1)} ➜ log(x)/${formatInt(285)}`
-      : `Make the Infinity Point formula better log(x)/${formatInt(308)} ➜ log(x)/${formatInt(285)}`),
+      ? t("ts.study.111.boosted", "Make the Infinity Point formula better log(x)/{0} ➜ log(x)/{1}",
+        formatFloat(307.8, 1), formatInt(285))
+      : t("ts.study.111.desc", "Make the Infinity Point formula better log(x)/{0} ➜ log(x)/{1}",
+        formatInt(308), formatInt(285))),
     effect: 285
   },
   {
@@ -273,9 +282,9 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [122, 123],
     description: () => (Perk.studyActiveEP.isBought
-      ? `You gain ${formatX(50)} more Eternity Points`
-      : `You gain more EP based on how fast your last ten Eternities
-      were${PlayerProgress.realityUnlocked() ? " (real time)" : ""}`),
+      ? t("ts.study.121.active", "You gain {0} more Eternity Points", formatX(50))
+      : t("ts.study.121.desc", "You gain more EP based on how fast your last ten Eternities were{0}",
+        PlayerProgress.realityUnlocked() ? t("ts.study.realTime", " (real time)") : "")),
     effect: () => (Perk.studyActiveEP.isBought
       ? 50
       : Math.clamp(250 / Player.averageRealTimePerEternity, 1, 50)),
@@ -289,9 +298,8 @@ export const normalTimeStudies = [
     requirement: [111],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [121, 123],
-    description: () => (Perk.studyPassive.isBought
-      ? `You gain ${formatX(50)} more Eternity Points`
-      : `You gain ${formatX(35)} more Eternity Points`),
+    description: () => t("ts.study.122.desc", "You gain {0} more Eternity Points",
+      Perk.studyPassive.isBought ? formatX(50) : formatX(35)),
     effect: () => (Perk.studyPassive.isBought ? 50 : 35)
   },
   {
@@ -317,8 +325,9 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [132, 133],
     description: () => (Achievement(138).isUnlocked
-      ? `You can get ${formatPercents(0.5)} more Replicanti Galaxies`
-      : `Automatic Replicanti Galaxies are disabled, but you can get ${formatPercents(0.5)} more`),
+      ? t("ts.study.131.perk", "You can get {0} more Replicanti Galaxies", formatPercents(0.5))
+      : t("ts.study.131.desc", "Automatic Replicanti Galaxies are disabled, but you can get {0} more",
+        formatPercents(0.5))),
     effect: () => Math.floor(player.replicanti.boughtGalaxyCap / 2)
   },
   {
@@ -329,9 +338,9 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [131, 133],
     description: () => (Pelle.isDoomed
-      ? `Replicanti Galaxies are ${formatPercents(0.4)} stronger`
-      : `Replicanti Galaxies are ${formatPercents(0.4)} stronger and Replicanti are 
-        ${Perk.studyPassive.isBought ? formatX(3) : formatX(1.5, 1, 1)} faster`),
+      ? t("ts.study.132.doomed", "Replicanti Galaxies are {0} stronger", formatPercents(0.4))
+      : t("ts.study.132.desc", "Replicanti Galaxies are {0} stronger and Replicanti are {1} faster",
+        formatPercents(0.4), Perk.studyPassive.isBought ? formatX(3) : formatX(1.5, 1, 1))),
     effect: 0.4
   },
   {
@@ -342,9 +351,10 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [131, 132],
     description: () => (Achievement(138).isUnlocked
-      ? `Replicanti Galaxies are ${formatPercents(0.5)} stronger`
-      : `Replicanti are ${formatX(10)} slower until ${format(Number.MAX_VALUE, 2)}` +
-    `, but Replicanti Galaxies are ${formatPercents(0.5)} stronger`),
+      ? t("ts.study.133.perk", "Replicanti Galaxies are {0} stronger", formatPercents(0.5))
+      : t("ts.study.133.desc",
+        "Replicanti are {0} slower until {1}, but Replicanti Galaxies are {2} stronger",
+        formatX(10), format(Number.MAX_VALUE, 2), formatPercents(0.5))),
     effect: 0.5
   },
   {
@@ -355,8 +365,8 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [142, 143],
     description: () => (Perk.studyActiveEP.isBought
-      ? `You gain ${formatX(DC.E45)} more Infinity Points`
-      : "Multiplier to Infinity Points, which decays over this Infinity"),
+      ? t("ts.study.141.active", "You gain {0} more Infinity Points", formatX(DC.E45))
+      : t("ts.study.141.desc", "Multiplier to Infinity Points, which decays over this Infinity")),
     effect: () => (Perk.studyActiveEP.isBought
       ? DC.E45
       : DC.E45.divide(thisInfinityMult(Time.thisInfinity.totalSeconds)).clampMin(1)),
@@ -369,7 +379,7 @@ export const normalTimeStudies = [
     requirement: [132],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [141, 143],
-    description: () => `You gain ${formatX(passiveIPMult())} more Infinity Points`,
+    description: () => t("ts.study.142.desc", "You gain {0} more Infinity Points", formatX(passiveIPMult())),
     effect: passiveIPMult,
     cap: () => (Effarig.eternityCap === undefined ? undefined : Effarig.eternityCap.toNumber())
   },
@@ -394,7 +404,7 @@ export const normalTimeStudies = [
     cost: 8,
     requirement: [141, 142, 143],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(1e4)} multiplier on all Time Dimensions`,
+    description: () => t("ts.study.151.desc", "{0} multiplier on all Time Dimensions", formatX(1e4)),
     effect: 1e4
   },
   {
@@ -402,7 +412,8 @@ export const normalTimeStudies = [
     cost: 7,
     requirement: [151],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(DC.E616)} multiplier on all Antimatter Dimensions`,
+    description: () => t("ts.study.161.desc",
+      "{0} multiplier on all Antimatter Dimensions", formatX(DC.E616)),
     effect: () => DC.E616
   },
   {
@@ -410,7 +421,7 @@ export const normalTimeStudies = [
     cost: 7,
     requirement: [151],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(1e11)} multiplier on all Infinity Dimensions`,
+    description: () => t("ts.study.162.desc", "{0} multiplier on all Infinity Dimensions", formatX(1e11)),
     effect: 1e11
   },
   {
@@ -418,8 +429,9 @@ export const normalTimeStudies = [
     cost: 15,
     requirement: [161, 162],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Time Shard requirement for the next Tickspeed upgrade goes up slower
-      ${formatX(1.33, 0, 2)} ➜ ${formatX(1.25, 0, 2)}`,
+    description: () => t("ts.study.171.desc",
+      "Time Shard requirement for the next Tickspeed upgrade goes up slower {0} ➜ {1}",
+      formatX(1.33, 0, 2), formatX(1.25, 0, 2)),
     effect: () => TS171_MULTIPLIER
   },
   {
@@ -430,7 +442,8 @@ export const normalTimeStudies = [
       () => EternityChallenge(2).completions > 0 || Perk.bypassEC2Lock.isBought,
       () => EternityChallenge(3).completions > 0 || Perk.bypassEC3Lock.isBought],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `You gain ${formatPercents(0.01)} of your Infinity Points gained on crunch each second`,
+    description: () => t("ts.study.181.desc",
+      "You gain {0} of your Infinity Points gained on crunch each second", formatPercents(0.01)),
     effect: () => gainedInfinityPoints().times(Time.deltaTime / 100)
       .timesEffectOf(Ra.unlocks.continuousTTBoost.effects.autoPrestige)
   },
@@ -439,8 +452,8 @@ export const normalTimeStudies = [
     cost: 400,
     requirement: [181, () => EternityChallenge(10).completions > 0],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `After Eternity you permanently keep ${formatPercents(0.05)}
-    of your Infinities as Banked Infinities`,
+    description: () => t("ts.study.191.desc",
+      "After Eternity you permanently keep {0} of your Infinities as Banked Infinities", formatPercents(0.05)),
     effect: () => Currency.infinities.value.times(0.05).floor()
   },
   {
@@ -449,8 +462,9 @@ export const normalTimeStudies = [
     requirement: [181, () => EternityChallenge(10).completions > 0, () => !Enslaved.isRunning],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     description: () => (Enslaved.isRunning
-      ? "There is not enough space in this Reality"
-      : `Replicanti can go beyond ${format(replicantiCap(), 2, 1)}, but growth slows down at higher amounts`)
+      ? t("ts.study.192.enslaved", "There is not enough space in this Reality")
+      : t("ts.study.192.desc",
+        "Replicanti can go beyond {0}, but growth slows down at higher amounts", format(replicantiCap(), 2, 1)))
   },
   {
     id: 193,
@@ -474,7 +488,7 @@ export const normalTimeStudies = [
     cost: 120,
     requirement: [191],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Dimension Boost requirement scaling is reduced by ${formatInt(5)}`,
+    description: () => t("ts.study.211.desc", "Dimension Boost requirement scaling is reduced by {0}", formatInt(5)),
     effect: 5
   },
   {
@@ -492,7 +506,7 @@ export const normalTimeStudies = [
     cost: 200,
     requirement: [193],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain Replicanti ${formatInt(20)} times faster`,
+    description: () => t("ts.study.213.desc", "You gain Replicanti {0} times faster", formatInt(20)),
     effect: 20
   },
   {
@@ -528,7 +542,7 @@ export const normalTimeStudies = [
     requirement: [211],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [221],
-    description: () => `Dimension Boost costs scale by another ${formatInt(2)} less`,
+    description: () => t("ts.study.222.desc", "Dimension Boost costs scale by another {0} less", formatInt(2)),
     effect: 2
   },
   {
@@ -538,7 +552,7 @@ export const normalTimeStudies = [
     requirement: [212],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [224],
-    description: () => `Distant Galaxy cost scaling starts ${formatInt(7)} Galaxies later`,
+    description: () => t("ts.study.223.desc", "Distant Galaxy cost scaling starts {0} Galaxies later", formatInt(7)),
     effect: 7
   },
   {
@@ -550,8 +564,9 @@ export const normalTimeStudies = [
     requiresST: [223],
     description() {
       const effect = TimeStudy(224).effectValue;
-      return `Distant Galaxy cost scaling starts ${quantifyInt("Galaxy", effect)} later
-        (${formatInt(1)} per ${formatInt(2000)} Dim Boosts)`;
+      return t("ts.study.224.desc",
+        "Distant Galaxy cost scaling starts {0} later ({1} per {2} Dim Boosts)",
+        quantifyInt("Galaxy", effect), formatInt(1), formatInt(2000));
     },
     effect: () => Math.floor(DimBoost.totalBoosts / 2000)
   },
@@ -564,7 +579,7 @@ export const normalTimeStudies = [
     requiresST: [226],
     description: "You gain extra Replicanti Galaxies based on Replicanti amount",
     effect: () => Math.floor(Replicanti.amount.exponent / 1000),
-    formatEffect: value => `+${formatInt(value)} RG`
+    formatEffect: value => t("ts.study.225.effect", "+{0} RG", formatInt(value))
   },
   {
     id: 226,
@@ -575,7 +590,7 @@ export const normalTimeStudies = [
     requiresST: [225],
     description: "You gain extra Replicanti Galaxies based on their max",
     effect: () => Math.floor(player.replicanti.boughtGalaxyCap / 15),
-    formatEffect: value => `+${formatInt(value)} RG`
+    formatEffect: value => t("ts.study.226.effect", "+{0} RG", formatInt(value))
   },
   {
     id: 227,
@@ -595,9 +610,10 @@ export const normalTimeStudies = [
     requirement: [214],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [227],
-    description: () => `Dimensional Sacrifice formula scales better
-      ${Sacrifice.getSacrificeDescription({ "TimeStudy228": false })} ➜
-      ${Sacrifice.getSacrificeDescription({ "TimeStudy228": true })}`,
+    description: () => t("ts.study.228.desc",
+      "Dimensional Sacrifice formula scales better {0} ➜ {1}",
+      Sacrifice.getSacrificeDescription({ "TimeStudy228": false }),
+      Sacrifice.getSacrificeDescription({ "TimeStudy228": true })),
     effect: 0.2
   },
   {
@@ -663,7 +679,8 @@ export const normalTimeStudies = [
     requirement: [() => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 2, 223, 224, 232],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     requiresST: [223, 224, 232],
-    description: () => `Distant Galaxy scaling threshold starts another ${formatInt(3000)} Antimatter Galaxies later`,
+    description: () => t("ts.study.302.desc",
+      "Distant Galaxy scaling threshold starts another {0} Antimatter Galaxies later", formatInt(3000)),
     effect: 3000,
     unlocked: () => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 2
   },
@@ -674,8 +691,9 @@ export const normalTimeStudies = [
     requirement: [() => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 3, 225, 226, 233],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     requiresST: [225, 226, 233],
-    description: () => `Gain ${formatPercents(0.5)} more extra Replicanti Galaxies from Time Studies 225 and 226,
-      and from Effarig's Infinity`,
+    description: () => t("ts.study.303.desc",
+      "Gain {0} more extra Replicanti Galaxies from Time Studies 225 and 226, and from Effarig's Infinity",
+      formatPercents(0.5)),
     effect: 1.5,
     unlocked: () => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 3
   },

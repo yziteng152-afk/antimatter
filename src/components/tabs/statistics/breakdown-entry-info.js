@@ -1,6 +1,7 @@
 import Vue from "vue";
 
 import { DC } from "@/core/constants";
+import { tr } from "@/core/i18n";
 
 export class BreakdownEntryInfo {
   constructor(key) {
@@ -40,7 +41,7 @@ export class BreakdownEntryInfo {
   }
 
   get name() {
-    return this._name();
+    return tr(this._name());
   }
 
   get mult() {
@@ -68,7 +69,7 @@ export class BreakdownEntryInfo {
   }
 
   get displayOverride() {
-    return this._displayOverride();
+    return tr(this._displayOverride());
   }
 
   get isDilated() {

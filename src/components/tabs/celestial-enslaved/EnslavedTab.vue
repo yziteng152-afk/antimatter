@@ -53,8 +53,8 @@ export default {
       return Enslaved.storedTimeInsideEnslaved(this.storedBlackHole);
     },
     realityTitle() {
-      if (this.isRunning) return "You are inside The Nameless Ones' Reality";
-      return "Start The Nameless Ones' Reality";
+      if (this.isRunning) return this.t("cel1.enslaved.inside", "You are inside The Nameless Ones' Reality");
+      return this.t("cel1.enslaved.startRun", "Start The Nameless Ones' Reality");
     },
     runButtonClassObject() {
       return {
@@ -68,9 +68,9 @@ export default {
       return GameDatabase.celestials.descriptions[2].effects().split("\n");
     },
     realTimeButtonText() {
-      if (!this.offlineEnabled) return "Offline Progress is disabled";
-      if (this.autoStoreReal) return "Offline time stored";
-      return "Offline time used for production";
+      if (!this.offlineEnabled) return this.t("cel1.enslaved.offlineDisabled", "Offline Progress is disabled");
+      if (this.autoStoreReal) return this.t("cel1.enslaved.offlineStored", "Offline time stored");
+      return this.t("cel1.enslaved.offlineProduction", "Offline time used for production");
     },
     // Use this here since Nameless has a fairly non-standard character, and SFCs don't support using \uf0c1
     enslavedSymbol: () => Enslaved.symbol,
@@ -168,7 +168,7 @@ export default {
     },
     startRun() {
       if (this.isDoomed) return;
-      Modal.celestials.show({ name: "The Nameless Ones'", number: 2 });
+      Modal.celestials.show({ name: this.t("cel1.enslaved.possessive", "The Nameless Ones'"), number: 2 });
     },
     hasUnlock(info) {
       return Enslaved.has(info);
@@ -210,7 +210,7 @@ export default {
       <PrimaryToggleButton
         v-model="autoRelease"
         class="o-primary-btn--subtab-option"
-        label="Pulse Black Hole:"
+        :label="t('cel1.enslaved.pulseBH', 'Pulse Black Hole:')"
       />
     </div>
     <div class="l-enslaved-celestial-tab--inner">
@@ -224,7 +224,7 @@ export default {
               {{ realityTitle }}
             </div>
             <div v-if="completed">
-              <b>(Completed)</b>
+              <b>{{ t("cel1.enslaved.completed", "(Completed)") }}</b>
             </div>
             <div
               :class="runButtonClassObject"
@@ -247,8 +247,11 @@ export default {
             >
               {{ line }}
             </div>
-            <b>Reward: Unlock Tesseracts, which let you increase Infinity Dimension caps
-              (see Infinity Dimension tab)</b>
+            <b>
+              {{ t("cel1.enslaved.reward",
+                   `Reward: Unlock Tesseracts, which let you increase Infinity Dimension caps
+              (see Infinity Dimension tab)`) }}
+            </b>
           </div>
         </div>
       </div>
@@ -258,13 +261,17 @@ export default {
           class="o-primary-btn"
           onclick="Modal.enslavedHints.show()"
         >
-          Examine the Reality more closely...
+          {{ t("cel1.enslaved.examine", "Examine the Reality more closely...") }}
         </PrimaryButton>
         <div class="l-enslaved-top-container">
           <div class="l-enslaved-top-container__half">
-            While charging, game speed multipliers are {{ hasAutoRelease ? "decreased" : "disabled" }},
-            and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip
-            forward in time. Stored game time is also used to unlock certain upgrades.
+            {{ t("cel1.enslaved.chargeDesc",
+                 `While charging, game speed multipliers are {0}, and the lost speed is converted into stored game time.
+                 Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to
+                 unlock certain upgrades.`,
+                 hasAutoRelease
+                   ? t("cel1.enslaved.decreased", "decreased")
+                   : t("cel1.enslaved.disabled", "disabled")) }}
             <button
               :class="storeGameTimeClass"
               @click="toggleStoreBlackHole"
@@ -276,23 +283,27 @@ export default {
                 {{ timeDisplayShort(storedBlackHole) }}
               </div>
               <div>
-                {{ isStoringBlackHole ? "Charging Black Hole": "Charge Black Hole" }}
+                {{ isStoringBlackHole
+                  ? t("cel1.enslaved.charging", "Charging Black Hole")
+                  : t("cel1.enslaved.charge", "Charge Black Hole") }}
               </div>
             </button>
             <button
               :class="dischargeClass"
               @click="useStored"
             >
-              <span>Discharge Black Hole</span>
+              <span>{{ t("cel1.enslaved.discharge", "Discharge Black Hole") }}</span>
               <p v-if="isRunning">
-                {{ timeDisplayShort(nerfedBlackHoleTime) }} in this Reality
+                {{ t("cel1.enslaved.inThisReality", "{0} in this Reality",
+                     timeDisplayShort(nerfedBlackHoleTime)) }}
               </p>
             </button>
           </div>
           <div class="l-enslaved-top-container__half">
-            Storing real time completely halts all production, setting game speed to {{ formatInt(0) }}.
+            {{ t("cel1.enslaved.realTimeDesc",
+                 `Storing real time completely halts all production, setting game speed to {0}.
             You can use stored real time to "amplify" a Reality, simulating repeated runs of it.
-            Amplified Realities give all the rewards that normal Realities do.
+            Amplified Realities give all the rewards that normal Realities do.`, formatInt(0)) }}
             <button
               :class="[storeRealTimeClass,
                        {'l-fixed-setting': hasReachedCurrentCap}]"
@@ -302,7 +313,9 @@ export default {
                 {{ timeDisplayShort(storedReal) }}
               </div>
               <div>
-                {{ isStoringReal ? "Storing real time": "Store real time" }}
+                {{ isStoringReal
+                  ? t("cel1.enslaved.storing", "Storing real time")
+                  : t("cel1.enslaved.store", "Store real time") }}
               </div>
             </button>
             <button
@@ -315,10 +328,10 @@ export default {
               {{ realTimeButtonText }}
             </button>
             <div>
-              Efficiency: {{ storedRealEfficiencyDesc }}
+              {{ t("cel1.enslaved.efficiency", "Efficiency: {0}", storedRealEfficiencyDesc) }}
             </div>
             <div>
-              Maximum stored real time: {{ storedRealCapDesc }}
+              {{ t("cel1.enslaved.maxStored", "Maximum stored real time: {0}", storedRealCapDesc) }}
             </div>
           </div>
         </div>
@@ -334,10 +347,11 @@ export default {
           >
             {{ unlock.description() }}
             <div v-if="!hasUnlock(unlock)">
-              Costs: {{ timeDisplayShort(unlock.price) }}
+              {{ t("cel1.enslaved.costs", "Costs: {0}", timeDisplayShort(unlock.price)) }}
             </div>
             <span v-if="isStoringBlackHole && !hasUnlock(unlock) && timeUntilBuy(unlock.price) > 0">
-              Time to obtain: {{ timeDisplayShort(timeUntilBuy(unlock.price)) }}
+              {{ t("cel1.enslaved.timeToObtain", "Time to obtain: {0}",
+                   timeDisplayShort(timeUntilBuy(unlock.price))) }}
             </span>
           </button>
         </div>

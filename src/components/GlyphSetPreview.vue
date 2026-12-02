@@ -70,6 +70,11 @@ export default {
     };
   },
   computed: {
+    displayNoneText() {
+      return this.noneText === "(No Glyphs equipped)"
+        ? this.t("real.setPreview.none", "(No Glyphs equipped)")
+        : this.noneText;
+    },
     orderedGlyphs() {
       if (!this.sort) return this.glyphs;
       const standardOrder = ["reality", "effarig", "power", "infinity", "replication", "time", "dilation",
@@ -151,7 +156,7 @@ export default {
         :glyph-set="glyphs"
         :force-color="forceNameColor"
       />
-      {{ noneText }}
+      {{ displayNoneText }}
     </span>
   </div>
 </template>

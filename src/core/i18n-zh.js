@@ -4,6 +4,12 @@
 import { zhAchievements2 } from "./i18n-zh-achievements2";
 import { zhAutobuyers } from "./i18n-zh-autobuyers";
 import { zhAutomator } from "./i18n-zh-automator";
+import { zhCel1 } from "./i18n-zh-cel1";
+import { zhCel2 } from "./i18n-zh-cel2";
+import { zhCel3 } from "./i18n-zh-cel3";
+import { zhEt } from "./i18n-zh-et";
+import { zhH2p2 } from "./i18n-zh-h2p2";
+import { zhHdr } from "./i18n-zh-hdr";
 import { zhInf1 } from "./i18n-zh-inf1";
 import { zhInf2 } from "./i18n-zh-inf2";
 import { zhInf3 } from "./i18n-zh-inf3";
@@ -14,7 +20,11 @@ import { zhModals } from "./i18n-zh-modals";
 import { zhModals2 } from "./i18n-zh-modals2";
 import { zhModalSave } from "./i18n-zh-modal-save";
 import { zhNotify } from "./i18n-zh-notify";
+import { zhReal } from "./i18n-zh-real";
+import { zhReal2 } from "./i18n-zh-real2";
+import { zhSt2 } from "./i18n-zh-st2";
 import { zhStats } from "./i18n-zh-stats";
+import { zhTs } from "./i18n-zh-ts";
 //
 // Rules for this file:
 //   1. Only DISPLAY text lives here. Never translate values that the game uses as identifiers,
@@ -390,7 +400,7 @@ const base = {
   "subtab.eternity.dilation": "时间膨胀",
   "subtab.reality.glyphs": "符文",
   "subtab.reality.upgrades": "现实升级",
-  "subtab.reality.imag_upgrades": "幻想升级",
+  "subtab.reality.imag_upgrades": "想象升级",
   "subtab.reality.perks": "特权",
   "subtab.reality.hole": "黑洞",
   "subtab.reality.alchemy": "符文炼金",
@@ -834,9 +844,11 @@ const base = {
 const h2pFlat = {};
 for (const [name, entry] of Object.entries(h2pEntries)) {
   h2pFlat[`h2p.${name}.title`] = entry.title;
-  h2pFlat[`h2p.${name}.body`] = entry.body;
+  // Pages translated in i18n-zh-h2p2.js have no `body` here; don't write undefined
+  // entries, since that would override the dedicated body dictionary.
+  if (entry.body !== undefined) h2pFlat[`h2p.${name}.body`] = entry.body;
 }
 
-export const zh = { ...zhInf1, ...zhInf2, ...zhInf3, ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...h2pFlat };
+export const zh = { ...zhCel1, ...zhCel2, ...zhCel3, ...zhEt, ...zhHdr, ...zhReal, ...zhReal2, ...zhSt2, ...zhTs, ...zhInf1, ...zhInf2, ...zhInf3, ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...zhH2p2, ...h2pFlat };
 
 export const h2pZh = h2pEntries;

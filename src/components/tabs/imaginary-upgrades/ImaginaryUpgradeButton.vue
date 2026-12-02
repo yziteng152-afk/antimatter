@@ -80,7 +80,7 @@ export default {
       if (this.canBeBought || !this.isAvailableForPurchase || this.isBought || Pelle.isDoomed) return "";
       const time = MachineHandler.estimateIMTimer(this.upgrade.cost);
       if (isFinite(time)) return TimeSpan.fromSeconds(time).toString();
-      return "Never affordable";
+      return this.t("real2.imaginary.neverAffordable", "Never affordable");
     },
     toggleLock(upgrade) {
       if (this.isRebuyable) return;
@@ -105,7 +105,7 @@ export default {
         type="realityUpgrades"
         class="l-hint-text--reality-upgrade c-hint-text--reality-upgrade"
       >
-        {{ config.name }}
+        {{ tr(config.name) }}
       </HintText>
       <span :class="{ 'o-pelle-disabled': upgrade.pelleDisabled }">
         <DescriptionDisplay :config="config" />
@@ -113,7 +113,7 @@ export default {
           <br>
           <DescriptionDisplay
             :config="requirementConfig"
-            label="Requirement:"
+            :label="t('real2.imaginary.requirementLabel', 'Requirement:')"
             class="c-reality-upgrade-btn__requirement"
           />
         </template>
@@ -147,7 +147,7 @@ export default {
     <PrimaryToggleButton
       v-if="isRebuyable && isAutoUnlocked"
       v-model="isAutobuyerOn"
-      label="Auto:"
+      :label="t('real2.imaginary.autoLabel', 'Auto:')"
       class="l--spoon-btn-group__little-spoon-reality-btn o-primary-btn--reality-upgrade-toggle"
     />
   </div>

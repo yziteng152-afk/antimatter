@@ -12,16 +12,21 @@ export default {
   },
   computed: {
     text() {
-      const dimensionText = `a new ${this.hasIPUnlock ? "type of Dimension" : "Infinity Dimension"}.`;
+      const dimensionText = this.t("hdr.idUnlock.dimension", "a new {0}.",
+        this.hasIPUnlock
+          ? this.t("hdr.idUnlock.type", "type of Dimension")
+          : this.t("hdr.idUnlock.infinityDimension", "Infinity Dimension"));
       if (this.canUnlock) {
-        return `Unlock ${dimensionText}`;
+        return this.t("hdr.idUnlock.unlock", "Unlock {0}", dimensionText);
       }
       const amDisplay = format(this.amRequirement);
       const ipDisplay = format(this.ipRequirement);
       if (this.hasIPUnlock) {
-        return `Reach ${ipDisplay} Infinity Points and ${amDisplay} antimatter to unlock ${dimensionText}`;
+        return this.t("hdr.idUnlock.reachBoth",
+          "Reach {0} Infinity Points and {1} antimatter to unlock {2}",
+          ipDisplay, amDisplay, dimensionText);
       }
-      return `Reach ${amDisplay} antimatter to unlock ${dimensionText}`;
+      return this.t("hdr.idUnlock.reachAM", "Reach {0} antimatter to unlock {1}", amDisplay, dimensionText);
     },
     buttonClassObject() {
       return {

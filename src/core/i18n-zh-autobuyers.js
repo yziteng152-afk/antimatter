@@ -117,7 +117,7 @@ export const zhAutobuyers = {
   "auto.name.6th": "第 6",
   "auto.name.7th": "第 7",
   "auto.name.8th": "第 8",
-  // 现实升级 / 幻想升级自动购买器的名称，与 i18n-zh-upgrades.js 中的译名保持一致
+  // 现实升级 / 想象升级自动购买器的名称，与 i18n-zh-upgrades.js 中的译名保持一致
   "auto.name.Temporal Amplifier": "时间放大器",
   "auto.name.Replicative Amplifier": "复制放大器",
   "auto.name.Eternal Amplifier": "永恒放大器",
@@ -142,7 +142,7 @@ export const zhAutobuyers = {
   "auto.group.Dilation Upgrade": "膨胀升级",
   "auto.group.Black Hole Power": "黑洞强度",
   "auto.group.Reality Upgrade": "现实升级",
-  "auto.group.Imaginary Upgrade": "幻想升级",
+  "auto.group.Imaginary Upgrade": "想象升级",
 
   // -------------------------------------------------------------- 自动购买器盒子标题（auto.box.英文标题）
   "auto.box.Automatic Big Crunch": "自动大坍缩",

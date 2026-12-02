@@ -26,6 +26,7 @@ export default {
       // won't trigger display update if we, say, switch from one challenge to another
       function celestialReality(celestial, name, tab) {
         return {
+          type: "celestial",
           name: () => t(`header.reality.${tab}`, `${name} Reality`),
           isActive: token => token,
           activityToken: () => celestial.isRunning,
@@ -40,21 +41,25 @@ export default {
         celestialReality(Ra, "Ra's", "ra"),
         celestialReality(Laitela, "Lai'tela's", "laitela"),
         {
+          type: "dilation",
           name: () => t("header.timeDilation", "Time Dilation"),
           isActive: token => token,
           activityToken: () => player.dilation.active
         },
         {
+          type: "eternity",
           name: token => t("header.eternityChallenge", "Eternity Challenge {0}", token),
           isActive: token => token > 0,
           activityToken: () => player.challenge.eternity.current
         },
         {
+          type: "infinity",
           name: token => t("header.infinityChallenge", "Infinity Challenge {0}", token),
           isActive: token => token > 0,
           activityToken: () => player.challenge.infinity.current
         },
         {
+          type: "normal",
           name: token => t("header.normalChallenge", "{0} Challenge", tr(NormalChallenge(token).config.name)),
           isActive: token => token > 0,
           activityToken: () => player.challenge.normal.current
@@ -67,14 +72,14 @@ export default {
         const token = this.activityTokens[i];
         const part = this.parts[i];
         if (!part.isActive(token)) continue;
-        if (part.name(token).includes("Eternity Challenge")) {
+        if (part.type === "eternity") {
           const currEC = player.challenge.eternity.current;
           const nextCompletion = EternityChallenge(currEC).completions + 1;
           let completionText = "";
           if (Enslaved.isRunning && currEC === 1) {
             completionText = `(${formatInt(nextCompletion)}/???)`;
           } else if (nextCompletion === 6) {
-            completionText = `(already completed)`;
+            completionText = this.t("hdr.challenge.alreadyCompleted", "(already completed)");
           } else {
             completionText = `(${formatInt(nextCompletion)}/${formatInt(5)})`;
           }
@@ -89,7 +94,8 @@ export default {
       return this.infinityUnlocked || this.activeChallengeNames.length > 0;
     },
     isInFailableEC() {
-      return this.activeChallengeNames.some(str => str.match(/Eternity Challenge (4|12)/gu));
+      return this.parts.some((part, i) => part.type === "eternity" &&
+        part.isActive(this.activityTokens[i]) && [4, 12].includes(this.activityTokens[i]));
     },
     challengeDisplay() {
       if (this.inPelle && this.activeChallengeNames.length > 0) {
@@ -161,22 +167,23 @@ export default {
     textClicked() {
       if (this.activeChallengeNames.length === 0) return;
 
-      // Iterating back-to-front and breaking ensures we get the innermost restriction
-      let fullName = "", celestial = "";
+      // Iterating back-to-front and breaking ensures we get the innermost restriction.
+      // Match on the part type rather than its (translated) display name so that this keeps
+      // working when the UI language is not English.
+      let type = "", celestial = "";
       for (let i = this.activityTokens.length - 1; i >= 0; i--) {
         const token = this.activityTokens[i];
         const part = this.parts[i];
         if (!part.isActive(token)) continue;
-        fullName = part.name(token);
+        type = part.type;
         celestial = part.tabName?.();
         break;
       }
 
-      // Normal challenges are matched with an end-of-string metacharacter
-      if (fullName.match(" Challenge$")) Tab.challenges.normal.show(true);
-      else if (fullName.match("Infinity Challenge")) Tab.challenges.infinity.show(true);
-      else if (fullName.match("Eternity Challenge")) Tab.challenges.eternity.show(true);
-      else if (player.dilation.active) Tab.eternity.dilation.show(true);
+      if (type === "normal") Tab.challenges.normal.show(true);
+      else if (type === "infinity") Tab.challenges.infinity.show(true);
+      else if (type === "eternity") Tab.challenges.eternity.show(true);
+      else if (type === "dilation" || player.dilation.active) Tab.eternity.dilation.show(true);
       else Tab.celestials[celestial].show(true);
     },
     exitDisplay() {
@@ -185,9 +192,9 @@ export default {
           ? this.t("header.retryChallenge", "Retry Challenge")
           : this.t("header.exitChallenge", "Exit Challenge");
       }
-      if (player.dilation.active) return "Exit Dilation";
-      if (this.resetCelestial) return "Restart Reality";
-      return "Exit Reality";
+      if (player.dilation.active) return this.t("hdr.challenge.exitDilation", "Exit Dilation");
+      if (this.resetCelestial) return this.t("hdr.challenge.restartReality", "Restart Reality");
+      return this.t("hdr.challenge.exitReality", "Exit Reality");
     },
     textClassObject() {
       return {

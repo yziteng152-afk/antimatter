@@ -19,8 +19,9 @@ export default {
   },
   computed: {
     enslavedText() {
-      return `${Enslaved.displayName} are helping you look for cracks in their Reality -
-        they can give you some advice in ${this.enslavedTimer}`;
+      return this.t("hdr.challenge.enslavedHelp",
+        "{0} are helping you look for cracks in their Reality - they can give you some advice in {1}",
+        this.tr(Enslaved.displayName), this.enslavedTimer);
     }
   },
   methods: {
@@ -61,13 +62,23 @@ export default {
       this.isChallengePowerVisible = isChallengePowerVisible;
       if (isChallengePowerVisible) {
         const powerArray = [];
-        if (isC2Running) powerArray.push(`Production: ${formatPercents(player.chall2Pow, 2, 2)}`);
-        if (isC3Running) powerArray.push(`First dimension: ${formatX(player.chall3Pow, 3, 4)}`);
-        if (isIC6Running) powerArray.push(`Matter: Antimatter Dimensions /
-          ${format(new Decimal(1).timesEffectOf(InfinityChallenge(6)), 2, 2)}`);
-        if (isIC8Running) powerArray.push(`Production: /
-          ${format(new Decimal(1).timesEffectOf(InfinityChallenge(8)).reciprocal(), 2, 2)}`);
-        this.challengePower = powerArray.join(", ");
+        if (isC2Running) {
+          powerArray.push(this.t("hdr.challenge.production", "Production: {0}",
+            formatPercents(player.chall2Pow, 2, 2)));
+        }
+        if (isC3Running) {
+          powerArray.push(this.t("hdr.challenge.firstDimension", "First dimension: {0}",
+            formatX(player.chall3Pow, 3, 4)));
+        }
+        if (isIC6Running) {
+          powerArray.push(this.t("hdr.challenge.matterAD", "Matter: Antimatter Dimensions / {0}",
+            format(new Decimal(1).timesEffectOf(InfinityChallenge(6)), 2, 2)));
+        }
+        if (isIC8Running) {
+          powerArray.push(this.t("hdr.challenge.productionDiv", "Production: / {0}",
+            format(new Decimal(1).timesEffectOf(InfinityChallenge(8)).reciprocal(), 2, 2)));
+        }
+        this.challengePower = powerArray.join(this.t("hdr.challenge.separator", ", "));
       }
     },
   },
@@ -80,15 +91,15 @@ export default {
       {{ enslavedText }}
     </div>
     <div v-if="isInEffarig">
-      Game speed and multipliers are Dilated {{ effarigMultNerfText }}
+      {{ t("hdr.challenge.dilatedMultipliers", "Game speed and multipliers are Dilated {0}", effarigMultNerfText) }}
       <br>
-      Tickspeed is Dilated {{ effarigTickNerfText }}
+      {{ t("hdr.challenge.dilatedTickspeed", "Tickspeed is Dilated {0}", effarigTickNerfText) }}
     </div>
     <div v-if="isInLaitela">
-      Entropy: {{ laitelaEntropy }} ({{ laitelaTimer }})
+      {{ t("hdr.challenge.entropy", "Entropy: {0} ({1})", laitelaEntropy, laitelaTimer) }}
     </div>
     <div v-if="isInMatterChallenge">
-      There is {{ format(matter, 2, 1) }} matter.
+      {{ t("hdr.challenge.matter", "There is {0} matter.", format(matter, 2, 1)) }}
     </div>
     <div v-if="isChallengePowerVisible">
       {{ challengePower }}

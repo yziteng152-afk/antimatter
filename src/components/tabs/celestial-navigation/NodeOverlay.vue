@@ -1,4 +1,6 @@
 <script>
+import { tr } from "@/core/i18n";
+
 import { svgRingPath } from "./svg-ring-path";
 
 export default {
@@ -87,7 +89,11 @@ export default {
   },
   methods: {
     update() {
-      this.legendLines = this.getLines();
+      // Legend labels are display-only strings coming from the navigation config. Labels with
+      // interpolated values are translated where they are built; the remaining static ones are
+      // looked up in the exact-text dictionary here.
+      const lines = this.getLines();
+      this.legendLines = lines === null ? null : lines.map(tr);
       this.hoverOverride = this.alwaysShowLegend || (this.forceLegend && this.forceLegend());
     },
     legendLineY(idx) {

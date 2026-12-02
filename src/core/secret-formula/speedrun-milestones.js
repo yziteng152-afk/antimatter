@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export const speedrunMilestones = [
   {
     id: 1,
@@ -50,8 +52,9 @@ export const speedrunMilestones = [
   {
     id: 7,
     key: "upgrade5e11IP",
-    get name() { return `${format(5e11)} IP Upgrade`; },
-    description: () => `Purchase the ${formatPercents(0.5)} stronger Galaxies upgrade`,
+    get name() { return t("stats.speedrun.milestoneIPUpgrade", "{0} IP Upgrade", format(5e11)); },
+    description: () => t("stats.speedrun.milestoneGalaxiesUpgrade",
+      "Purchase the {0} stronger Galaxies upgrade", formatPercents(0.5)),
     checkRequirement: () => true,
     // This is checked within BreakInfinityUpgrade.onPurchased
   },
@@ -171,7 +174,7 @@ export const speedrunMilestones = [
     id: 22,
     key: "complete36VAchievement",
     name: "All basic V-Achievements",
-    description: () => `Complete ${formatInt(36)} V-Achievements`,
+    description: () => t("stats.speedrun.milestoneVAchievements", "Complete {0} V-Achievements", formatInt(36)),
     checkRequirement: () => true,
     // In order to avoid unnecessary overhead, this is checked within V.checkForUnlocks instead of every tick
   },

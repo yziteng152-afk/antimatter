@@ -1,4 +1,4 @@
-import { t } from "../../i18n";
+import { t, tr } from "../../i18n";
 import { BitUpgradeState } from "../../utils";
 
 class PelleStrikeState extends BitUpgradeState {
@@ -15,12 +15,12 @@ class PelleStrikeState extends BitUpgradeState {
 
   get requirement() {
     const x = this.config.requirementDescription;
-    return typeof x === "function" ? x() : x;
+    return typeof x === "function" ? x() : tr(x);
   }
 
   get penalty() {
     const x = this.config.penaltyDescription;
-    return typeof x === "function" ? x() : x;
+    return typeof x === "function" ? x() : tr(x);
   }
 
   reward() {

@@ -106,16 +106,16 @@ export default {
       };
     },
     description() {
-      const glyphName = `${this.type.capitalize()}`;
+      const glyphName = this.tr(this.type.capitalize());
       switch (this.type) {
         case "companion":
-          return "Companion Glyph";
+          return this.t("real.tooltip.companion", "Companion Glyph");
         case "cursed":
-          return "Cursed Glyph";
+          return this.t("real.tooltip.cursed", "Cursed Glyph");
         case "reality":
-          return `Pure Glyph of ${glyphName}`;
+          return this.t("real.tooltip.pure", "Pure Glyph of {0}", glyphName);
         default:
-          return `${this.rarityInfo.name} Glyph of ${glyphName}`;
+          return this.t("real.tooltip.rarityGlyph", "{0} Glyph of {1}", this.tr(this.rarityInfo.name), glyphName);
       }
     },
     isLevelCapped() {
@@ -127,7 +127,7 @@ export default {
     rarityText() {
       if (!GlyphTypes[this.type].hasRarity) return "";
       const strength = Pelle.isDoomed ? Pelle.glyphStrength : this.strength;
-      return `| Rarity:
+      return `${this.t("real.tooltip.rarity", "| Rarity:")}
         <span style="color: ${this.descriptionStyle.color}">${formatRarity(strengthToRarity(strength))}</span>`;
     },
     levelText() {
@@ -140,7 +140,7 @@ export default {
       const color = this.isLevelCapped
         ? "#ff4444"
         : (this.isLevelBoosted ? "#44FF44" : undefined);
-      return `Level: <span style="color: ${color}">
+      return `${this.t("real.tooltip.level", "Level:")} <span style="color: ${color}">
               ${arrow}${formatInt(this.effectiveLevel)}${arrow}
               </span>`;
     },
@@ -231,7 +231,7 @@ export default {
       const powerText = `${format(this.sacrificeReward, 2, 2)}`;
       const isCurrentAction = this.currentAction === "sacrifice";
       return `<span style="font-weight: ${isCurrentAction ? "bold" : ""};">
-              Sacrifice: ${powerText}
+              ${this.t("real.tooltip.sacrifice", "Sacrifice:")} ${powerText}
               </span>`;
     },
     refineText() {
@@ -239,18 +239,20 @@ export default {
       if (!AlchemyResource[this.type].isUnlocked) return "";
       let refinementText = `${format(this.uncappedRefineReward, 2, 2)} ${GLYPH_SYMBOLS[this.type]}`;
       if (this.uncappedRefineReward !== this.refineReward) {
-        refinementText += ` (Actual value due to cap: ${format(this.refineReward, 2, 2)} ${GLYPH_SYMBOLS[this.type]})`;
+        refinementText += this.t("real.tooltip.refineCap", " (Actual value due to cap: {0})",
+          `${format(this.refineReward, 2, 2)} ${GLYPH_SYMBOLS[this.type]}`);
       }
       const isCurrentAction = this.currentAction === "refine";
       return `<span style="font-weight: ${isCurrentAction ? "bold" : ""};">
-              Refine: ${refinementText}
+              ${this.t("real.tooltip.refine", "Refine:")} ${refinementText}
               </span>`;
     },
     scoreText() {
       if (this.type === "companion" || this.type === "cursed" || this.type === "reality") return "";
       const showFilterScoreModes = [AUTO_GLYPH_SCORE.SPECIFIED_EFFECT, AUTO_GLYPH_SCORE.EFFECT_SCORE];
       if (!showFilterScoreModes.includes(this.scoreMode)) return "";
-      return `Score: ${format(AutoGlyphProcessor.filterValue(this.$parent.glyph), 1, 1)}`;
+      return `${this.t("real.tooltip.score", "Score:")}
+        ${format(AutoGlyphProcessor.filterValue(this.$parent.glyph), 1, 1)}`;
     }
   }
 };
@@ -298,7 +300,7 @@ export default {
         v-if="showChaosText"
         class="pelle-current-glyph-effects c-glyph-tooltip__effect"
       >
-        {{ chaosDescription }}
+        {{ tr(chaosDescription) }}
       </div>
     </div>
   </div>

@@ -42,19 +42,26 @@ export default {
         class="c-collapse-icon-clickable"
         @click="toggleCollapse"
       />
-      Pelle Strikes and Rifts
+      {{ t("cel3.bar.title", "Pelle Strikes and Rifts") }}
     </div>
     <div
       v-if="!isCollapsed"
       class="l-pelle-content-container"
     >
-      Rifts can be activated by clicking on their bars.
-      <span v-if="strikes.length > 1">You cannot activate more than two Rifts at once.</span>
+      {{ t("cel3.bar.riftsHint", "Rifts can be activated by clicking on their bars.") }}
+      <span v-if="strikes.length > 1">
+        {{ t("cel3.bar.riftLimit", "You cannot activate more than two Rifts at once.") }}
+      </span>
       <br v-else>
-      When active, Rifts consume {{ formatPercents(decayRate) }} of another resource per second.
+      {{ t("cel3.bar.drainHint", "When active, Rifts consume {0} of another resource per second.",
+           formatPercents(decayRate)) }}
       <br>
-      Rift effects apply even when not activated, and are based on the total amount drained.
-      <b class="o-strike-warning">Pelle Strike penalties are permanent and remain active even after Armageddon!</b>
+      {{ t("cel3.bar.passiveHint",
+           "Rift effects apply even when not activated, and are based on the total amount drained.") }}
+      <b class="o-strike-warning">
+        {{ t("cel3.bar.strikeWarning",
+             "Pelle Strike penalties are permanent and remain active even after Armageddon!") }}
+      </b>
       <div class="c-pelle-bar-container">
         <PelleRift
           v-for="strike in strikes"

@@ -29,7 +29,7 @@ export default {
       return this.blackHole.id;
     },
     dischargeText() {
-      return `Discharge: ${timeDisplayShort(this.storedTime)}`;
+      return this.t("hdr.bh.discharge", "Discharge: {0}", timeDisplayShort(this.storedTime));
     },
     hasLongText() {
       return this.dischargeText.length > 15;
@@ -55,12 +55,14 @@ export default {
       this.isAutoReleasing = player.celestials.enslaved.isAutoReleasing;
     },
     pauseButtonText() {
-      if (BlackHoles.arePaused && player.blackHoleNegative < 1) return "Uninvert BH";
-      if (BlackHoles.arePaused) return "Unpause BH";
+      if (BlackHoles.arePaused && player.blackHoleNegative < 1) {
+        return this.t("hdr.bh.uninvert", "Uninvert BH");
+      }
+      if (BlackHoles.arePaused) return this.t("hdr.bh.unpause", "Unpause BH");
       const accel = BlackHoles.unpauseAccelerationFactor;
-      if (accel !== 1) return `${formatPercents(accel, 1)} speed`;
-      if (player.blackHoleNegative < 1) return "Invert BH";
-      return "Pause BH";
+      if (accel !== 1) return this.t("hdr.bh.speed", "{0} speed", formatPercents(accel, 1));
+      if (player.blackHoleNegative < 1) return this.t("hdr.bh.invert", "Invert BH");
+      return this.t("hdr.bh.pause", "Pause BH");
     },
     timeDisplayShort(ms) {
       return timeDisplayShort(ms);
@@ -92,10 +94,10 @@ export default {
         onclick="Enslaved.toggleStoreBlackHole()"
       >
         <span v-if="isCharging">
-          Stop Charging
+          {{ t("hdr.bh.stopCharging", "Stop Charging") }}
         </span>
         <span v-else>
-          Charge
+          {{ t("hdr.bh.charge", "Charge") }}
         </span>
       </PrimaryButton>
     </span>
@@ -124,7 +126,7 @@ export default {
       <PrimaryToggleButton
         v-model="isAutoReleasing"
         class="o-primary-btn--buy-max c-primary-btn--black-hole-header"
-        label="Pulse:"
+        :label="t('hdr.bh.pulse', 'Pulse:')"
       />
     </span>
   </span>

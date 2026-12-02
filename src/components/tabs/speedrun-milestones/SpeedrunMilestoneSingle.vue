@@ -19,18 +19,19 @@ export default {
   },
   computed: {
     displayName() {
-      return this.display ? this.milestone.name : "???";
+      return this.display ? this.tr(this.milestone.name) : "???";
     },
     description() {
       if (!this.display) return "";
-      return typeof this.milestone.description === "function"
+      return this.tr(typeof this.milestone.description === "function"
         ? this.milestone.description()
-        : this.milestone.description;
+        : this.milestone.description);
     },
     timeDisplay() {
       return this.time
-        ? `Completed in ${TimeSpan.fromMilliseconds(this.time).toStringShort(true, true)}`
-        : "Not reached yet";
+        ? this.t("stats.speedrun.completedIn", "Completed in {0}",
+          TimeSpan.fromMilliseconds(this.time).toStringShort(true, true))
+        : this.t("stats.speedrun.notReached", "Not reached yet");
     },
     classObject() {
       return {

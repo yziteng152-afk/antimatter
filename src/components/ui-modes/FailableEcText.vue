@@ -31,11 +31,13 @@ export default {
     },
     text() {
       if (this.currentEternityChallengeId === 4) {
-        return `${formatInt(this.currentResource)} / ${formatInt(this.maximumResource)} Infinities used`;
+        return this.t("hdr.ec.infinitiesUsed", "{0} / {1} Infinities used",
+          formatInt(this.currentResource), formatInt(this.maximumResource));
       }
       // We're always either in EC4 or EC12 when displaying this text.
-      return `${TimeSpan.fromSeconds(this.currentResource.toNumber()).toString()} /
-        ${TimeSpan.fromSeconds(this.maximumResource.toNumber()).toString()} time spent`;
+      return this.t("hdr.ec.timeSpent", "{0} / {1} time spent",
+        TimeSpan.fromSeconds(this.currentResource.toNumber()).toString(),
+        TimeSpan.fromSeconds(this.maximumResource.toNumber()).toString());
     }
   },
   methods: {

@@ -1,0 +1,146 @@
+/* eslint-disable max-len */
+// 时间研究 / 永恒挑战模块界面文案。key 与组件、数据文件里 t("key", "English") 对应。
+// 术语：Time Study 时间研究、Time Theorem 时间定理、Time Dimension 时间维度、
+//       Eternity Challenge 永恒挑战、Eternity 永恒、Infinity 无限、Reality 现实、
+//       Respec 重置研究、Preset 预设、Path 路线。
+export const zhTs = {
+  // ---------------------------------------------------------------- 时间研究页：顶部按钮
+  "ts.tab.exportTree": "导出研究树",
+  "ts.tab.importTree": "导入研究树",
+  "ts.tab.respec": "下次永恒时重置时间研究",
+
+  // ---------------------------------------------------------------- 时间研究按钮通用
+  "ts.study.requirement": "需求：",
+  "ts.study.realTime": "（现实时间）",
+
+  // ---------------------------------------------------------------- 永恒挑战研究按钮
+  "ts.study.ec.name": "永恒挑战 {0}",
+  "ts.study.ec.usePath": "只能走{0}路线",
+  "ts.study.ec.doubleClick": "双击开始",
+  "ts.study.ec.running": "正在进行",
+
+  // ---------------------------------------------------------------- 时间膨胀研究
+  "ts.study.dilation.requirement": "需求：完成 5 次 EC11 与 EC12，且总时间定理达到 {0}/{1}",
+  "ts.study.dilation.requirementReality": "需求：{0} 永恒点数{1}",
+  "ts.study.dilation.achRows": "，以及 {0} 行成就",
+  "ts.study.dilation.ttEstimate": "还需 {0} 即可获得足够 TT",
+  "ts.study.dilation.doomed": "你无法逃离毁灭现实",
+  "ts.study.dilation.unlockReality": "解锁现实",
+
+  // ---------------------------------------------------------------- 三重研究 / 秘密研究 / 被奴役研究
+  "ts.study.triad": "{0} 三重",
+  "ts.study.secret.unlock": "解锁一个秘密成就",
+  "ts.study.secret.hide": "（双击隐藏）",
+  "ts.study.enslaved.potential": "……你……拥有巨大的潜力……",
+  "ts.study.enslaved.cost": "费用：{0} 时间定理",
+
+  // ---------------------------------------------------------------- 时间研究数据：动态描述（普通路线）
+  "ts.study.21.desc": "改进复制器倍率公式为 (log2(x){0})+x{1}",
+  "ts.study.22.desc": "基础复制器间隔上限 {0}ms ➜ {1}ms",
+  "ts.study.31.desc": "强化基于无限次数获得加成的倍率（加成{0}）",
+  "ts.study.41.desc": "所有星系为获得的无限点数提供 {0} 倍率",
+  "ts.study.42.desc": "反物质星系需求改为 {0} 个第 8 反物质维度，而非 {1} 个",
+  "ts.study.51.desc": "你获得 {0} 更多无限点数",
+  "ts.study.61.desc": "你获得 {0} 更多永恒点数",
+  "ts.study.62.desc": "复制器产出速度加快 {0} 倍",
+  "ts.study.81.desc": "基础维度提升强度变为 {0}",
+  "ts.study.111.desc": "改进无限点数公式 log(x)/{0} ➜ log(x)/{1}",
+  "ts.study.111.boosted": "改进无限点数公式 log(x)/{0} ➜ log(x)/{1}",
+  "ts.study.121.desc": "你根据最近十次永恒的用时获得更多 EP{0}",
+  "ts.study.121.active": "你获得 {0} 更多永恒点数",
+  "ts.study.122.desc": "你获得 {0} 更多永恒点数",
+  "ts.study.131.desc": "自动复制器星系被禁用，但你可以多获得 {0} 的复制器星系",
+  "ts.study.131.perk": "你可以多获得 {0} 的复制器星系",
+  "ts.study.132.desc": "复制器星系强度提高 {0}，且复制器速度快 {1}",
+  "ts.study.132.doomed": "复制器星系强度提高 {0}",
+  "ts.study.133.desc": "在达到 {1} 之前，复制器速度慢 {0}，但复制器星系强度提高 {2}",
+  "ts.study.133.perk": "复制器星系强度提高 {0}",
+  "ts.study.141.desc": "无限点数倍率，在本次无限中逐渐衰减",
+  "ts.study.141.active": "你获得 {0} 更多无限点数",
+  "ts.study.142.desc": "你获得 {0} 更多无限点数",
+  "ts.study.151.desc": "所有时间维度获得 {0} 倍率",
+  "ts.study.161.desc": "所有反物质维度获得 {0} 倍率",
+  "ts.study.162.desc": "所有无限维度获得 {0} 倍率",
+  "ts.study.171.desc": "下一次加速升级所需时间碎片增长得更慢 {0} ➜ {1}",
+  "ts.study.181.desc": "你每秒获得大坍缩时所获无限点数的 {0}",
+  "ts.study.191.desc": "永恒后，你永久保留 {0} 的无限次数作为存入的无限次数",
+  "ts.study.192.desc": "复制器可以超过 {0}，但数量越高增长越慢",
+  "ts.study.192.enslaved": "这个现实中空间不足",
+  "ts.study.211.desc": "维度提升需求缩放降低 {0}",
+  "ts.study.213.desc": "复制器产出速度加快 {0} 倍",
+  "ts.study.222.desc": "维度提升费用缩放再减少 {0}",
+  "ts.study.223.desc": "遥远星系费用缩放推迟 {0} 个星系开始",
+  "ts.study.224.desc": "遥远星系费用缩放额外推迟 {0}（每 {2} 次维度提升增加 {1} 个）",
+  "ts.study.225.effect": "+{0} 个复制器星系",
+  "ts.study.226.effect": "+{0} 个复制器星系",
+  "ts.study.228.desc": "维度献祭公式缩放更优 {0} ➜ {1}",
+  "ts.study.302.desc": "遥远星系缩放阈值再推迟 {0} 个反物质星系",
+  "ts.study.303.desc": "从时间研究 225 与 226，以及艾菲莉的无限中额外获得 {0} 的复制器星系",
+
+  // ---------------------------------------------------------------- 时间定理商店
+  "ts.ttShop.requiresEternity": "需要先进行一次永恒才能解锁",
+  "ts.ttShop.oneTTEvery": "每 {0} 获得 1 TT",
+  "ts.ttShop.ttPerHour": "每小时 {0} TT",
+  "ts.ttShop.ttPerSec": "每秒 {0} TT",
+  "ts.ttShop.save": "保存：",
+  "ts.ttShop.load": "加载：",
+  "ts.ttShop.genTooltip": "此选项默认显示 TT 产出；按住 Shift 时显示总 TT。勾选此框可交换此行为。",
+  "ts.ttShop.gaining": "你正在获得 {0}。",
+  "ts.ttShop.have": "你拥有 {0}。",
+  "ts.ttShop.buyMax": "全部购买",
+  "ts.ttShop.auto": "自动：",
+
+  // ---------------------------------------------------------------- 研究预设存读档菜单
+  "ts.preset.renameTooltip": "设置自定义名称（最多 4 个 ASCII 字符）",
+  "ts.preset.edit": "编辑",
+  "ts.preset.export": "导出",
+  "ts.preset.save": "保存",
+  "ts.preset.load": "加载",
+  "ts.preset.respecAndLoad": "重置研究并加载",
+  "ts.preset.delete": "删除",
+  "ts.preset.empty": "此时间研究列表目前不包含任何时间研究。",
+
+  // ---------------------------------------------------------------- 永恒挑战页：说明文字
+  "ts.ecTab.autoInfo": "永恒挑战会按顺序自动完成；只有所有之前的永恒挑战都完成全部次数后，才会取得进展。",
+  "ts.ecTab.lock": "自动永恒挑战目前已禁用，因为「{0}」升级的需求锁定。",
+  "ts.ecTab.nextAuto": "下一次自动永恒挑战完成：{0}",
+  "ts.ecTab.allAuto": "全部自动永恒挑战完成：{0}",
+  "ts.ecTab.immediately": "取消暂停后立即",
+  "ts.ecTab.realTime": "{0}（现实时间）",
+  "ts.ecTab.after": "{0} 后（现实时间）",
+  "ts.ecTab.repeat1": "再次完成永恒挑战可获得更大奖励，最多 {0} 次。",
+  "ts.ecTab.repeat2": "奖励会永久生效，无需购买对应的永恒挑战时间研究。",
+  "ts.ecTab.respecNote1": "当你重置研究并退出已解锁的永恒挑战后，在完成它之前无需重新满足次要需求",
+  "ts.ecTab.respecNote2": "即可再次解锁；只需要时间定理。",
+  "ts.ecTab.seenSome": "你已见过 {1} 个永恒挑战中的 {0} 个。",
+  "ts.ecTab.seenAll": "你已见过全部 {0} 个永恒挑战。",
+
+  // ---------------------------------------------------------------- 永恒挑战盒子
+  "ts.ec.goal": "目标：{0} IP",
+  "ts.ec.goalWithRestriction": "目标：{0} IP{1}",
+  "ts.ec.redo": "再次挑战",
+  "ts.ec.unlock": "解锁",
+
+  // ---------------------------------------------------------------- 永恒挑战数据：动态描述
+  "ts.ec.3.reward": "提高购买 {0} 个反物质维度时的倍率",
+  "ts.ec.4.restriction.none": "，且没有任何无限次数",
+  "ts.ec.4.restriction.infinities": "，且在{0}以内",
+  "ts.ec.5.desc": "反物质星系费用增长的缩放立即开始（通常为 {0} 个星系）。维度提升费用的缩放大幅增加。",
+  "ts.ec.5.reward.effect": "延后 {0} 个反物质星系",
+  "ts.ec.6.desc": "你无法正常获得反物质星系。升级最大复制器星系的花费大幅降低。",
+  "ts.ec.6.desc.enslaved": "你*。升级最大复制器星系的花费大幅降低。",
+  "ts.ec.6.reward.effect": "-{0}（总计 {1}）",
+  "ts.ec.7.reward.effect": "每秒 {0}",
+  "ts.ec.8.desc": "你只能升级无限维度 {0} 次、升级复制器 {1} 次。无限维度与复制器升级的自动购买器被禁用。",
+  "ts.ec.9.desc": "你无法购买加速升级。无限之力改为以大幅削弱的效果提升时间维度。{0}",
+  "ts.ec.10.desc": "时间维度与无限维度被禁用。你会从无限次数中获得对反物质维度的巨大加成（无限次数{0}）。{1}",
+  "ts.ec.10.desc.currently": " 当前：{0}",
+  "ts.ec.10.reward.effect": "{0}（计入时间研究 31 后：{1}）",
+  "ts.ec.11.desc": "除无限之力与维度提升（作用于反物质维度）提供的倍率外，所有维度倍率与幂次效果都被禁用。{0}",
+  "ts.ec.11.reward.effect": "-{0}（总计 {1}）",
+  "ts.ec.12.desc": "游戏运行速度慢 {0} 倍。你必须在指定时间内达成目标，否则挑战失败。",
+  "ts.ec.12.desc.reality": "游戏运行速度慢 {0} 倍；所有其他游戏速度效果都被禁用。你必须在指定时间内达成目标，否则挑战失败。{1}",
+  "ts.ec.12.restriction": "，需在{0}以内。",
+  "ts.ec.12.reward.effect": "×{0}",
+  "ts.ec.pelleGlyphDisabled": "无限符文的佩勒专属效果也被禁用。",
+};

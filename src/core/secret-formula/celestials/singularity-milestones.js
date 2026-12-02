@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 // Used for UI purposes to give different theming for different kinds of upgrades
 export const LAITELA_UPGRADE_DIRECTION = {
   SELF_BOOST: 0,
@@ -94,7 +96,7 @@ export const singularityMilestones = {
     limit: 8,
     description: "Automatically condense Singularities when reaching a threshold above the cap",
     effect: completions => [Infinity, 1.3, 1.22, 1.15, 1.1, 1.06, 1.03, 1.01, 1][completions],
-    effectFormat: x => `Cap ${formatX(x, 2, 2)}`,
+    effectFormat: x => t("cel2.laitela.ms.capEffect", "Cap {0}", formatX(x, 2, 2)),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkDimensionAutobuyers: {
@@ -103,7 +105,10 @@ export const singularityMilestones = {
     limit: 4,
     description: "Dark Matter Dimension Autobuyers",
     effect: completions => completions,
-    effectFormat: x => ((x === 0) ? "No autobuyers" : `Autobuy up to the ${["1st", "2nd", "3rd", "4th"][x - 1]} DMD`),
+    effectFormat: x => ((x === 0)
+      ? t("cel2.laitela.ms.noAutobuyers", "No autobuyers")
+      : t("cel2.laitela.ms.autobuyUpTo", "Autobuy up to the {0} DMD",
+        ["1st", "2nd", "3rd", "4th"][x - 1], x)),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   ascensionAutobuyers: {
@@ -112,7 +117,10 @@ export const singularityMilestones = {
     limit: 4,
     description: "DMD Ascension Autobuyers",
     effect: completions => completions,
-    effectFormat: x => ((x === 0) ? "No autobuyers" : `Ascend up to the ${["1st", "2nd", "3rd", "4th"][x - 1]} DMD`),
+    effectFormat: x => ((x === 0)
+      ? t("cel2.laitela.ms.noAutobuyers", "No autobuyers")
+      : t("cel2.laitela.ms.ascendUpTo", "Ascend up to the {0} DMD",
+        ["1st", "2nd", "3rd", "4th"][x - 1], x)),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkAutobuyerSpeed: {
@@ -121,7 +129,9 @@ export const singularityMilestones = {
     limit: 8,
     description: "Autobuyer speed for all DMD Autobuyers",
     effect: completions => [30, 20, 15, 10, 5, 3, 2, 1, 0][completions],
-    effectFormat: x => (x === 0 ? "Instant" : `${formatInt(x)}s`),
+    effectFormat: x => (x === 0
+      ? t("cel2.laitela.ms.instant", "Instant")
+      : t("cel2.laitela.ms.seconds", "{0}s", formatInt(x))),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   realityDEMultiplier: {
@@ -231,7 +241,9 @@ export const singularityMilestones = {
     limit: 1,
     description: "Unlock an Autobuyer for Annihilation",
     effect: completions => completions,
-    effectFormat: x => (x === 1 ? "Unlocked" : "Locked"),
+    effectFormat: x => (x === 1
+      ? t("cel2.laitela.ms.unlocked", "Unlocked")
+      : t("cel2.laitela.ms.locked", "Locked")),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   theoremPowerFromSingularities: {

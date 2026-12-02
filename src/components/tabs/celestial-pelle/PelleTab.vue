@@ -71,7 +71,7 @@ export default {
           class="o-pelle-button"
           @click="showModal"
         >
-          Show effects in Doomed Reality
+          {{ t("cel3.tab.showEffects", "Show effects in Doomed Reality") }}
         </button>
       </div>
       <br>
@@ -84,7 +84,7 @@ export default {
       class="pelle-doom-button"
       @click="enterDoomModal"
     >
-      Doom<br>Your<br>Reality
+      {{ t("cel3.tab.doom", "Doom") }}<br>{{ t("cel3.tab.your", "Your") }}<br>{{ t("cel3.tab.reality", "Reality") }}
       <div class="pelle-icon-container">
         <span class="pelle-icon">{{ symbol }}</span>
       </div>
@@ -93,13 +93,17 @@ export default {
       v-else
       class="pelle-unlock-requirements"
     >
-      You must have {{ formatInt(totalRows) }} rows of Achievements
-      and all of your Glyph Alchemy Resources capped to unlock Pelle, Celestial of Antimatter.
+      {{ t("cel3.tab.unlockRequirement",
+           "You must have {0} rows of Achievements and all of your Glyph Alchemy Resources capped " +
+             "to unlock Pelle, Celestial of Antimatter.",
+           formatInt(totalRows)) }}
       <br>
       <br>
-      {{ formatInt(completedRows) }} / {{ formatInt(totalRows) }} Achievement rows completed
+      {{ t("cel3.tab.rowsCompleted", "{0} / {1} Achievement rows completed",
+           formatInt(completedRows), formatInt(totalRows)) }}
       <br>
-      {{ formatInt(cappedResources) }} / {{ formatInt(totalAlchemyResources) }} capped Alchemy Resources
+      {{ t("cel3.tab.resourcesCapped", "{0} / {1} capped Alchemy Resources",
+           formatInt(cappedResources), formatInt(totalAlchemyResources)) }}
     </div>
   </div>
 </template>

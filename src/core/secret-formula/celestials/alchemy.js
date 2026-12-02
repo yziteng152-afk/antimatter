@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 
 export const alchemyResources = {
   // T1 resources (Non-Effarig "base" resources)
@@ -12,7 +13,8 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 2,
     description: "provides a power to Antimatter Dimensions",
-    formatEffect: value => `Antimatter Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => t("cel2.alchemy.effect.power",
+      "Antimatter Dimension multipliers {0}", formatPow(value, 4, 4))
   },
   "infinity": {
     id: ALCHEMY_RESOURCE.INFINITY,
@@ -24,7 +26,8 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 3,
     description: "provides a power to Infinity Dimensions",
-    formatEffect: value => `Infinity Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => t("cel2.alchemy.effect.infinity",
+      "Infinity Dimension multipliers {0}", formatPow(value, 4, 4))
   },
   "time": {
     id: ALCHEMY_RESOURCE.TIME,
@@ -36,7 +39,8 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 4,
     description: "provides a power to Time Dimensions",
-    formatEffect: value => `Time Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => t("cel2.alchemy.effect.time",
+      "Time Dimension multipliers {0}", formatPow(value, 4, 4))
   },
   "replication": {
     id: ALCHEMY_RESOURCE.REPLICATION,
@@ -48,7 +52,8 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 5,
     description: `increases Replication speed`,
-    formatEffect: value => `Replication speed is increased by ${formatX(value, 2, 2)}`
+    formatEffect: value => t("cel2.alchemy.effect.replication",
+      "Replication speed is increased by {0}", formatX(value, 2, 2))
   },
   "dilation": {
     id: ALCHEMY_RESOURCE.DILATION,
@@ -60,7 +65,8 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 6,
     description: "increases Dilated Time production",
-    formatEffect: value => `Dilated Time production is increased by ${formatX(value, 2, 2)}`
+    formatEffect: value => t("cel2.alchemy.effect.dilation",
+      "Dilated Time production is increased by {0}", formatX(value, 2, 2))
   },
 
   // T2 resources (combinations of pairs of T1 resources)
@@ -74,8 +80,9 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 8,
     description: "reduces Replicanti slowdown when above the cap",
-    formatEffect: value => `Replicanti interval increases slower ${formatX(1.2, 1, 1)} ➜
-      ${formatX(value, 4, 4)} per ${format(Number.MAX_VALUE, 2)}`,
+    formatEffect: value => t("cel2.alchemy.effect.cardinality",
+      "Replicanti interval increases slower {0} ➜ {1} per {2}",
+      formatX(1.2, 1, 1), formatX(value, 4, 4), format(Number.MAX_VALUE, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.TIME,
@@ -97,7 +104,8 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 9,
     description: "provides a power to Eternity generation",
-    formatEffect: value => `Eternity generation ${formatPow(value, 4, 4)}`,
+    formatEffect: value => t("cel2.alchemy.effect.eternity",
+      "Eternity generation {0}", formatPow(value, 4, 4)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.TIME,
@@ -119,7 +127,8 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 10,
     description: "provides a large multiplier to all Dimensions",
-    formatEffect: value => `All Dimensions ${formatX(value)}`,
+    formatEffect: value => t("cel2.alchemy.effect.dimensionality",
+      "All Dimensions {0}", formatX(value)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.POWER,
@@ -141,8 +150,9 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 11,
     description: "provides an additional power for very large multipliers",
-    formatEffect: value => `All Antimatter Dimension multipliers are ${formatPow(1.05, 2, 2)}
-      if they are above ${format(value)} `,
+    formatEffect: value => t("cel2.alchemy.effect.inflation",
+      "All Antimatter Dimension multipliers are {0} if they are above {1} ",
+      formatPow(1.05, 2, 2), format(value)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.POWER,
@@ -164,8 +174,9 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 12,
     description: "increases the strength of Tachyon Galaxies based on Replicanti",
-    formatEffect: value => `Tachyon Galaxies are ${formatPercents(value, 2, 2)} stronger
-      per ${format(DC.E1E6)} Replicanti`,
+    formatEffect: value => t("cel2.alchemy.effect.alternation",
+      "Tachyon Galaxies are {0} stronger per {1} Replicanti",
+      formatPercents(value, 2, 2), format(DC.E1E6)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.REPLICATION,
@@ -189,7 +200,8 @@ export const alchemyResources = {
     uiOrder: 1.5,
     unlockedAt: 7,
     description: "increases Relic Shard gain",
-    formatEffect: value => `Relic Shard gain is multiplied ${formatX(value, 2, 2)}`
+    formatEffect: value => t("cel2.alchemy.effect.effarig",
+      "Relic Shard gain is multiplied {0}", formatX(value, 2, 2))
   },
   "synergism": {
     id: ALCHEMY_RESOURCE.SYNERGISM,
@@ -205,8 +217,12 @@ export const alchemyResources = {
     unlockedAt: 13,
     description: "increases the yield of Alchemy Reactions",
     formatEffect(value) {
-      return `Alchemy Reaction efficiency ${formatPercents(0.3)} ➜ ${formatPercents(value, 2, 2)}
-        ${(!Achievement(175).isUnlocked && value >= 1) ? " (Capped)" : ""}`;
+      const cappedSuffix = (!Achievement(175).isUnlocked && value >= 1)
+        ? t("cel2.alchemy.effect.cappedSuffix", " (Capped)")
+        : "";
+      return t("cel2.alchemy.effect.synergism",
+        "Alchemy Reaction efficiency {0} ➜ {1}{2}",
+        formatPercents(0.3), formatPercents(value, 2, 2), cappedSuffix);
     },
     reagents: [
       {
@@ -233,9 +249,11 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 15,
     description: "provides a power to all Dimensions that permanently grows over time",
-    formatEffect: value => `All Dimensions ${formatPow(Ra.momentumValue, 4, 4)}, increasing by
-      ${format(0.005 * Achievement(175).effectOrDefault(1), 3, 3)}
-      per real-time hour after the resource is unlocked, up to a maximum of ${formatPow(value, 4, 4)}`,
+    formatEffect: value => t("cel2.alchemy.effect.momentum",
+      "All Dimensions {0}, increasing by {1} per real-time hour after the resource is unlocked, " +
+      "up to a maximum of {2}",
+      formatPow(Ra.momentumValue, 4, 4), format(0.005 * Achievement(175).effectOrDefault(1), 3, 3),
+      formatPow(value, 4, 4)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -261,8 +279,9 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 14,
     description: "gives all basic Alchemy Resources upon refinement",
-    formatEffect: value => `Refined Glyphs also give ${formatPercents(value, 2)} of their value ` +
-      "to all other base resources",
+    formatEffect: value => t("cel2.alchemy.effect.decoherence",
+      "Refined Glyphs also give {0} of their value to all other base resources",
+      formatPercents(value, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -286,7 +305,8 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 18,
     description: "multiplies Infinity Points based on Replicanti",
-    formatEffect: value => `Infinity Points multiplied by Replicanti${formatPow(value, 2, 3)}`,
+    formatEffect: value => t("cel2.alchemy.effect.exponential",
+      "Infinity Points multiplied by Replicanti{0}", formatPow(value, 2, 3)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.INFLATION,
@@ -308,7 +328,8 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 17,
     description: "multiplies Antimatter Dimensions based on Reality Machines",
-    formatEffect: value => `Multiply Antimatter Dimensions by Reality Machines${formatPow(value, 2, 2)}`,
+    formatEffect: value => t("cel2.alchemy.effect.force",
+      "Multiply Antimatter Dimensions by Reality Machines{0}", formatPow(value, 2, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.DIMENSIONALITY,
@@ -330,7 +351,8 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 19,
     description: "passively generates Realities and Perk Points",
-    formatEffect: value => `Generate ${format(value, 2, 2)} Realities and Perk Points per second`,
+    formatEffect: value => t("cel2.alchemy.effect.uncountability",
+      "Generate {0} Realities and Perk Points per second", format(value, 2, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.INFINITY,
@@ -356,7 +378,8 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 20,
     description: "makes Tesseracts stronger",
-    formatEffect: value => `Tesseracts are +${formatPercents(value, 2, 2)} stronger`,
+    formatEffect: value => t("cel2.alchemy.effect.boundless",
+      "Tesseracts are +{0} stronger", formatPercents(value, 2, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.ETERNITY,
@@ -378,8 +401,9 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 16,
     description: "makes each Reality simulate more Realities",
-    formatEffect: value => `Each Reality simulates ${format(value, 2, 3)} additional Realities, giving all
-      the same rewards as if it was amplified`,
+    formatEffect: value => t("cel2.alchemy.effect.multiversal",
+      "Each Reality simulates {0} additional Realities, giving all " +
+      "the same rewards as if it was amplified", format(value, 2, 3)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.ALTERNATION,
@@ -402,8 +426,8 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 21,
     description: "makes each Alchemy Reaction have a chance to happen twice",
-    formatEffect: value => `Any Alchemy Reaction has a ${formatPercents(value, 2, 2)}
-      chance of triggering again`,
+    formatEffect: value => t("cel2.alchemy.effect.unpredictability",
+      "Any Alchemy Reaction has a {0} chance of triggering again", formatPercents(value, 2, 2)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -430,7 +454,8 @@ export const alchemyResources = {
     tier: 5,
     unlockedAt: 25,
     description: "can be consumed to create Reality Glyphs",
-    formatEffect: value => `Consume all Reality Resource to create a level ${formatInt(value)} Reality Glyph`,
+    formatEffect: value => t("cel2.alchemy.effect.reality",
+      "Consume all Reality Resource to create a level {0} Reality Glyph", formatInt(value)),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EXPONENTIAL,

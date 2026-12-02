@@ -69,10 +69,10 @@ export default {
     @click="handleClick"
   >
     <span>
-      Unlock a Secret Achievement
+      {{ t("ts.study.secret.unlock", "Unlock a Secret Achievement") }}
       <br>
       <br>
-      (Double click to hide)
+      {{ t("ts.study.secret.hide", "(Double click to hide)") }}
     </span>
   </button>
 </template>

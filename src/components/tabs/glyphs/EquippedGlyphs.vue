@@ -29,21 +29,27 @@ export default {
       return this.slotCount + 1;
     },
     respecTooltip() {
-      const reset = Pelle.isDoomed ? "Armageddon" : "Reality";
+      const reset = Pelle.isDoomed ? this.tr("Armageddon") : this.tr("Reality");
       return this.respec
-        ? `Respec is active and will place your currently - equipped Glyphs into your inventory after ${reset}.`
-        : `Your currently-equipped Glyphs will stay equipped on ${reset}.`;
+        ? this.t("real.equipped.respec.on",
+          "Respec is active and will place your currently - equipped Glyphs into your inventory after {0}.", reset)
+        : this.t("real.equipped.respec.off", "Your currently-equipped Glyphs will stay equipped on {0}.", reset);
     },
     undoTooltip() {
-      if (!this.undoSlotsAvailable) return "You do not have available inventory space to unequip Glyphs to";
+      if (!this.undoSlotsAvailable) {
+        return this.t("real.equipped.undo.noSpace",
+          "You do not have available inventory space to unequip Glyphs to");
+      }
       return this.undoAvailable
-        ? ("Unequip the last equipped Glyph and rewind Reality to when you equipped it." +
-          " (Most resources will be fully reset)")
-        : "Undo is only available for Glyphs equipped during this Reality";
+        ? this.t("real.equipped.undo.available",
+          "Unequip the last equipped Glyph and rewind Reality to when you equipped it. " +
+          "(Most resources will be fully reset)")
+        : this.t("real.equipped.undo.unavailable",
+          "Undo is only available for Glyphs equipped during this Reality");
     },
     unequipText() {
-      if (Pelle.isDoomed) return "Unequip Glyphs on Armageddon";
-      return "Unequip Glyphs on Reality";
+      if (Pelle.isDoomed) return this.t("real.equipped.unequip.doomed", "Unequip Glyphs on Armageddon");
+      return this.t("real.equipped.unequip.normal", "Unequip Glyphs on Reality");
     },
     isDoomed() {
       return Pelle.isDoomed;
@@ -137,7 +143,7 @@ export default {
       // If there aren't any glyphs equipped, the array is full of nulls which get filtered out by x => x
       if (this.glyphs.filter(x => x).length === 0) return;
       Modal.glyphShowcasePanel.show({
-        name: "Equipped Glyphs",
+        name: this.t("real.equipped.modalTitle", "Equipped Glyphs"),
         glyphSet: this.glyphs,
         closeEvent: GAME_EVENT.GLYPHS_EQUIPPED_CHANGED,
       });
@@ -204,23 +210,27 @@ export default {
         :ach-tooltip="undoTooltip"
         @click="undo"
       >
-        <span>Rewind to <b>undo</b> the last equipped Glyph</span>
+        <span>
+          {{ t("real.equipped.rewindPrefix", "Rewind to") }}
+          <b>{{ t("real.equipped.rewindUndo", "undo") }}</b>
+          {{ t("real.equipped.rewindSuffix", "the last equipped Glyph") }}
+        </span>
       </button>
       <button
         class="l-glyph-equip-button c-reality-upgrade-btn"
         @click="toggleRespecIntoProtected"
       >
-        Unequip Glyphs to:
+        {{ t("real.equipped.unequipTo", "Unequip Glyphs to:") }}
         <br>
-        <span v-if="respecIntoProtected">Protected slots</span>
-        <span v-else>Main inventory</span>
+        <span v-if="respecIntoProtected">{{ t("real.equipped.protectedSlots", "Protected slots") }}</span>
+        <span v-else>{{ t("real.equipped.mainInventory", "Main inventory") }}</span>
       </button>
       <button
         class="l-glyph-equip-button-short c-reality-upgrade-btn"
         :class="{'tutorial--glow': cosmeticGlow}"
         @click="showOptionModal"
       >
-        Open Glyph Visual Options
+        {{ t("real.equipped.visualOptions", "Open Glyph Visual Options") }}
       </button>
     </div>
   </div>

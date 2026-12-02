@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabIcons } from "./icons";
 
@@ -47,7 +48,7 @@ export const IP = {
     icon: MultiplierTabIcons.DIVISOR("IP"),
   },
   infinityUpgrade: {
-    name: () => `Infinity Upgrade - Repeatable ${formatX(2)} IP`,
+    name: () => t("stats.mult.repeatableInfinityUpgrade", "Infinity Upgrade - Repeatable {0} IP", formatX(2)),
     multValue: () => InfinityUpgrade.ipMult.effectOrDefault(1),
     isActive: () => player.break && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("infinity"),

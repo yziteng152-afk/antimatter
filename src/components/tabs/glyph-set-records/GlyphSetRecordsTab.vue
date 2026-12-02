@@ -15,27 +15,33 @@ export default {
     update() {
       const bestReality = player.records.bestReality;
       const laitelaDim = 8 - Laitela.difficultyTier;
+      const laitelaValue = [
+        TimeSpan.fromSeconds(player.celestials.laitela.fastestCompletion).toStringShort(),
+        this.t("stats.glyphSets.laitelaDims", "{0} {1} ({2} DM)", laitelaDim,
+          this.tr(pluralize("Dimension", laitelaDim)), formatX(Laitela.realityReward, 2, 2)),
+      ].join(", ");
       this.recordGlyphInfo = [
-        [true, Glyphs.copyForRecords(bestReality.RMSet), "Best Reality Machines gained",
+        [true, Glyphs.copyForRecords(bestReality.RMSet), this.tr("Best Reality Machines gained"),
           `${format(bestReality.RM, 2, 2)} RM`],
-        [true, Glyphs.copyForRecords(bestReality.RMminSet), "Best Reality Machines per minute",
+        [true, Glyphs.copyForRecords(bestReality.RMminSet), this.tr("Best Reality Machines per minute"),
           `${format(bestReality.RMmin, 2, 2)} RM/min`],
-        [true, Glyphs.copyForRecords(bestReality.glyphLevelSet), "Best Glyph Level",
-          `Level ${formatInt(bestReality.glyphLevel)}`],
-        [true, Glyphs.copyForRecords(bestReality.bestEPSet), "Highest Eternity Points",
+        [true, Glyphs.copyForRecords(bestReality.glyphLevelSet), this.tr("Best Glyph Level"),
+          this.t("stats.glyphSets.level", "Level {0}", formatInt(bestReality.glyphLevel))],
+        [true, Glyphs.copyForRecords(bestReality.bestEPSet), this.tr("Highest Eternity Points"),
           `${format(bestReality.bestEP, 2, 2)} EP`],
-        [true, Glyphs.copyForRecords(bestReality.speedSet), "Fastest Reality (real time)",
+        [true, Glyphs.copyForRecords(bestReality.speedSet), this.tr("Fastest Reality (real time)"),
           `${TimeSpan.fromMilliseconds(bestReality.realTime).toStringShort()}`],
         [player.celestials.teresa.bestRunAM.gt(1), Glyphs.copyForRecords(player.celestials.teresa.bestAMSet),
-          `Highest Antimatter in ${Teresa.possessiveName} Reality`,
-          `${format(player.celestials.teresa.bestRunAM, 2, 2)} Antimatter`],
+          this.t("stats.glyphSets.highestAMTeresa", "Highest Antimatter in {0}'s Reality",
+            this.tr(Teresa.displayName)),
+          this.t("stats.glyphSets.antimatter", "{0} Antimatter",
+            format(player.celestials.teresa.bestRunAM, 2, 2))],
         [Currency.imaginaryMachines.gt(0), Glyphs.copyForRecords(bestReality.iMCapSet),
-          "Highest Imaginary Machine cap",
+          this.tr("Highest Imaginary Machine cap"),
           `${format(MachineHandler.currentIMCap, 2, 2)} iM`],
         [Laitela.isUnlocked, Glyphs.copyForRecords(bestReality.laitelaSet),
-          `Best ${Laitela.displayName} Destabilization`,
-          `${TimeSpan.fromSeconds(player.celestials.laitela.fastestCompletion).toStringShort()},
-          ${laitelaDim} ${pluralize("Dimension", laitelaDim)} (${formatX(Laitela.realityReward, 2, 2)} DM)`],
+          this.t("stats.glyphSets.bestLaitelaDestab", "Best {0} Destabilization", this.tr(Laitela.displayName)),
+          laitelaValue],
       ];
     },
   }

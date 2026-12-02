@@ -223,7 +223,8 @@ export default {
       this.lastAdjusted = null;
     },
     factorString(source) {
-      const name = this.adjustVisible ? source.name.substring(0, 4) : source.name;
+      const translated = this.tr(source.name);
+      const name = this.adjustVisible ? translated.substring(0, 4) : translated;
       return `${format(source.coeff, 2, 4)}×${name}^${format(source.exp, 2, 3)}`;
     }
   }
@@ -352,7 +353,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('perk shop')"
         class="l-glyph-levels-and-weights__factor"
       >
-        Teresa's Perk shop
+        {{ t("real.levels.perkShop", "Teresa's Perk shop") }}
       </div>
       <div
         :style="rowStyle('perk shop')"
@@ -372,7 +373,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('shards')"
         class="l-glyph-levels-and-weights__factor"
       >
-        {{ formatInt(100) }}×Shards{{ formatPow(2) }}
+        {{ formatInt(100) }}×{{ t("real.levels.shards", "Shards") }}{{ formatPow(2) }}
       </div>
       <div
         :style="rowStyle('shards')"
@@ -392,7 +393,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('singularities')"
         class="l-glyph-levels-and-weights__factor"
       >
-        Singularities
+        {{ t("real.levels.singularities", "Singularities") }}
       </div>
       <div
         :style="rowStyle('singularities')"
@@ -412,7 +413,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('instability')"
         class="l-glyph-levels-and-weights__factor"
       >
-        Instability
+        {{ t("real.levels.instability", "Instability") }}
       </div>
       <div
         :style="rowStyle('instability')"
@@ -432,7 +433,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('upgrade rows')"
         class="l-glyph-levels-and-weights__factor"
       >
-        Upgrade Rows
+        {{ t("real.levels.upgradeRows", "Upgrade Rows") }}
       </div>
       <div
         :style="rowStyle('upgrade rows')"
@@ -452,7 +453,7 @@ function roundPreservingSum(data) {
         :style="rowStyle('achievements')"
         class="l-glyph-levels-and-weights__factor"
       >
-        Achievements
+        {{ t("real.levels.achievements", "Achievements") }}
       </div>
       <div
         :style="rowStyle('achievements')"
@@ -471,7 +472,7 @@ function roundPreservingSum(data) {
       :style="rowStyle('level')"
       class="l-glyph-levels-and-weights__factor"
     >
-      Final Level
+      {{ t("real.levels.finalLevel", "Final Level") }}
     </div>
     <div
       :style="rowStyle('level')"
@@ -483,13 +484,13 @@ function roundPreservingSum(data) {
       :style="rowStyle('info')"
       class="l-glyph-levels-and-weights__factor l-glyph-level-and-weights-note"
     >
-      Note: All resources here are log10 of their actual values.
+      {{ t("real.levels.note1", "Note: All resources here are log10 of their actual values.") }}
     </div>
     <div
       :style="rowStyle('info2')"
       class="l-glyph-levels-and-weights__factor l-glyph-level-and-weights-note"
     >
-      EP, Replicanti, and DT use their highest values this Reality.
+      {{ t("real.levels.note2", "EP, Replicanti, and DT use their highest values this Reality.") }}
     </div>
     <template v-if="adjustVisible">
       <div
@@ -497,13 +498,13 @@ function roundPreservingSum(data) {
         class="l-glyph-levels-and-weights__adjust-outline"
       />
       <div class="l-glyph-levels-and-weights__adjust-label">
-        Adjust weights
+        {{ t("real.levels.adjustWeights", "Adjust weights") }}
         <div class="l-glyph-levels-and-weights__reset-btn-outer">
           <div
             :class="resetWeightsButtonClass()"
             @click="resetWeights"
           >
-            Reset
+            {{ t("real.levels.reset", "Reset") }}
           </div>
         </div>
       </div>
@@ -512,7 +513,9 @@ function roundPreservingSum(data) {
           v-if="showAutoAdjustWeights"
           v-model="isAutoAdjustWeightsOn"
           class="c-glyph-levels-and-weights__auto-btn"
-          label="Auto adjustment:"
+          :label="t('real.levels.autoAdjust', 'Auto adjustment:')"
+          :on="t('common.on', 'ON')"
+          :off="t('common.off', 'OFF')"
         />
       </div>
       <div

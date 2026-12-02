@@ -38,7 +38,7 @@ export default {
     },
     showModal() {
       Modal.glyphShowcasePanel.show({
-        name: "Potential Glyphs for this Reality",
+        name: this.t("real.peek.modalTitle", "Potential Glyphs for this Reality"),
         glyphSet: this.glyphs,
         closeEvent: GAME_EVENT.REALITY_RESET_AFTER,
         isGlyphSelection: true,
@@ -61,19 +61,19 @@ export default {
     >
       <GlyphSetPreview
         :show-name="false"
-        :text="'Upcoming Glyph selection:'"
+        :text="t('real.peek.upcoming', 'Upcoming Glyph selection:')"
         :glyphs="glyphs"
         :ignore-modified-level="true"
         :show-sacrifice="canSacrifice"
         :flip-tooltip="true"
         :sort="false"
       />
-      (Click to bring up details)
+      {{ t("real.peek.clickDetails", "(Click to bring up details)") }}
     </div>
     <div v-else>
-      Purchase the Reality study to see
+      {{ t("real.peek.locked1", "Purchase the Reality study to see") }}
       <br>
-      this Reality's Glyph choices
+      {{ t("real.peek.locked2", "this Reality's Glyph choices") }}
     </div>
   </div>
 </template>

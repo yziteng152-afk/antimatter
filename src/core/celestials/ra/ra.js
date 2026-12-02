@@ -1,4 +1,5 @@
 import { BitUpgradeState, GameMechanicState } from "../../game-mechanics";
+import { enumerate, t, tr } from "../../i18n";
 import { Quotes } from "../quotes";
 
 class RaUnlockState extends BitUpgradeState {
@@ -262,14 +263,12 @@ export const Ra = {
   get memoryBoostResources() {
     const boostList = [];
     for (const pet of Ra.pets.all) {
-      if (pet.memoryProductionMultiplier !== 1) boostList.push(pet.memoryGain);
+      if (pet.memoryProductionMultiplier !== 1) boostList.push(tr(pet.memoryGain));
     }
-    if (Achievement(168).isUnlocked) boostList.push("Achievement 168");
-    if (Ra.unlocks.continuousTTBoost.canBeApplied) boostList.push("current TT");
+    if (Achievement(168).isUnlocked) boostList.push(tr("Achievement 168"));
+    if (Ra.unlocks.continuousTTBoost.canBeApplied) boostList.push(tr("current TT"));
 
-    if (boostList.length === 1) return `${boostList[0]}`;
-    if (boostList.length === 2) return `${boostList[0]} and ${boostList[1]}`;
-    return `${boostList.slice(0, -1).join(", ")}, and ${boostList[boostList.length - 1]}`;
+    return enumerate(boostList);
   },
   // This is the exp required ON "level" in order to reach "level + 1"
   requiredMemoriesForLevel(level) {
@@ -290,7 +289,7 @@ export const Ra = {
       ? -c / b
       : (Math.sqrt(Math.pow(b, 2) - 4 * a * c) - b) / (2 * a);
     if (Number.isFinite(estimate)) {
-      return `in ${TimeSpan.fromSeconds(estimate).toStringShort()}`;
+      return t("cel2.ra.timeToGoal", "in {0}", TimeSpan.fromSeconds(estimate).toStringShort());
     }
     return "";
   },

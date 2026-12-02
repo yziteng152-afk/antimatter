@@ -30,17 +30,17 @@ export default {
     },
     typeCosmetic() {
       const changes = [];
-      if (GlyphAppearanceHandler.symbolMap[this.glyph.type]) changes.push("Symbol");
-      if (GlyphAppearanceHandler.colorMap[this.glyph.type]) changes.push("Color");
-      if (changes.length === 0) return "None";
+      if (GlyphAppearanceHandler.symbolMap[this.glyph.type]) changes.push(this.t("real.cosmetic.symbol", "Symbol"));
+      if (GlyphAppearanceHandler.colorMap[this.glyph.type]) changes.push(this.t("real.cosmetic.color", "Color"));
+      if (changes.length === 0) return this.t("real.cosmetic.none", "None");
       return changes.join("/");
     },
     specialCosmetic() {
-      if (this.glyph.cosmetic) return this.glyph.cosmetic.capitalize();
+      if (this.glyph.cosmetic) return this.tr(this.glyph.cosmetic.capitalize());
       const changes = [];
-      if (this.glyph.symbol) changes.push("Symbol");
-      if (this.glyph.color) changes.push("Color");
-      if (changes.length === 0) return "None";
+      if (this.glyph.symbol) changes.push(this.t("real.cosmetic.symbol", "Symbol"));
+      if (this.glyph.color) changes.push(this.t("real.cosmetic.color", "Color"));
+      if (changes.length === 0) return this.t("real.cosmetic.none", "None");
       return changes.join("/");
     }
   },
@@ -96,31 +96,33 @@ export default {
         />
       </div>
       <div class="c-glyph-info-section c-cosmetic-text">
-        <u>Cosmetic Attributes</u>
-        Type: {{ glyph.type.capitalize() }}
+        <u>{{ t("real.cosmetic.attributes", "Cosmetic Attributes") }}</u>
+        {{ t("real.cosmetic.type", "Type:") }} {{ tr(glyph.type.capitalize()) }}
         <br>
-        All: {{ typeCosmetic }}
+        {{ t("real.cosmetic.all", "All:") }} {{ typeCosmetic }}
         <br>
-        Single: {{ specialCosmetic }}
+        {{ t("real.cosmetic.single", "Single:") }} {{ specialCosmetic }}
       </div>
       <div class="c-glyph-info-section">
         <PrimaryButton
           class="o-primary-btn--subtab-option"
           @click="openModal"
         >
-          Customize!
+          {{ t("real.cosmetic.customize", "Customize!") }}
         </PrimaryButton>
         <PrimaryButton
           class="o-primary-btn--subtab-option"
           @click="glyphID = -1"
         >
-          Clear Box
+          {{ t("real.cosmetic.clear", "Clear Box") }}
         </PrimaryButton>
       </div>
     </div>
     <div v-else>
-      Drag a Glyph over this box to change its appearance! This will make a visual copy of it here,
-      but leave the actual Glyph itself in your inventory. Removing, gaining, or moving any Glyphs will clear this box.
+      {{ t("real.cosmetic.dragHint",
+           "Drag a Glyph over this box to change its appearance! This will make a visual copy of it here, " +
+             "but leave the actual Glyph itself in your inventory. Removing, gaining, or moving any Glyphs " +
+             "will clear this box.") }}
     </div>
   </div>
 </template>

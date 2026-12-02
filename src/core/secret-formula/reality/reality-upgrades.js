@@ -1,5 +1,7 @@
 import { DC } from "../../constants";
 
+import { t, tr } from "../../i18n";
+
 const rebuyable = props => {
   props.cost = () => getHybridCostScaling(
     player.reality.rebuyables[props.id],
@@ -15,7 +17,7 @@ const rebuyable = props => {
   props.effect = () => Math.pow(
     effect + ImaginaryUpgrade(props.id).effectOrDefault(0),
     player.reality.rebuyables[props.id] * getAdjustedGlyphEffect("realityrow1pow"));
-  props.description = () => props.textTemplate.replace("{value}",
+  props.description = () => tr(props.textTemplate).replace("{value}",
     ImaginaryUpgrade(props.id).effectValue === 0
       ? formatInt(effect)
       : format(effect + ImaginaryUpgrade(props.id).effectValue, 2, 2));
@@ -114,8 +116,9 @@ export const realityUpgrades = [
     name: "Linguistically Expand",
     id: 9,
     cost: 15,
-    requirement: () => `Eternity for ${format("1e4000")} Eternity Points using
-      only a single Glyph which must be level ${formatInt(3)}+.`,
+    requirement: () => t("real.upg.9.req",
+      "Eternity for {0} Eternity Points using only a single Glyph which must be level {1}+.",
+      format("1e4000"), formatInt(3)),
     hasFailed: () => {
       const invalidEquippedGlyphs = Glyphs.activeWithoutCompanion.length > 1 ||
         (Glyphs.activeWithoutCompanion.length === 1 && Glyphs.activeWithoutCompanion[0].level < 3);
@@ -134,7 +137,8 @@ export const realityUpgrades = [
     name: "Existentially Prolong",
     id: 10,
     cost: 15,
-    requirement: () => `Complete your first manual Eternity with at least ${formatPostBreak(DC.E400)} Infinity Points`,
+    requirement: () => t("real.upg.10.req",
+      "Complete your first manual Eternity with at least {0} Infinity Points", formatPostBreak(DC.E400)),
     hasFailed: () => !player.requirementChecks.reality.noEternities,
     checkRequirement: () => Currency.infinityPoints.exponent >= 400 &&
       player.requirementChecks.reality.noEternities,
@@ -142,7 +146,8 @@ export const realityUpgrades = [
     canLock: true,
     lockEvent: "Eternity",
     bypassLock: () => Currency.infinityPoints.exponent >= 400,
-    description: () => `Start every Reality with ${formatInt(100)} Eternities (also applies to current Reality)`,
+    description: () => t("real.upg.10.desc",
+      "Start every Reality with {0} Eternities (also applies to current Reality)", formatInt(100)),
     automatorPoints: 15,
     shortDescription: () => `Start with ${formatInt(100)} Eternities`,
     effect: () => 100
@@ -151,20 +156,22 @@ export const realityUpgrades = [
     name: "The Boundless Flow",
     id: 11,
     cost: 50,
-    requirement: () => `${format(Currency.infinitiesBanked.value, 2)}/${format(DC.E12)} Banked Infinities`,
+    requirement: () => t("real.upg.11.req", "{0}/{1} Banked Infinities",
+      format(Currency.infinitiesBanked.value, 2), format(DC.E12)),
     checkRequirement: () => Currency.infinitiesBanked.exponent >= 12,
     checkEvent: [GAME_EVENT.ETERNITY_RESET_AFTER, GAME_EVENT.REALITY_FIRST_UNLOCKED],
     description: "Every second, gain 10% of the Infinities you would normally gain by Infinitying",
     automatorPoints: 5,
     shortDescription: () => `Continuous Infinity generation`,
     effect: () => gainedInfinities().times(0.1),
-    formatEffect: value => `${format(value)} per second`
+    formatEffect: value => t("real.perSecond", "{0} per second", format(value))
   },
   {
     name: "The Knowing Existence",
     id: 12,
     cost: 50,
-    requirement: () => `Eternity for ${format(DC.E70)} Eternity Points without completing Eternity Challenge 1`,
+    requirement: () => t("real.upg.12.req",
+      "Eternity for {0} Eternity Points without completing Eternity Challenge 1", format(DC.E70)),
     hasFailed: () => EternityChallenge(1).completions !== 0,
     checkRequirement: () => Currency.eternityPoints.exponent >= 70 && EternityChallenge(1).completions === 0,
     checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
@@ -180,14 +187,16 @@ export const realityUpgrades = [
     name: "The Telemechanical Process",
     id: 13,
     cost: 50,
-    requirement: () => `Eternity for ${format(DC.E4000)} Eternity Points without Time Dim. 5-8`,
+    requirement: () => t("real.upg.13.req",
+      "Eternity for {0} Eternity Points without Time Dim. 5-8", format(DC.E4000)),
     hasFailed: () => !Array.range(5, 4).every(i => TimeDimension(i).amount.equals(0)),
     checkRequirement: () => Currency.eternityPoints.exponent >= 4000 &&
       Array.range(5, 4).every(i => TimeDimension(i).amount.equals(0)),
     checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
     canLock: true,
     lockEvent: "purchase a Time Dimension above the 4th TD",
-    description: () => `Improve Eternity Autobuyer and unlock autobuyers for Time Dimensions and ${formatX(5)} EP`,
+    description: () => t("real.upg.13.desc",
+      "Improve Eternity Autobuyer and unlock autobuyers for Time Dimensions and {0} EP", formatX(5)),
     automatorPoints: 10,
     shortDescription: () => `TD and ${formatX(5)} EP Autobuyers, improved Eternity Autobuyer`,
   },
@@ -195,27 +204,30 @@ export const realityUpgrades = [
     name: "The Eternal Flow",
     id: 14,
     cost: 50,
-    requirement: () => `${format(Currency.eternities.value, 2)}/${format(1e7)} Eternities`,
+    requirement: () => t("real.upg.14.req", "{0}/{1} Eternities",
+      format(Currency.eternities.value, 2), format(1e7)),
     checkRequirement: () => Currency.eternities.gte(1e7),
     checkEvent: [GAME_EVENT.ETERNITY_RESET_AFTER, GAME_EVENT.REALITY_FIRST_UNLOCKED],
     description: "Gain Eternities per second equal to your Reality count",
     automatorPoints: 5,
     shortDescription: () => `Continuous Eternity generation`,
     effect: () => Currency.realities.value * Ra.unlocks.continuousTTBoost.effects.eternity.effectOrDefault(1),
-    formatEffect: value => `${format(value)} per second`
+    formatEffect: value => t("real.perSecond", "{0} per second", format(value))
   },
   {
     name: "The Paradoxical Forever",
     id: 15,
     cost: 50,
-    requirement: () => `Have ${format(DC.E10)} Eternity Points without purchasing
-      the ${formatX(5)} Eternity Point upgrade`,
+    requirement: () => t("real.upg.15.req",
+      "Have {0} Eternity Points without purchasing the {1} Eternity Point upgrade",
+      format(DC.E10), formatX(5)),
     hasFailed: () => player.epmultUpgrades !== 0,
     checkRequirement: () => Currency.eternityPoints.exponent >= 10 && player.epmultUpgrades === 0,
     checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
     canLock: true,
     lockEvent: () => `purchase a ${formatX(5)} EP upgrade`,
-    description: () => `Boost Tachyon Particle gain based on ${formatX(5)} Eternity Point multiplier`,
+    description: () => t("real.upg.15.desc",
+      "Boost Tachyon Particle gain based on {0} Eternity Point multiplier", formatX(5)),
     effect: () => Math.max(Math.sqrt(Decimal.log10(EternityUpgrade.epMult.effectValue)) / 9, 1),
     formatEffect: value => formatX(value, 2, 2)
   },
@@ -223,8 +235,9 @@ export const realityUpgrades = [
     name: "Disparity of Rarity",
     id: 16,
     cost: 1500,
-    requirement: () => `Reality with ${formatInt(4)} Glyphs equipped of uncommon or better rarity
-      (${formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && g.strength >= 1.5))} equipped)`,
+    requirement: () => t("real.upg.16.req",
+      "Reality with {0} Glyphs equipped of uncommon or better rarity ({1} equipped)",
+      formatInt(4), formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && g.strength >= 1.5))),
     hasFailed: () => {
       const availableGlyphs = Glyphs.inventory.countWhere(g => g && g.strength >= 1.5);
       const equipped = Glyphs.activeWithoutCompanion.countWhere(g => g.strength >= 1.5);
@@ -241,9 +254,10 @@ export const realityUpgrades = [
     name: "Duplicity of Potency",
     id: 17,
     cost: 1500,
-    requirement: () => `Reality with ${formatInt(4)} Glyphs equipped, each having at least ${formatInt(2)} effects
-      (${formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && countValuesFromBitmask(g.effects) >= 2))}
-      equipped)`,
+    requirement: () => t("real.upg.17.req",
+      "Reality with {0} Glyphs equipped, each having at least {1} effects ({2} equipped)",
+      formatInt(4), formatInt(2),
+      formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && countValuesFromBitmask(g.effects) >= 2))),
     hasFailed: () => {
       const availableGlyphs = Glyphs.inventory.countWhere(g => g && countValuesFromBitmask(g.effects) >= 2);
       const equipped = Glyphs.activeWithoutCompanion.countWhere(g => countValuesFromBitmask(g.effects) >= 2);
@@ -252,7 +266,8 @@ export const realityUpgrades = [
     },
     checkRequirement: () => Glyphs.activeWithoutCompanion.countWhere(g => countValuesFromBitmask(g.effects) >= 2) === 4,
     checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    description: () => `${formatPercents(0.5)} chance to get an additional effect on Glyphs`,
+    description: () => t("real.upg.17.desc",
+      "{0} chance to get an additional effect on Glyphs", formatPercents(0.5)),
     effect: 0.5,
     formatCost: value => format(value, 1, 0)
   },
@@ -260,8 +275,10 @@ export const realityUpgrades = [
     name: "Measure of Forever",
     id: 18,
     cost: 1500,
-    requirement: () => `Reality with ${formatInt(4)} Glyphs equipped, each at level ${formatInt(10)} or higher
-      (${formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && g.level >= 10))} equipped)`,
+    requirement: () => t("real.upg.18.req",
+      "Reality with {0} Glyphs equipped, each at level {1} or higher ({2} equipped)",
+      formatInt(4), formatInt(10),
+      formatInt(Glyphs.activeWithoutCompanion.countWhere(g => g && g.level >= 10))),
     hasFailed: () => {
       const availableGlyphs = Glyphs.inventory.countWhere(g => g && g.level >= 10);
       const equipped = Glyphs.activeWithoutCompanion.countWhere(g => g.level >= 10);
@@ -278,8 +295,9 @@ export const realityUpgrades = [
     name: "Scour to Empower",
     id: 19,
     cost: 1500,
-    requirement: () => `Have a total of ${formatInt(30)} or more Glyphs at once
-      (You have ${formatInt(Glyphs.allGlyphs.countWhere(g => g.type !== "companion"))})`,
+    requirement: () => t("real.upg.19.req",
+      "Have a total of {0} or more Glyphs at once (You have {1})",
+      formatInt(30), formatInt(Glyphs.allGlyphs.countWhere(g => g.type !== "companion"))),
     hasFailed: () => Glyphs.allGlyphs.countWhere(g => g.type !== "companion") < 30,
     checkRequirement: () => Glyphs.allGlyphs.countWhere(g => g.type !== "companion") >= 30,
     checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
@@ -290,8 +308,9 @@ export const realityUpgrades = [
     name: "Parity of Singularity",
     id: 20,
     cost: 1500,
-    requirement: () => `${formatInt(100)} days total play time after unlocking the Black Hole
-      (Currently: ${Time.timeSinceBlackHole.toStringShort(false)})`,
+    requirement: () => t("real.upg.20.req",
+      "{0} days total play time after unlocking the Black Hole (Currently: {1})",
+      formatInt(100), Time.timeSinceBlackHole.toStringShort(false)),
     hasFailed: () => !BlackHole(1).isUnlocked && Currency.realityMachines.lt(100),
     checkRequirement: () => Time.timeSinceBlackHole.totalDays >= 100 && BlackHole(1).isUnlocked,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
@@ -304,19 +323,21 @@ export const realityUpgrades = [
     name: "Cosmic Conglomerate",
     id: 21,
     cost: 100000,
-    requirement: () => `${formatInt(Replicanti.galaxies.total + player.galaxies +
-      player.dilation.totalTachyonGalaxies)}/${formatInt(2800)} total Galaxies from all types`,
+    requirement: () => t("real.upg.21.req", "{0}/{1} total Galaxies from all types",
+      formatInt(Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies), formatInt(2800)),
     checkRequirement: () =>
       Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies >= 2800,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    description: () => `Remote Antimatter Galaxy scaling is moved to ${formatInt(1e5)} galaxies`,
+    description: () => t("real.upg.21.desc",
+      "Remote Antimatter Galaxy scaling is moved to {0} galaxies", formatInt(1e5)),
     effect: 1e5
   },
   {
     name: "Temporal Transcendence",
     id: 22,
     cost: 100000,
-    requirement: () => `${format(Currency.timeShards.value, 1)}/${format(DC.E28000)} Time Shards`,
+    requirement: () => t("real.upg.22.req", "{0}/{1} Time Shards",
+      format(Currency.timeShards.value, 1), format(DC.E28000)),
     checkRequirement: () => Currency.timeShards.exponent >= 28000,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     description: "Time Dimension multiplier based on days spent in this Reality",
@@ -327,8 +348,9 @@ export const realityUpgrades = [
     name: "Replicative Rapidity",
     id: 23,
     cost: 100000,
-    requirement: () => `Reality in under ${formatInt(15)} minutes of game time
-      (Fastest: ${Time.bestReality.toStringShort()})`,
+    requirement: () => t("real.upg.23.req",
+      "Reality in under {0} minutes of game time (Fastest: {1})",
+      formatInt(15), Time.bestReality.toStringShort()),
     hasFailed: () => Time.thisReality.totalMinutes >= 15,
     checkRequirement: () => Time.thisReality.totalMinutes < 15,
     checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
@@ -341,7 +363,8 @@ export const realityUpgrades = [
     name: "Synthetic Symbolism",
     id: 24,
     cost: 100000,
-    requirement: () => `Reality for ${formatInt(5000)} Reality Machines without equipped Glyphs`,
+    requirement: () => t("real.upg.24.req",
+      "Reality for {0} Reality Machines without equipped Glyphs", formatInt(5000)),
     hasFailed: () => Glyphs.activeWithoutCompanion.length > 0,
     checkRequirement: () => MachineHandler.gainedRealityMachines.gte(5000) &&
       Glyphs.activeWithoutCompanion.length === 0,
@@ -355,7 +378,8 @@ export const realityUpgrades = [
     name: "Effortless Existence",
     id: 25,
     cost: 100000,
-    requirement: () => `Reach ${format(DC.E11111)} EP (Best: ${format(player.records.bestReality.bestEP, 2)} EP)`,
+    requirement: () => t("real.upg.25.req", "Reach {0} EP (Best: {1} EP)",
+      format(DC.E11111), format(player.records.bestReality.bestEP, 2)),
     checkRequirement: () => player.records.bestReality.bestEP.exponent >= 11111,
     checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
     description: "Unlock the Reality autobuyer and Automator command",

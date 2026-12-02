@@ -82,7 +82,7 @@ export default {
         class="c-collapse-icon-clickable"
         @click="toggleCollapse"
       />
-      Galaxy Generator
+      {{ t("cel3.gg.title", "Galaxy Generator") }}
     </div>
     <div
       v-if="!isCollapsed"
@@ -90,9 +90,9 @@ export default {
     >
       <div v-if="isUnlocked">
         <div>
-          You have a total of
+          {{ t("cel3.gg.totalPrefix", "You have a total of") }}
           <span class="c-galaxies-amount">{{ galaxyText }}</span>
-          Galaxies.
+          {{ t("cel3.gg.totalSuffix", "Galaxies.") }}
           <span class="c-galaxies-amount">+{{ format(galaxiesPerSecond, 2, 1) }}/s</span>
         </div>
         <div>
@@ -112,25 +112,26 @@ export default {
               v-if="isCapped && capRift"
               class="c-increase-cap-text"
             >
-              {{ sacrificeText }}. <br><br>
+              {{ t("cel3.gg.sentenceLine", "{0}.", sacrificeText) }} <br><br>
               <span
                 v-if="!sacrificeActive"
                 class="c-big-text"
               >
-                Sacrifice your {{ capRiftName }}
+                {{ t("cel3.gg.sacrifice", "Sacrifice your {0}", capRiftName) }}
               </span>
               <span
                 v-else
                 class="c-big-text"
               >
-                Getting rid of all that {{ capRiftName }}...
+                {{ t("cel3.gg.sacrificing", "Getting rid of all that {0}...", capRiftName) }}
               </span>
             </div>
             <div
               v-else
               class="c-increase-cap-text c-medium-text"
             >
-              {{ format(generatedGalaxies, 2) }} / {{ format(cap, 2) }} Galaxies generated
+              {{ t("cel3.gg.generated", "{0} / {1} Galaxies generated",
+                   format(generatedGalaxies, 2), format(cap, 2)) }}
             </div>
           </button>
         </div>
@@ -148,7 +149,7 @@ export default {
         class="c-generator-unlock-button"
         @click="unlock"
       >
-        Unlock the Galaxy Generator
+        {{ t("cel3.gg.unlock", "Unlock the Galaxy Generator") }}
       </button>
     </div>
   </div>

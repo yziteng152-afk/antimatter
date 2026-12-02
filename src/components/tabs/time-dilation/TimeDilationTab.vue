@@ -69,7 +69,7 @@ export default {
       return DilationUpgrade.ttGenerator;
     },
     baseGalaxyText() {
-      return `${formatInt(this.baseGalaxies)} Base`;
+      return this.t("et.dilation.baseGalaxies", "{0} Base", formatInt(this.baseGalaxies));
     },
     hasMaxText: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     allRebuyables() {
@@ -91,7 +91,7 @@ export default {
       this.tachyons.copyFrom(Currency.tachyonParticles);
       this.dilatedTime.copyFrom(Currency.dilatedTime);
       const rawDTGain = getDilationGainPerSecond().times(getGameSpeedupForDisplay());
-      this.galaxyTimeEstimate = getDilationTimeEstimate(this.galaxyThreshold);
+      this.galaxyTimeEstimate = this.tr(getDilationTimeEstimate(this.galaxyThreshold));
       if (PelleRifts.paradox.isActive) {
         // The number can be small and either positive or negative with the rift active, which means that extra care
         // needs to be taken to get the calculation as close to correct as possible. This relies on some details
@@ -115,9 +115,14 @@ export default {
       this.tachyonGalaxyGain *= DilationUpgrade.galaxyMultiplier.effectValue;
       this.maxDT.copyFrom(player.records.thisReality.maxDT);
 
-      const estimateText = getDilationTimeEstimate(this.maxDT);
-      if (this.dilatedTimeIncome.lte(0)) this.toMaxTooltip = "No DT gain";
-      else this.toMaxTooltip = estimateText.startsWith("<") ? "Currently Increasing" : estimateText;
+      const estimateText = this.tr(getDilationTimeEstimate(this.maxDT));
+      if (this.dilatedTimeIncome.lte(0)) {
+        this.toMaxTooltip = this.t("et.dilation.noDTGain", "No DT gain");
+      } else {
+        this.toMaxTooltip = estimateText.startsWith("<")
+          ? this.t("et.dilation.currentlyIncreasing", "Currently Increasing")
+          : estimateText;
+      }
     }
   }
 };
@@ -126,9 +131,9 @@ export default {
 <template>
   <div class="l-dilation-tab">
     <span>
-      You have
+      {{ t("et.dilation.youHave", "You have") }}
       <span class="c-dilation-tab__tachyons">{{ format(tachyons, 2, 1) }}</span>
-      {{ pluralize("Tachyon Particle", tachyons) }}.
+      {{ t("et.dilation.tachyonParticles", "{0}.", pluralize("Tachyon Particle", tachyons)) }}
     </span>
     <div
       @mouseover="isHovering = true"
@@ -137,32 +142,35 @@ export default {
       <DilationButton />
     </div>
     <span>
-      You have
+      {{ t("et.dilation.youHave", "You have") }}
       <span class="c-dilation-tab__dilated-time">{{ format(dilatedTime, 2, 1) }}</span>
-      Dilated Time.
-      <span class="c-dilation-tab__dilated-time-income">{{ dilatedTimeGainText }}/s</span>
+      {{ t("et.dilation.dilatedTime", "Dilated Time.") }}
+      <span class="c-dilation-tab__dilated-time-income">
+        {{ t("et.dilation.dtIncome", "{0}/s", dilatedTimeGainText) }}
+      </span>
     </span>
     <span>
-      Next
+      {{ t("et.dilation.next", "Next") }}
       <span v-if="tachyonGalaxyGain > 1">{{ formatInt(tachyonGalaxyGain) }}</span>
-      {{ pluralize("Tachyon Galaxy", tachyonGalaxyGain) }} at
+      {{ t("et.dilation.tachyonGalaxy", pluralize("Tachyon Galaxy", tachyonGalaxyGain)) }}
+      {{ t("et.dilation.at", "at") }}
       <span
         class="c-dilation-tab__galaxy-threshold"
         :ach-tooltip="galaxyTimeEstimate"
       >{{ format(galaxyThreshold, 2, 1) }}</span>
-      Dilated Time, gained total of
+      {{ t("et.dilation.dtGalaxiesTotal", "Dilated Time, gained total of") }}
       <span
         class="c-dilation-tab__galaxies"
         :ach-tooltip="baseGalaxyText"
       >{{ formatInt(totalGalaxies) }}</span>
-      {{ pluralize("Tachyon Galaxy", totalGalaxies) }}
+      {{ t("et.dilation.tachyonGalaxyTotal", pluralize("Tachyon Galaxy", totalGalaxies)) }}
     </span>
     <span v-if="hasMaxText">
-      Your maximum Dilated Time reached this Reality is
+      {{ t("et.dilation.maxDT", "Your maximum Dilated Time reached this Reality is") }}
       <span
         v-tooltip="toMaxTooltip"
         class="max-accent"
-      >{{ format(maxDT, 2, 1) }}</span>.
+      >{{ format(maxDT, 2, 1) }}</span>{{ t("et.dilation.period", ".") }}
     </span>
     <div class="l-dilation-upgrades-grid">
       <div

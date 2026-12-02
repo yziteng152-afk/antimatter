@@ -76,10 +76,14 @@ export default {
       return !this.isRecent(this.lastNotEmptyAt);
     },
     disabledText() {
-      if (!this.resource.isBase) return `Total effect inactive, disabled, or reduced to ${formatX(1)}`;
+      if (!this.resource.isBase) {
+        return this.t("stats.mult.disabledTotal",
+          "Total effect inactive, disabled, or reduced to {0}", formatX(1));
+      }
       return Decimal.eq(this.resource.mult, 0)
-        ? `You cannot gain this resource (prestige requirement not reached)`
-        : `You have no multipliers for this resource (will gain ${format(1)} on prestige)`;
+        ? this.t("stats.mult.disabledNoGain", "You cannot gain this resource (prestige requirement not reached)")
+        : this.t("stats.mult.disabledNoMult",
+          "You have no multipliers for this resource (will gain {0} on prestige)", format(1));
     },
     // IC4 is the first time the player sees a power-based effect, not counting how infinity power is handled.
     // This doesn't need to be reactive because completing IC4 for the first time forces a tab switch
@@ -345,8 +349,11 @@ export default {
       const formatFn = resource.isBase
         ? x => format(x, 2, 2)
         : x => formatX(x, 2, 2);
-      return `Dilation Effect: Exponent${formatPow(this.dilationExponent, 2, 3)}
-        (${formatFn(beforeMult, 2, 2)} ➜ ${formatFn(afterMult, 2, 2)})`;
+      return this.t("stats.mult.dilationEffect",
+        "Dilation Effect: Exponent{0} ({1} ➜ {2})",
+        formatPow(this.dilationExponent, 2, 3),
+        formatFn(beforeMult, 2, 2),
+        formatFn(afterMult, 2, 2));
     },
     isRecent(date) {
       return (this.now - date) < 200;
@@ -386,14 +393,14 @@ export default {
           <PrimaryToggleButton
             v-if="hasSeenPowers && allowPowerToggle"
             v-model="replacePowers"
-            v-tooltip="'Change Display for Power effects'"
+            v-tooltip="t('stats.mult.changeDisplayTooltip', 'Change Display for Power effects')"
             off="^N"
             on="×N"
             class="o-primary-btn c-change-display-btn"
           />
           <i
             v-if="groups.length > 1"
-            v-tooltip="'Change Multiplier Grouping'"
+            v-tooltip="t('stats.mult.changeGroupingTooltip', 'Change Multiplier Grouping')"
             class="o-primary-btn c-change-display-btn fas fa-arrows-rotate"
             @click="changeGroup"
           />
@@ -403,7 +410,7 @@ export default {
         v-if="isEmpty"
         class="c-no-effect"
       >
-        No Active Effects
+        {{ t("stats.mult.noActiveEffects", "No Active Effects") }}
         <br>
         <br>
         {{ disabledText }}
@@ -444,15 +451,23 @@ export default {
         class="c-no-effect"
       >
         <div>
-          "Base AD Production" is the amount of Antimatter that you would be producing with your current AD upgrades
-          as if you had waited a fixed amount of time ({{ formatInt(10) }}-{{ formatInt(40) }} seconds depending on
-          your AD count) after a Sacrifice. This may misrepresent your actual production if your ADs have been
-          producing for a while, but the relative mismatch will become smaller as you progress further in the game
-          and numbers become larger.
+          {{
+            t("stats.mult.baseADNote",
+              "\"Base AD Production\" is the amount of Antimatter that you would be producing with your current AD " +
+                "upgrades as if you had waited a fixed amount of time ({0}-{1} seconds depending on your AD count) " +
+                "after a Sacrifice. This may misrepresent your actual production if your ADs have been producing for " +
+                "a while, but the relative mismatch will become smaller as you progress further in the game and " +
+                "numbers become larger.",
+              formatInt(10), formatInt(40))
+          }}
         </div>
         <div v-if="inNC12">
-          The breakdown in this tab within Normal Challenge 12 may be inaccurate for some entries, and might count
-          extra multipliers which apply to all Antimatter Dimensions rather than just the ones which are displayed.
+          {{
+            t("stats.mult.nc12Note",
+              "The breakdown in this tab within Normal Challenge 12 may be inaccurate for some entries, and might " +
+                "count extra multipliers which apply to all Antimatter Dimensions rather than just the ones which " +
+                "are displayed.")
+          }}
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
 <script>
+import { tr } from "@/core/i18n";
+
 export default {
   name: "CelestialQuoteHistory",
   props: {
@@ -18,6 +20,9 @@ export default {
     },
     possessiveForm() {
       return Celestials[this.celestial].possessiveName;
+    },
+    historyLabel() {
+      return tr(`${this.possessiveForm} Quotes`);
     }
   },
   methods: {
@@ -40,7 +45,7 @@ export default {
     }"
     @click="show"
   >
-    {{ possessiveForm }} Quotes
+    {{ historyLabel }}
   </button>
 </template>
 

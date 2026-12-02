@@ -1,6 +1,6 @@
-import { t } from "./i18n";
 import { GameDatabase } from "./secret-formula/game-database";
 import { GameMechanicState } from "./game-mechanics";
+import { t } from "./i18n";
 
 export const Speedrun = {
   officialFixedSeed: 69420,
@@ -42,13 +42,13 @@ export const Speedrun = {
     const record = rec ?? player.speedrun;
     switch (record.seedSelection) {
       case SPEEDRUN_SEED_STATE.UNKNOWN:
-        return `No seed data (old save)`;
+        return t("stats.speedrun.seedNoData", "No seed data (old save)");
       case SPEEDRUN_SEED_STATE.FIXED:
-        return `Official fixed seed (${record.initialSeed})`;
+        return t("stats.speedrun.seedFixed", "Official fixed seed ({0})", record.initialSeed);
       case SPEEDRUN_SEED_STATE.RANDOM:
-        return `Random seed (${record.initialSeed})`;
+        return t("stats.speedrun.seedRandom", "Random seed ({0})", record.initialSeed);
       case SPEEDRUN_SEED_STATE.PLAYER:
-        return `Player seed (${record.initialSeed})`;
+        return t("stats.speedrun.seedPlayer", "Player seed ({0})", record.initialSeed);
       default:
         throw new Error("Unrecognized speedrun seed option in seedModeText");
     }

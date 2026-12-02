@@ -53,6 +53,17 @@ export default {
     },
     hasSeenRealityGlyph() {
       return player.reality.glyphs.createdRealityGlyph;
+    },
+    addThresholdText() {
+      return `${format(this.addThreshold)}${this.t("real.sac.addThreshold", " - an additional secondary effect")}`;
+    },
+    empowerThresholdText() {
+      return `${format(this.empowerThreshold)}${this.t("real.sac.empowerThreshold",
+        " - formula drastically improved")}`;
+    },
+    boostThresholdText() {
+      return `${format(this.boostThreshold)}${this.t("real.sac.boostThreshold",
+        " - a boost depending on Glyph Sacrifice")}`;
     }
   },
   created() {
@@ -121,11 +132,15 @@ export default {
         v-if="isDoomed"
         class="pelle-current-glyph-effects"
       >
-        You cannot sacrifice Glyphs while Doomed.
+        {{ t("real.sac.doomedHelp", "You cannot sacrifice Glyphs while Doomed.") }}
       </span>
       <span v-else>
-        <div>Drag Glyphs here or shift-click to Sacrifice.</div>
-        <div>The confirmation can be disabled in Options or by holding Ctrl.</div>
+        <div>
+          {{ t("real.sac.dragHint", "Drag Glyphs here or shift-click to Sacrifice.") }}
+        </div>
+        <div>
+          {{ t("real.sac.confirmHint", "The confirmation can be disabled in Options or by holding Ctrl.") }}
+        </div>
       </span>
     </div>
     <div v-if="hasAlteration">
@@ -134,37 +149,42 @@ export default {
         @click="toggleAlteration"
       >
         <i :class="dropDownIconClass" />
-        <b> Altered Glyphs</b>
+        <b> {{ t("real.sac.altered", "Altered Glyphs") }}</b>
       </span>
       <br>
       <div v-if="hideAlteration">
-        (Details hidden, click to unhide)
+        {{ t("real.sac.hidden", "(Details hidden, click to unhide)") }}
       </div>
       <div v-else>
-        Glyph types will have one of their effects improved<br>
-        when their Glyph type's total sacrifice value is above:
+        {{ t("real.sac.alterIntro",
+             "Glyph types will have one of their effects improved when their Glyph type's total sacrifice " +
+               "value is above:") }}
         <br><br>
         <b>
-          <span :style="addStyle">{{ format(addThreshold) }} - an additional secondary effect</span>
+          <span :style="addStyle">{{ addThresholdText }}</span>
           <br>
-          <span :style="empowerStyle">{{ format(empowerThreshold) }} - formula drastically improved</span>
+          <span :style="empowerStyle">{{ empowerThresholdText }}</span>
           <br>
-          <span :style="boostStyle">{{ format(boostThreshold) }} - a boost depending on Glyph Sacrifice</span>
+          <span :style="boostStyle">{{ boostThresholdText }}</span>
         </b>
         <br><br>
-        All effects from Glyph Sacrifice can no longer be increased once they reach {{ format(maxSacrifice) }}.
+        {{ t("real.sac.maxNote",
+             "All effects from Glyph Sacrifice can no longer be increased once they reach {0}.",
+             format(maxSacrifice)) }}
       </div>
     </div>
     <br>
     <div class="c-sacrificed-glyphs__header">
-      Glyph Sacrifice Boosts:
+      {{ t("real.sac.header", "Glyph Sacrifice Boosts:") }}
     </div>
     <div v-if="anySacrifices && !isDoomed">
       <div v-if="teresaMult > 1">
-        Glyph sacrifice values are multiplied by {{ formatX(teresaMult, 2, 2) }};
-        Teresa was last done at {{ lastMachines }}.
+        {{ t("real.sac.teresaMult",
+             "Glyph sacrifice values are multiplied by {0}; Teresa was last done at {1}.",
+             formatX(teresaMult, 2, 2), lastMachines) }}
         <span v-if="hasSeenRealityGlyph">
-          Reality Glyphs are unaffected by this multiplier and have no altered effects.
+          {{ t("real.sac.realityGlyphNote",
+               "Reality Glyphs are unaffected by this multiplier and have no altered effects.") }}
         </span>
       </div>
       <template v-for="type in types">
@@ -179,10 +199,12 @@ export default {
       v-else-if="isDoomed"
       class="pelle-current-glyph-effects"
     >
-      All boosts from Glyph Sacrifice are disabled while Doomed, including changes to effects due to Altered Glyphs.
+      {{ t("real.sac.doomedAll",
+           "All boosts from Glyph Sacrifice are disabled while Doomed, including changes to effects due " +
+             "to Altered Glyphs.") }}
     </div>
     <div v-else>
-      You haven't Sacrificed any Glyphs yet!
+      {{ t("real.sac.none", "You haven't Sacrificed any Glyphs yet!") }}
     </div>
   </div>
 </template>

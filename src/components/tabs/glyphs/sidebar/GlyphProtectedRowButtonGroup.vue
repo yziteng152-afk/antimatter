@@ -14,8 +14,14 @@ export default {
   },
   computed: {
     questionMarkTooltip() {
-      return `Protected slots are unaffected by anything which may move or purge Glyphs.
-        New Glyphs will never be inserted into these slots.`;
+      return this.t("real.protected.tooltip",
+        "Protected slots are unaffected by anything which may move or purge Glyphs. " +
+        "New Glyphs will never be inserted into these slots.");
+    },
+    protectedSlotsHeader() {
+      return this.protectedRows === 1
+        ? this.t("real.protected.headerOne", "Protected Slots: (1 row)")
+        : this.t("real.protected.headerMany", "Protected Slots: ({0} rows)", this.formatInt(this.protectedRows));
     }
   },
   watch: {
@@ -62,30 +68,32 @@ export default {
       >
         ?
       </div>
-      Protected Slots: ({{ quantifyInt("row", protectedRows) }})
+      {{ protectedSlotsHeader }}
     </div>
     <button
       :class="addRowButtonClass()"
       @click="addRow"
     >
-      Add a protected row
+      {{ t("real.protected.add", "Add a protected row") }}
       <div
         v-if="isProtectedRowsMax()"
         class="c-glyph-inventory-option__tooltip"
       >
-        One row is permanently un-protected for new Glyphs
+        {{ t("real.protected.maxTooltip", "One row is permanently un-protected for new Glyphs") }}
       </div>
     </button>
     <button
       :class="removeRowButtonClass()"
       @click="removeRow"
     >
-      Remove a protected row
+      {{ t("real.protected.remove", "Remove a protected row") }}
     </button>
     <ToggleButton
       v-model="moveGlyphs"
       class="c-glyph-inventory-option"
-      label="Move Glyphs on changing row count:"
+      :label="t('real.protected.moveToggle', 'Move Glyphs on changing row count:')"
+      :on="t('common.on', 'ON')"
+      :off="t('common.off', 'OFF')"
     />
   </div>
 </template>

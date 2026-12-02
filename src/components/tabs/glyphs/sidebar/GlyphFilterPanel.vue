@@ -57,13 +57,14 @@ export default {
       };
     },
     questionmarkTooltip() {
-      return `All Glyph choices are given a score and compared to a threshold based on the chosen mode. 
-        The Glyph with the highest score is picked, but will still be Sacrificed if below the threshold.
-        (click for more detail)`;
+      return this.t("real.filter.questionmarkTooltip",
+        "All Glyph choices are given a score and compared to a threshold based on the chosen mode. " +
+        "The Glyph with the highest score is picked, but will still be Sacrificed if below the threshold. " +
+        "(click for more detail)");
     },
     autoRealityTooltip() {
-      return `If Auto-Reality is on, ignore all other settings and immediately Reality if no upcoming
-        Glyphs would be kept`;
+      return this.t("real.filter.autoRealityTooltip",
+        "If Auto-Reality is on, ignore all other settings and immediately Reality if no upcoming Glyphs would be kept");
     },
     unlockedModes() {
       return Object.values(this.modes).filter(idx => this.isUnlocked(idx));
@@ -134,7 +135,7 @@ export default {
       }
     },
     filterMode(index) {
-      return AutoGlyphProcessor.filterModeName(index);
+      return this.tr(AutoGlyphProcessor.filterModeName(index));
     },
     isUnlocked(index) {
       switch (index) {
@@ -198,12 +199,12 @@ export default {
     <div class="c-glyph-sacrifice-options c-glyph-sacrifice-options-container">
       <div class="c-filter-extra-btns c-top-left">
         <i
-          v-tooltip="'Export filter settings'"
+          v-tooltip="t('real.filter.export', 'Export filter settings')"
           class="fas fa-file-export l-top-left-btn"
           @click="exportFilterSettings"
         />
         <i
-          v-tooltip="'Import filter settings'"
+          v-tooltip="t('real.filter.import', 'Import filter settings')"
           class="fas fa-file-import l-top-left-btn"
           @click="importFilterSettings"
         />
@@ -221,7 +222,7 @@ export default {
           @click="showFilterHowTo"
         />
       </div>
-      Current Filter Mode:
+      {{ t("real.filter.currentMode", "Current Filter Mode:") }}
       <br>
       {{ filterMode(mode) }}
       <br>
@@ -243,18 +244,20 @@ export default {
       class="c-glyph-sacrifice-options__advanced"
     >
       <br>
-      Glyph score is assigned based on type. Priority is given to Glyphs belonging to the type of which you have
-      the least total Glyph Sacrifice value.
+      {{ t("real.filter.lowestSacDesc",
+           "Glyph score is assigned based on type. Priority is given to Glyphs belonging to the type of which " +
+             "you have the least total Glyph Sacrifice value.") }}
       <br>
       <br>
-      This mode never keeps Glyphs, but will instead always sacrifice the Glyph it chooses.
+      {{ t("real.filter.neverKeeps",
+           "This mode never keeps Glyphs, but will instead always sacrifice the Glyph it chooses.") }}
     </div>
     <div
       v-if="mode === modes.EFFECT_COUNT"
       class=" c-glyph-sacrifice-options__advanced"
     >
       <br>
-      Glyphs must have at least
+      {{ t("real.filter.effectCountPrefix", "Glyphs must have at least") }}
       <input
         ref="effectCount"
         type="number"
@@ -264,14 +267,14 @@ export default {
         :value="effectCount"
         @blur="setEffectCount"
       >
-      effects to be chosen. Rarer Glyphs are preferred in ties.
+      {{ t("real.filter.effectCountSuffix", "effects to be chosen. Rarer Glyphs are preferred in ties.") }}
     </div>
     <div
       v-if="mode === modes.RARITY_THRESHOLD"
       class="l-glyph-sacrifice-options__rarity-sliders"
     >
       <span class="c-glyph-sacrifice-options__advanced">
-        Any Glyphs with rarity below these thresholds will be sacrificed.
+        {{ t("real.filter.rarityThreshold", "Any Glyphs with rarity below these thresholds will be sacrificed.") }}
       </span>
       <div
         v-for="type in glyphTypes"
@@ -298,11 +301,11 @@ export default {
       class="c-glyph-sacrifice-options__advanced"
     >
       <div>
-        Glyph Type:
+        {{ t("real.filter.glyphType", "Glyph Type:") }}
         <span
           v-for="type in glyphTypes"
           :key="type.id"
-          v-tooltip="type.id.capitalize()"
+          v-tooltip="tr(type.id.capitalize())"
           class="l-glyph-sacrifice-options__advanced-type-select c-glyph-sacrifice-options__advanced-type-select"
           :style="advancedTypeSelectStyle(type)"
           @click="advancedType=type.id"
@@ -339,11 +342,11 @@ export default {
       class="c-glyph-sacrifice-options__advanced"
     >
       <div>
-        Glyph Type:
+        {{ t("real.filter.glyphType", "Glyph Type:") }}
         <span
           v-for="type in glyphTypes"
           :key="type.id"
-          v-tooltip="type.id.capitalize()"
+          v-tooltip="tr(type.id.capitalize())"
           class="l-glyph-sacrifice-options__advanced-type-select c-glyph-sacrifice-options__advanced-type-select"
           :style="advancedTypeSelectStyle(type)"
           @click="advancedType=type.id"
@@ -365,23 +368,28 @@ export default {
       class="c-glyph-sacrifice-options__advanced"
     >
       <br>
-      Glyph score is assigned based on current Alchemy Resource totals. Priority is given to the Glyph type with
-      the lowest associated alchemy resource total.
+      {{ t("real.filter.lowestAlchemyDesc",
+           "Glyph score is assigned based on current Alchemy Resource totals. Priority is given to the Glyph " +
+             "type with the lowest associated alchemy resource total.") }}
       <br>
       <br>
-      This mode never keeps Glyphs.
+      {{ t("real.filter.neverKeepsShort", "This mode never keeps Glyphs.") }}
     </div>
     <div
       v-if="mode === modes.ALCHEMY_VALUE"
       class="c-glyph-sacrifice-options__advanced"
     >
       <br>
-      Glyphs will be assigned values based on <i>current</i> refinement value, accounting for the type-specific
-      resource caps. Priority is given to Glyphs which are worth the most alchemy resources; Glyphs which would
-      cause you to hit a cap are effectively worth less.
+      {{ t("real.filter.alchemyValueDesc1",
+           "Glyphs will be assigned values based on") }}
+      <i>{{ t("real.filter.current", "current") }}</i>
+      {{ t("real.filter.alchemyValueDesc2",
+           "refinement value, accounting for the type-specific resource caps. Priority is given to Glyphs " +
+             "which are worth the most alchemy resources; Glyphs which would cause you to hit a cap are " +
+             "effectively worth less.") }}
       <br>
       <br>
-      This mode never keeps Glyphs.
+      {{ t("real.filter.neverKeepsShort", "This mode never keeps Glyphs.") }}
     </div>
   </div>
 </template>

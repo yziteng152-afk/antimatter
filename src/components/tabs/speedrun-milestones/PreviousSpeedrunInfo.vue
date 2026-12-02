@@ -6,7 +6,7 @@ export default {
     prevRunInfo: {
       type: Object,
       required: false,
-      default: () => {}
+      default: () => undefined
     },
     index: {
       type: Number,
@@ -17,13 +17,13 @@ export default {
     segmentAttr() {
       return {
         icon: `fas o-icon ${this.prevRunInfo.isSegmented ? "fa-stopwatch-20" : "fa-stopwatch"}`,
-        text: this.prevRunInfo.isSegmented ? "Segmented" : "Single Segment",
+        text: this.prevRunInfo.isSegmented ? this.tr("Segmented") : this.tr("Single Segment"),
       };
     },
     stdAttr() {
       return {
         icon: `fas fa-coins o-icon ${this.prevRunInfo.usedSTD ? "l-icon-on" : "l-icon-off"}`,
-        text: this.prevRunInfo.usedSTD ? "Used STD Upgrades" : "No STDs used",
+        text: this.prevRunInfo.usedSTD ? this.tr("Used STD Upgrades") : this.tr("No STDs used"),
       };
     },
     offlineAttr() {
@@ -35,7 +35,9 @@ export default {
       else symbol = "fa-power-off";
       return {
         icon: `fas o-icon ${symbol}`,
-        text: `${offlineFrac === 0 ? "No" : formatPercents(offlineFrac, 1)} Offline Time`,
+        text: offlineFrac === 0
+          ? this.t("stats.speedrun.noOfflineTime", "No Offline Time")
+          : this.t("stats.speedrun.offlineTime", "{0} Offline Time", formatPercents(offlineFrac, 1)),
       };
     },
     seedAttr() {
@@ -80,7 +82,7 @@ export default {
     v-if="prevRunInfo"
     class="c-icon-container"
   >
-    <span>Run {{ index }}</span>
+    <span>{{ t("stats.speedrun.runNShort", "Run {0}", index) }}</span>
     <span>{{ prevRunInfo.name }}</span>
     <span
       v-for="attr in iconAttrs"
@@ -88,14 +90,14 @@ export default {
       v-tooltip="attr.text"
       :class="attr.icon"
     />
-    <span>Started: {{ startDate }}</span>
-    <span>Final Time: {{ finalTime }}</span>
+    <span>{{ t("stats.speedrun.started", "Started: {0}", startDate) }}</span>
+    <span>{{ t("stats.speedrun.finalTime", "Final Time: {0}", finalTime) }}</span>
   </div>
   <div
     v-else
     class="c-no-record"
   >
-    No speedrun records found for run {{ index }}.
+    {{ t("stats.speedrun.noRecordForRun", "No speedrun records found for run {0}.", index) }}
   </div>
 </template>
 

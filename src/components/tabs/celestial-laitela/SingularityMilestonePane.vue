@@ -37,7 +37,7 @@ export default {
       onclick="Modal.singularityMilestones.show()"
       :class="classObject"
     >
-      Show all milestones
+      {{ t("cel2.laitela.showAllMilestones", "Show all milestones") }}
     </div>
     <SingularityMilestoneComponent
       v-for="milestone in milestones"

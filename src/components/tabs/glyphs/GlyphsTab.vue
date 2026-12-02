@@ -71,7 +71,7 @@ export default {
       if (!Enslaved.isRunning) return;
       const haveBoost = Glyphs.activeWithoutCompanion.find(e => e.level < Enslaved.glyphLevelMin) !== undefined;
       if (haveBoost) {
-        this.enslavedHint = "done... what little... I can... with Glyphs...";
+        this.enslavedHint = this.t("real.glyph.enslavedHint", "done... what little... I can... with Glyphs...");
       }
     },
     toggleAutoRestartCelestial() {
@@ -141,7 +141,7 @@ export default {
             for="autoRestart"
             class="o-clickable"
           >
-            Repeat this Celestial's Reality
+            {{ t("real.glyph.repeatCelestial", "Repeat this Celestial's Reality") }}
           </label>
         </div>
 
@@ -151,16 +151,18 @@ export default {
 
         <div v-if="showInstability">
           <br>
-          Glyphs are becoming unstable.
+          {{ t("real.glyph.instability1", "Glyphs are becoming unstable.") }}
           <br>
-          Glyph levels higher than {{ formatInt(instabilityThreshold) }} are harder to reach.
+          {{ t("real.glyph.instability2", "Glyph levels higher than {0} are harder to reach.",
+               formatInt(instabilityThreshold)) }}
           <br>
-          This effect is even stronger above level {{ formatInt(hyperInstabilityThreshold) }}.
+          {{ t("real.glyph.instability3", "This effect is even stronger above level {0}.",
+               formatInt(hyperInstabilityThreshold)) }}
         </div>
         <SingleGlyphCustomzationPanel />
         <ExpandingControlBox
           width-source="content"
-          label="Glyph Level Factors"
+          :label="t('real.glyph.levelFactors', 'Glyph Level Factors')"
           container-class="c-glyph-level-factors-dropdown-header"
           class="l-glyph-level-factors"
         >
@@ -199,13 +201,13 @@ export default {
                 :class="glyphInfoClass(!sacrificeDisplayed)"
                 @click="setInfoState(false)"
               >
-                Current Glyph effects
+                {{ t("real.glyph.currentEffects", "Current Glyph effects") }}
               </button>
               <button
                 :class="glyphInfoClass(sacrificeDisplayed)"
                 @click="setInfoState(true)"
               >
-                Glyph Sacrifice totals
+                {{ t("real.glyph.sacrificeTotals", "Glyph Sacrifice totals") }}
               </button>
             </div>
             <SacrificedGlyphs v-if="sacrificeUnlocked && sacrificeDisplayed" />

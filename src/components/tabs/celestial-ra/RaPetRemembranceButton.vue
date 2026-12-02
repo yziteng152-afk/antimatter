@@ -18,7 +18,7 @@ export default {
       return this.petConfig.pet;
     },
     name() {
-      return this.pet.name;
+      return this.tr(this.pet.name);
     },
     petStyle() {
       return {
@@ -50,10 +50,10 @@ export default {
     @click="toggleRemembrance"
   >
     <span v-if="hasRemembrance">
-      Remembrance given to {{ name }}
+      {{ t("cel2.ra.pet.remembranceGiven", "Remembrance given to {0}", name) }}
     </span>
     <span v-else>
-      Give Remembrance to {{ name }}
+      {{ t("cel2.ra.pet.giveRemembrance", "Give Remembrance to {0}", name) }}
     </span>
   </button>
 </template>

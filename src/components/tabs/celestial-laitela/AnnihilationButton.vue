@@ -17,7 +17,26 @@ export default {
   computed: {
     annihilationInputStyle() {
       return { "background-color": this.isEnabled ? "" : "var(--color-bad)" };
-    }
+    },
+    annihilationResetAddText() {
+      return this.t("cel2.laitela.annihilationResetAdd",
+        "Annihilation will reset your Dark Matter and Dark Matter Dimension amounts, but also add " +
+        "<b>{0}</b> to your Annihilation multiplier.", `+${format(this.darkMatterMultGain, 2, 2)}`);
+    },
+    annihilationResetPermanentText() {
+      return this.t("cel2.laitela.annihilationResetPermanent",
+        "Annihilation will reset your Dark Matter and Dark Matter Dimension amounts, but will give a permanent " +
+        "multiplier of <b>{0}</b> to all Dark Matter Dimensions.",
+        formatX(1 + this.darkMatterMultGain, 2, 2));
+    },
+    currentMultText() {
+      return this.t("cel2.laitela.currentMult",
+        "Current multiplier to all Dark Matter Dimensions: <b>{0}</b>", formatX(this.darkMatterMult, 2, 2));
+    },
+    prevMultText() {
+      return this.t("cel2.laitela.prevMult",
+        "(<b>{0}</b> from previous multiplier)", formatX(this.darkMatterMultRatio, 2, 2));
+    },
   },
   methods: {
     update() {
@@ -51,29 +70,29 @@ export default {
       v-if="darkMatter.lt(matterRequirement)"
       class="l-laitela-annihilation-button"
     >
-      Annihilation requires {{ format(matterRequirement, 2) }} Dark Matter
+      {{ t("cel2.laitela.annihilationRequires", "Annihilation requires {0} Dark Matter",
+           format(matterRequirement, 2)) }}
     </button>
     <button
       v-else
       class="l-laitela-annihilation-button c-laitela-annihilation-button"
       @click="annihilate"
     >
-      <b>Annihilate your Dark Matter Dimensions</b>
+      <b>{{ t("cel2.laitela.annihilate", "Annihilate your Dark Matter Dimensions") }}</b>
     </button>
     <br>
     <br>
     <span v-if="darkMatterMult > 1">
-      Current multiplier to all Dark Matter Dimensions: <b>{{ formatX(darkMatterMult, 2, 2) }}</b>
+      <span v-html="currentMultText" />
       <br>
       <br>
-      Annihilation will reset your Dark Matter and Dark Matter Dimension amounts, but also add
-      <b>+{{ format(darkMatterMultGain, 2, 2) }}</b> to your Annihilation multiplier.
+      <span v-html="annihilationResetAddText" />
       <br>
-      (<b>{{ formatX(darkMatterMultRatio, 2, 2) }}</b> from previous multiplier)
+      <span v-html="prevMultText" />
       <span v-if="autobuyerUnlocked">
         <br>
         <br>
-        Auto-Annihilate when adding
+        {{ t("cel2.laitela.autoAnnihilate1", "Auto-Annihilate when adding") }}
         <input
           v-model="autoAnnihilationInput"
           type="text"
@@ -81,12 +100,11 @@ export default {
           class="c-small-autobuyer-input c-laitela-annihilation-input"
           @change="handleAutoAnnihilationInputChange()"
         >
-        to the multiplier.
+        {{ t("cel2.laitela.autoAnnihilate2", "to the multiplier.") }}
       </span>
     </span>
     <span v-else>
-      Annihilation will reset your Dark Matter and Dark Matter Dimension amounts, but will give a permanent
-      multiplier of <b>{{ formatX(1 + darkMatterMultGain, 2, 2) }}</b> to all Dark Matter Dimensions.
+      <span v-html="annihilationResetPermanentText" />
     </span>
   </div>
 </template>

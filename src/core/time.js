@@ -1,3 +1,5 @@
+import { isChinese } from "./i18n";
+
 export const DeltaTimeState = {
   deltaTime: new TimeSpan(0),
   unscaledDeltaTime: new TimeSpan(0),
@@ -30,6 +32,12 @@ export const Time = {
    * @returns {string}
    */
   toDateTimeString(timestamp) {
+    if (isChinese()) {
+      return new Date(timestamp).toLocaleString("zh-CN", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      });
+    }
     return new Date(timestamp).toString().replace(/^.{4}(.*:..:..).*$/u, "$1");
   },
 

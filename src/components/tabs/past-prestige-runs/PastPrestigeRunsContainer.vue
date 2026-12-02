@@ -51,7 +51,7 @@ export default {
     },
     points() {
       const rawText = this.layer.currency;
-      return rawText === "RM" && this.hasIM ? "iM Cap" : rawText;
+      return rawText === "RM" && this.hasIM ? this.tr("iM Cap") : rawText;
     },
     condition() {
       return this.layer.condition();
@@ -80,7 +80,12 @@ export default {
       this.hasIM = MachineHandler.currentIMCap > 0;
 
       // We have 4 different "useful" stat pairings we could display, but this ends up being pretty boilerplatey
-      const names = [this.points, `${this.points} Rate`, this.plural, `${this.singular} Rate`];
+      const names = [
+        this.points,
+        this.t("stats.pastRuns.rateTitle", "{0} Rate", this.points),
+        this.tr(this.plural),
+        this.t("stats.pastRuns.rateTitle", "{0} Rate", this.tr(this.singular)),
+      ];
       switch (this.resourceType) {
         case RECENT_PRESTIGE_RESOURCE.ABSOLUTE_GAIN:
           this.selectedResources = [0, 2];
@@ -121,9 +126,9 @@ export default {
     },
     infoArray(run, index) {
       let name;
-      if (index === 0) name = "Last";
-      else if (index === 10) name = "Average";
-      else name = `${formatInt(index + 1)} ago`;
+      if (index === 0) name = this.tr("Last");
+      else if (index === 10) name = this.tr("Average");
+      else name = this.t("stats.pastRuns.ago", "{0} ago", formatInt(index + 1));
 
       const cells = [name, this.gameTime(run)];
       if (this.hasRealTime) cells.push(this.realTime(run));
@@ -145,16 +150,16 @@ export default {
       return cells;
     },
     infoCol() {
-      const cells = ["Run", this.hasRealTime ? "Game Time" : "Time in Run"];
-      if (this.hasRealTime) cells.push("Real Time");
+      const cells = [this.tr("Run"), this.hasRealTime ? this.tr("Game Time") : this.tr("Time in Run")];
+      if (this.hasRealTime) cells.push(this.tr("Real Time"));
       cells.push(...this.resourceTitles);
-      if (this.hasChallenges) cells.push("Challenge");
+      if (this.hasChallenges) cells.push(this.tr("Challenge"));
 
       for (let index = 0; index < this.layer.extra?.length && cells.length <= this.longestRow; index++) {
         if (!this.layer.showExtra[index]()) continue;
         cells.push((this.layer.allowRate[index] && this.showRate)
-          ? this.layer.rateString[index]
-          : this.layer.extra[index]);
+          ? this.tr(this.layer.rateString[index])
+          : this.tr(this.layer.extra[index]));
       }
       return cells;
     },
@@ -172,7 +177,7 @@ export default {
       return quantify(this.singular, run[3]);
     },
     prestigeCurrencyRate(run) {
-      if (this.hasIM && this.layer.name === "Reality") return "N/A";
+      if (this.hasIM && this.layer.name === "Reality") return this.t("stats.pastRuns.notApplicable", "N/A");
       return this.rateText(run, run[2]);
     },
     prestigeCountRate(run) {
@@ -182,13 +187,33 @@ export default {
       const time = run[1];
       const rpm = ratePerMinute(amount, time);
       return Decimal.lt(rpm, 1)
-        ? `${format(Decimal.mul(rpm, 60), 2, 2)} per hour`
-        : `${format(rpm, 2, 2)} per min`;
+        ? this.t("stats.pastRuns.perHour", "{0} per hour", format(Decimal.mul(rpm, 60), 2, 2))
+        : this.t("stats.pastRuns.perMin", "{0} per min", format(rpm, 2, 2));
     },
     challengeText(run) {
       // Special-case Nameless reality in order to keep this column small and not force a linebreak
       const rawText = run[4];
-      return rawText === "The Nameless Ones" ? "Nameless" : rawText;
+      if (!rawText) return rawText;
+      if (rawText === "The Nameless Ones") return this.tr("Nameless");
+      const normalChallenge = rawText.match(/^Normal Challenge (\d+)$/u);
+      if (normalChallenge) {
+        return this.t("stats.pastRuns.normalChallenge", "Normal Challenge {0}", normalChallenge[1]);
+      }
+      const infinityChallenge = rawText.match(/^Infinity Challenge (\d+)$/u);
+      if (infinityChallenge) {
+        return this.t("stats.pastRuns.infinityChallenge", "Infinity Challenge {0}", infinityChallenge[1]);
+      }
+      const eternityChallenge = rawText.match(/^Eternity Challenge (\d+) \((\d+)\/(\d+)\)$/u);
+      if (eternityChallenge) {
+        return this.t("stats.pastRuns.eternityChallenge", "Eternity Challenge {0} ({1}/{2})",
+          eternityChallenge[1], eternityChallenge[2], eternityChallenge[3]);
+      }
+      const dilatedEC = rawText.match(/^Dilated EC (\d+) \((\d+)\/(\d+)\)$/u);
+      if (dilatedEC) {
+        return this.t("stats.pastRuns.dilatedEC", "Dilated EC {0} ({1}/{2})",
+          dilatedEC[1], dilatedEC[2], dilatedEC[3]);
+      }
+      return this.tr(rawText);
     },
     toggleShown() {
       player.shownRuns[this.singular] = !player.shownRuns[this.singular];
@@ -236,7 +261,9 @@ export default {
         <i :class="dropDownIconClass" />
       </span>
       <span>
-        <h3>Last {{ formatInt(10) }} {{ plural }}:</h3>
+        <h3>
+          {{ t("stats.pastRuns.lastN", "Last {0} {1}:", formatInt(10), tr(plural), tr(singular)) }}
+        </h3>
       </span>
     </div>
     <div v-show="shown">
@@ -258,11 +285,16 @@ export default {
           class="c-empty-row"
         >
           <i v-if="index === 10">
-            An average cannot be calculated with no {{ plural }}.
+            {{
+              t("stats.pastRuns.noRunsAverage", "An average cannot be calculated with no {0}.",
+                tr(plural), tr(singular))
+            }}
           </i>
           <i v-else>
-            You have not done {{ formatInt(index + 1) }}
-            {{ index === 0 ? singular : plural }} yet.
+            {{
+              t("stats.pastRuns.notDone", "You have not done {0} {1} yet.", formatInt(index + 1),
+                index === 0 ? tr(singular) : tr(plural), tr(singular))
+            }}
           </i>
         </span>
         <span

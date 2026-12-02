@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 
 // This is supposed to be in ./navigation.js but importing doesn't work for some stupid reason
 function emphasizeEnd(fraction) {
@@ -66,12 +67,13 @@ export const v = {
     {
       id: 0,
       name: "Glyph Knight",
-      description: value => `Unlock Reality with at most ${quantifyInt("Glyph", -value)} equipped.`,
+      description: value => t("cel1.v.run.0",
+        "Unlock Reality with at most {0} equipped.", quantifyInt("Glyph", -value)),
       // This achievement has internally negated values since the check is always greater than
       values: [-5, -4, -3, -2, -1, 0],
       condition: () => V.isRunning && TimeStudy.reality.isBought,
       currentValue: () => -Glyphs.activeWithoutCompanion.length,
-      formatRecord: x => (x >= -5 ? formatInt(-x) : "Not reached"),
+      formatRecord: x => (x >= -5 ? formatInt(-x) : t("cel1.v.notReached", "Not reached")),
       shardReduction: () => 0,
       maxShardReduction: () => 0,
       mode: V_REDUCTION_MODE.SUBTRACTION
@@ -79,7 +81,8 @@ export const v = {
     {
       id: 1,
       name: "AntiStellar",
-      description: value => `Have ${formatInt(value)} total Galaxies from all types.`,
+      description: value => t("cel1.v.run.1",
+        "Have {0} total Galaxies from all types.", formatInt(value)),
       values: [4000, 4300, 4600, 4900, 5200, 5500],
       condition: () => V.isRunning,
       currentValue: () => Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies,
@@ -92,7 +95,8 @@ export const v = {
     {
       id: 2,
       name: "Se7en deadly matters",
-      description: value => `Get ${format(Decimal.pow10(value))} Infinity Points in Eternity Challenge 7.`,
+      description: value => t("cel1.v.run.2",
+        "Get {0} Infinity Points in Eternity Challenge 7.", format(Decimal.pow10(value))),
       values: [6e5, 7.2e5, 8.4e5, 9.6e5, 1.08e6, 1.2e6],
       condition: () => V.isRunning && EternityChallenge(7).isRunning,
       currentValue: () => Currency.infinityPoints.value.log10(),
@@ -105,8 +109,9 @@ export const v = {
     {
       id: 3,
       name: "Young Boy",
-      description: value => `Get ${format(Decimal.pow10(value))} Antimatter in Eternity Challenge 12 without
-        unlocking Time Dilation.`,
+      description: value => t("cel1.v.run.3",
+        `Get {0} Antimatter in Eternity Challenge 12 without
+        unlocking Time Dilation.`, format(Decimal.pow10(value))),
       values: [400e6, 450e6, 500e6, 600e6, 700e6, 800e6],
       condition: () => V.isRunning && EternityChallenge(12).isRunning && !PlayerProgress.dilationUnlocked(),
       currentValue: () => Currency.antimatter.value.log10(),
@@ -119,7 +124,8 @@ export const v = {
     {
       id: 4,
       name: "Eternal Sunshine",
-      description: value => `Get ${format(Decimal.pow10(value))} Eternity Points.`,
+      description: value => t("cel1.v.run.4",
+        "Get {0} Eternity Points.", format(Decimal.pow10(value))),
       values: [7000, 7600, 8200, 8800, 9400, 10000],
       condition: () => V.isRunning,
       currentValue: () => Currency.eternityPoints.value.log10(),
@@ -132,7 +138,8 @@ export const v = {
     {
       id: 5,
       name: "Matterception",
-      description: value => `Get ${formatInt(value)} Dimension Boosts while Dilated and inside Eternity Challenge 5.`,
+      description: value => t("cel1.v.run.5",
+        "Get {0} Dimension Boosts while Dilated and inside Eternity Challenge 5.", formatInt(value)),
       values: [51, 52, 53, 54, 55, 56],
       condition: () => V.isRunning && player.dilation.active && EternityChallenge(5).isRunning,
       currentValue: () => DimBoost.purchasedBoosts,
@@ -146,7 +153,8 @@ export const v = {
     {
       id: 6,
       name: "Requiem for a Glyph",
-      description: value => `Unlock Reality with at most ${formatInt(-value)} Glyphs equipped for the entire Reality.`,
+      description: value => t("cel1.v.run.6",
+        "Unlock Reality with at most {0} Glyphs equipped for the entire Reality.", formatInt(-value)),
       // This achievement has internally negated values since the check is always greater than
       values: [1, 4, 7, 10, 13],
       condition: () => V.isRunning && TimeStudy.reality.isBought,
@@ -160,8 +168,10 @@ export const v = {
     {
       id: 7,
       name: "Post-destination",
-      description: value => `Get ${formatInt(400000)} Time Theorems with a /${format(Decimal.pow10(value), 2, 2)}
+      description: value => t("cel1.v.run.7",
+        `Get {0} Time Theorems with a /{1}
         Black Hole or slower, without discharging or entering EC12.`,
+        formatInt(400000), format(Decimal.pow10(value), 2, 2)),
       values: [100, 150, 200, 250, 300],
       condition: () => V.isRunning,
       currentValue: () => (
@@ -180,7 +190,7 @@ export const v = {
     {
       id: 8,
       name: "Shutter Glyph",
-      description: value => `Reach a Glyph of level ${formatInt(value)}.`,
+      description: value => t("cel1.v.run.8", "Reach a Glyph of level {0}.", formatInt(value)),
       values: [6500, 7000, 8000, 9000, 10000],
       condition: () => V.isRunning,
       currentValue: () => gainedGlyphLevel().actualLevel,
@@ -202,13 +212,13 @@ export const v = {
     shardReduction: {
       id: 1,
       reward: `You can spend Perk Points to reduce the goal requirement of all tiers of each V-Achievement.`,
-      description: () => `Have ${formatInt(2)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(2)),
       requirement: () => V.spaceTheorems >= 2
     },
     adPow: {
       id: 2,
       reward: "Antimatter Dimension power based on total Space Theorems.",
-      description: () => `Have ${formatInt(5)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(5)),
       effect: () => 1 + Math.sqrt(V.spaceTheorems) / 100,
       format: x => formatPow(x, 3, 3),
       requirement: () => V.spaceTheorems >= 5
@@ -216,24 +226,25 @@ export const v = {
     fastAutoEC: {
       id: 3,
       reward: "Achievement multiplier reduces Auto-EC completion time.",
-      description: () => `Have ${formatInt(10)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(10)),
       effect: () => Achievements.power,
       // Base rate is 60 ECs at 20 minutes each
       format: x => (Ra.unlocks.instantECAndRealityUpgradeAutobuyers.canBeApplied
-        ? "Instant (Ra upgrade)"
-        : `${TimeSpan.fromMinutes(60 * 20 / x).toStringShort()} for full completion`),
+        ? t("cel1.v.instantEC", "Instant (Ra upgrade)")
+        : t("cel1.v.fullCompletion", "{0} for full completion",
+          TimeSpan.fromMinutes(60 * 20 / x).toStringShort())),
       requirement: () => V.spaceTheorems >= 10
     },
     autoAutoClean: {
       id: 4,
       reward: "Unlock the ability to Automatically Purge Glyphs on Reality.",
-      description: () => `Have ${formatInt(16)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(16)),
       requirement: () => V.spaceTheorems >= 16
     },
     achievementBH: {
       id: 5,
       reward: "Achievement multiplier affects Black Hole power.",
-      description: () => `Have ${formatInt(30)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(30)),
       effect: () => Achievements.power,
       format: x => formatX(x, 2, 0),
       requirement: () => V.spaceTheorems >= 30
@@ -241,10 +252,11 @@ export const v = {
     raUnlock: {
       id: 6,
       reward() {
-        return `Reduce the Space Theorem cost of Time Studies by ${formatInt(2)}.
-                Unlock Ra, Celestial of the Forgotten.`;
+        return t("cel1.v.raReward",
+          `Reduce the Space Theorem cost of Time Studies by {0}.
+                Unlock Ra, Celestial of the Forgotten.`, formatInt(2));
       },
-      description: () => `Have ${formatInt(36)} V-Achievements`,
+      description: () => t("cel1.v.unlockDesc", "Have {0} V-Achievements", formatInt(36)),
       effect: 2,
       requirement: () => V.spaceTheorems >= 36
     }

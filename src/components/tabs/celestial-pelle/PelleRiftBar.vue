@@ -159,7 +159,9 @@ export default {
     </div>
     <div class="o-pelle-rift-bar-percentage">
       {{ formatPercents(percentage, 3) }}
-      <span v-if="!isMaxed">({{ isActive ? "Filling" : "Idle" }})</span>
+      <span v-if="!isMaxed">
+        ({{ isActive ? t("cel3.riftBar.filling", "Filling") : t("cel3.riftBar.idle", "Idle") }})
+      </span>
     </div>
     <CustomizeableTooltip
       class="o-pelle-rift-bar-milestone-hover-container"

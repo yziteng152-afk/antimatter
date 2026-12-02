@@ -25,12 +25,18 @@ export default {
   computed: {
     isDoomed: () => Pelle.isDoomed,
     singularityFormText() {
-      const formText = this.singularitiesGained === 1 ? "all Dark Energy into a Singularity"
-        : `all Dark Energy into ${quantify("Singularity", this.singularitiesGained, 2)}`;
       if (this.canPerformSingularity) {
-        return `Condense ${formText}`;
+        return this.singularitiesGained === 1
+          ? this.t("cel2.laitela.sing.condenseOne", "Condense all Dark Energy into a Singularity")
+          : this.t("cel2.laitela.sing.condenseMany", "Condense all Dark Energy into {0}",
+            quantify("Singularity", this.singularitiesGained, 2));
       }
-      return `Reach ${format(this.singularityCap)} Dark Energy to condense ${formText}`;
+      return this.singularitiesGained === 1
+        ? this.t("cel2.laitela.sing.reachOne",
+          "Reach {0} Dark Energy to condense all Dark Energy into a Singularity", format(this.singularityCap))
+        : this.t("cel2.laitela.sing.reachMany",
+          "Reach {0} Dark Energy to condense all Dark Energy into {1}",
+          format(this.singularityCap), quantify("Singularity", this.singularitiesGained, 2));
     },
     singularityWaitText() {
       let singularityTime = this.currentTimeToSingularity;
@@ -38,10 +44,12 @@ export default {
         singularityTime += this.extraTimeAfterSingularity;
         if (!this.isAutoEnabled) return "";
         return singularityTime > 0
-          ? `(Auto-condensing in ${TimeSpan.fromSeconds(singularityTime).toStringShort()})`
-          : "(Will immediately auto-condense)";
+          ? this.t("cel2.laitela.sing.autoCondensing", "(Auto-condensing in {0})",
+            TimeSpan.fromSeconds(singularityTime).toStringShort())
+          : this.t("cel2.laitela.sing.immediateAuto", "(Will immediately auto-condense)");
       }
-      return `(Enough Dark Energy in ${TimeSpan.fromSeconds(singularityTime).toStringShort()})`;
+      return this.t("cel2.laitela.sing.enough", "(Enough Dark Energy in {0})",
+        TimeSpan.fromSeconds(singularityTime).toStringShort());
     },
     baseSingularityTime() {
       return TimeSpan.fromSeconds(this.baseTimeToSingularity).toStringShort();
@@ -49,26 +57,41 @@ export default {
     additionalSingularityTime() {
       return TimeSpan.fromSeconds(this.extraTimeAfterSingularity).toStringShort();
     },
+    totalCondenseTime() {
+      return this.hasAutoSingularity
+        ? this.t("cel2.laitela.sing.totalTimeAuto", "Total time to (auto-)condense: {0}", this.baseSingularityTime)
+        : this.t("cel2.laitela.sing.totalTimeManual", "Total time to condense: {0}", this.baseSingularityTime);
+    },
+    manualRateText() {
+      return this.hasAutoSingularity && this.autoSingularityFactor !== 1
+        ? this.t("cel2.laitela.sing.manualGainRate", "Manual Singularity gain rate: {0}", this.manualSingularityRate)
+        : this.t("cel2.laitela.sing.gainRate", "Singularity gain rate: {0}", this.manualSingularityRate);
+    },
     manualSingularityRate() {
       const totalTime = this.baseTimeToSingularity;
       return this.formatRate(this.singularitiesGained / totalTime);
     },
     autoSingularityRate() {
-      if (this.hasAutoSingularity && !this.isAutoEnabled) return "Auto-Singularity is OFF";
+      if (this.hasAutoSingularity && !this.isAutoEnabled) {
+        return this.t("cel2.laitela.autoSingOff", "Auto-Singularity is OFF");
+      }
       const totalTime = this.baseTimeToSingularity + this.extraTimeAfterSingularity;
       return this.formatRate(this.singularitiesGained / totalTime);
     },
     decreaseTooltip() {
-      if (this.singularityCapIncreases === 0) return "You cannot decrease the cap any further!";
+      if (this.singularityCapIncreases === 0) {
+        return this.t("cel2.laitela.sing.cantDecrease", "You cannot decrease the cap any further!");
+      }
       const singularities = this.singularitiesGained / this.perStepFactor;
       return this.willCondenseOnDecrease
-        ? `Decreasing the cap will immediately auto-condense for
-          ${quantify("Singularity", singularities, 2)}!`
+        ? this.t("cel2.laitela.sing.autoDecrease",
+          "Decreasing the cap will immediately auto-condense for {0}!",
+          quantify("Singularity", singularities, 2))
         : null;
     },
     increaseTooltip() {
       return this.singularityCapIncreases >= 50
-        ? "You cannot increase the cap any further!"
+        ? this.t("cel2.laitela.sing.cantIncrease", "You cannot increase the cap any further!")
         : null;
     }
   },
@@ -103,9 +126,9 @@ export default {
       Singularity.decreaseCap();
     },
     formatRate(rate) {
-      if (rate < 1 / 60) return `${format(3600 * rate, 2, 3)} per hour`;
-      if (rate < 1) return `${format(60 * rate, 2, 3)} per minute`;
-      return `${format(rate, 2, 3)} per second`;
+      if (rate < 1 / 60) return this.t("cel2.laitela.rate.hour", "{0} per hour", format(3600 * rate, 2, 3));
+      if (rate < 1) return this.t("cel2.laitela.rate.minute", "{0} per minute", format(60 * rate, 2, 3));
+      return this.t("cel2.laitela.rate.second", "{0} per second", format(rate, 2, 3));
     },
     condenseClassObject() {
       return {
@@ -123,7 +146,7 @@ export default {
   <div class="c-laitela-singularity-container">
     <div>
       <h2>
-        You have {{ quantify("Singularity", singularities, 2) }}
+        {{ t("cel2.laitela.sing.youHave", "You have {0}", quantify("Singularity", singularities, 2)) }}
       </h2>
       <button
         :class="condenseClassObject()"
@@ -140,7 +163,8 @@ export default {
     </div>
     <div v-if="singularities !== 0">
       <div class="o-laitela-matter-amount">
-        You have {{ format(darkEnergy, 2, 4) }} Dark Energy. (+{{ format(darkEnergyGainPerSecond, 2, 4) }}/s)
+        {{ t("cel2.laitela.sing.darkEnergyLine", "You have {0} Dark Energy. (+{1}/s)",
+             format(darkEnergy, 2, 4), format(darkEnergyGainPerSecond, 2, 4)) }}
       </div>
       <div v-if="unlockedBulkSingularity">
         <button
@@ -149,7 +173,7 @@ export default {
           :ach-tooltip="decreaseTooltip"
           @click="decreaseCap"
         >
-          Decrease Singularity cap.
+          {{ t("cel2.laitela.sing.decreaseCap", "Decrease Singularity cap.") }}
         </button>
         <button
           class="c-laitela-singularity__cap-control"
@@ -157,32 +181,30 @@ export default {
           :ach-tooltip="increaseTooltip"
           @click="increaseCap"
         >
-          Increase Singularity cap.
+          {{ t("cel2.laitela.sing.increaseCap", "Increase Singularity cap.") }}
         </button>
         <br>
-        Each step increases the required Dark Energy by {{ formatX(10) }},
+        {{ t("cel2.laitela.sing.stepCost", "Each step increases the required Dark Energy by {0},", formatX(10)) }}
         <br>
-        but also increases gained Singularities by {{ formatX(perStepFactor) }}.
+        {{ t("cel2.laitela.sing.stepGain", "but also increases gained Singularities by {0}.", formatX(perStepFactor)) }}
       </div>
       <div v-else>
         <br>
-        Reach {{ format(10) }} Singularities
+        {{ t("cel2.laitela.sing.reachBulk", "Reach {0} Singularities", format(10)) }}
         <br>
-        to unlock Bulk Singularities.
+        {{ t("cel2.laitela.sing.unlockBulk", "to unlock Bulk Singularities.") }}
         <br>
       </div>
       <br>
-      Total time to <span v-if="hasAutoSingularity">(auto-)</span>condense:
-      {{ baseSingularityTime }}
+      {{ totalCondenseTime }}
       <span v-if="hasAutoSingularity && autoSingularityFactor !== 1">
         (+{{ additionalSingularityTime }})
       </span>
       <br>
-      <span v-if="hasAutoSingularity && autoSingularityFactor !== 1">Manual </span>
-      Singularity gain rate: {{ manualSingularityRate }}
+      {{ manualRateText }}
       <br>
       <span v-if="hasAutoSingularity && autoSingularityFactor !== 1">
-        Automatic Singularity gain rate: {{ autoSingularityRate }}
+        {{ t("cel2.laitela.sing.autoGainRate", "Automatic Singularity gain rate: {0}", autoSingularityRate) }}
       </span>
     </div>
   </div>

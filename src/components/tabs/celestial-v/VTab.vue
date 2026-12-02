@@ -111,7 +111,7 @@ export default {
     },
     startRun() {
       if (this.isDoomed) return;
-      Modal.celestials.show({ name: "V's", number: 3 });
+      Modal.celestials.show({ name: this.t("cel1.v.possessive", "V's"), number: 3 });
     },
     has(info) {
       return info.isUnlocked;
@@ -137,8 +137,10 @@ export default {
       V.checkForUnlocks();
     },
     reductionTooltip(hex) {
-      return `Spend ${quantify("Perk Point", hex.reductionCost, 2, 0)}
-        to reduce goal by ${format(hex.config.perReductionStep)}`;
+      return this.t("cel1.v.reduceTooltip",
+        `Spend {0}
+        to reduce goal by {1}`,
+        quantify("Perk Point", hex.reductionCost, 2, 0), format(hex.config.perReductionStep));
     },
     hexColor(hex) {
       const completions = hex.completions;
@@ -176,8 +178,8 @@ export default {
           :class="celestialUnlockClassObject"
           @click="unlockCelestial"
         >
-          <p>{{ vUnlock.description }}</p>
-          <p>{{ vUnlock.rewardText }}</p>
+          <p>{{ tr(vUnlock.description) }}</p>
+          <p>{{ tr(vUnlock.rewardText) }}</p>
         </div>
       </div>
     </div>
@@ -190,33 +192,39 @@ export default {
           class="o-primary-btn--subtab-option"
           @click="toggleFlipped"
         >
-          <span v-if="wantsFlipped">Hide</span>
-          <span v-else>Show</span>
-          Hard V
+          <span v-if="wantsFlipped">{{ t("cel1.v.hide", "Hide") }}</span>
+          <span v-else>{{ t("cel1.v.show", "Show") }}</span>
+          {{ t("cel1.v.hardV", "Hard V") }}
         </PrimaryButton>
         <PrimaryButton
           class="o-primary-btn--subtab-option l-cursed-glyph-creation"
           @click="createCursedGlyph"
         >
-          Create a Cursed Glyph
+          {{ t("cel1.v.createCursedGlyph", "Create a Cursed Glyph") }}
         </PrimaryButton>
         <br>
-        Cursed Glyphs can be created here or in the Effarig tab.
+        {{ t("cel1.v.cursedCreateInfo", "Cursed Glyphs can be created here or in the Effarig tab.") }}
         <br>
-        Cursed Glyphs count as {{ formatInt(-3) }} Glyphs for the purposes of all requirements related to Glyph count.
+        {{ t("cel1.v.cursedCount",
+             "Cursed Glyphs count as {0} Glyphs for the purposes of all requirements related to Glyph count.",
+             formatInt(-3)) }}
         <br>
-        <span v-if="!isDoomed">The Black Hole can now be used to slow down time if they are both permanent.</span>
+        <span v-if="!isDoomed">
+          {{ t("cel1.v.bhSlow",
+               "The Black Hole can now be used to slow down time if they are both permanent.") }}
+        </span>
         <br><br>
-        Each Hard V-Achievement counts as two V-Achievements and will award {{ formatInt(2) }} Space Theorems
-        instead of {{ formatInt(1) }}.
+        {{ t("cel1.v.hardVInfo",
+             "Each Hard V-Achievement counts as two V-Achievements and will award {0} Space Theorems instead of {1}.",
+             formatInt(2), formatInt(1)) }}
         <br>
-        Goal reduction is significantly more expensive for Hard V-Achievements.
+        {{ t("cel1.v.hardVCost", "Goal reduction is significantly more expensive for Hard V-Achievements.") }}
       </div>
       <div
         v-if="showReduction"
         class="c-v-info-text"
       >
-        You have {{ quantify("Perk Point", pp, 2, 0) }}.
+        {{ t("cel1.have", "You have {0}.", quantify("Perk Point", pp, 2, 0)) }}
       </div>
       <div class="l-v-unlocks-container">
         <li
@@ -230,7 +238,7 @@ export default {
             :style="'background-color: ' + hexColor(hex)"
           >
             <p class="o-v-unlock-name">
-              <br v-if="hex.canBeReduced && showReduction">{{ hex.config.name }}
+              <br v-if="hex.canBeReduced && showReduction">{{ tr(hex.config.name) }}
             </p>
             <p
               class="o-v-unlock-desc"
@@ -240,19 +248,21 @@ export default {
               v-if="has(runMilestones[0][0]) && hex.isReduced"
               class="o-v-unlock-goal-reduction"
             >
-              Goal has been {{ mode(hex) }} by {{ reductionValue(hex) }}
+              {{ t("cel1.v.goalReduced", "Goal has been {0} by {1}",
+                   t(`cel1.v.mode.${mode(hex)}`, mode(hex)), reductionValue(hex)) }}
             </p>
             <p class="o-v-unlock-amount">
-              {{ formatInt(hex.completions) }}/{{ formatInt(hex.config.values.length) }} done
+              {{ t("cel1.v.done", "{0}/{1} done",
+                   formatInt(hex.completions), formatInt(hex.config.values.length)) }}
             </p>
             <div v-if="showRecord(hex)">
               <p class="o-v-unlock-record">
-                Best: {{ hex.config.formatRecord(runRecords[hex.id]) }}
+                {{ t("cel1.v.best", "Best: {0}", hex.config.formatRecord(runRecords[hex.id])) }}
               </p>
               <p>
                 <GlyphSetPreview
                   :glyphs="runGlyphs[hex.id]"
-                  :text="hex.config.name"
+                  :text="tr(hex.config.name)"
                   :text-hidden="true"
                 />
               </p>
@@ -278,9 +288,8 @@ export default {
               class="o-v-start-text"
               :class="{ 'o-pelle-disabled': isDoomed }"
             >
-              <span v-if="isRunning">You are in </span>
-              <span v-else>Start </span>
-              V's Reality.
+              <span v-if="isRunning">{{ t("cel1.v.inside", "You are in V's Reality.") }}</span>
+              <span v-else>{{ t("cel1.v.start", "Start V's Reality.") }}</span>
             </b>
             <br>
             <div :style="{ 'font-size': hasAlchemy ? '1.2rem' : '' }">
@@ -296,16 +305,19 @@ export default {
         </li>
       </div>
       <div class="c-v-info-text">
-        V-Achievements can only be completed within V's Reality, but are permanent and do not reset upon leaving
-        and re-entering the Reality.
+        {{ t("cel1.v.vAchPermanent",
+             `V-Achievements can only be completed within V's Reality, but are permanent and do not reset upon leaving
+             and re-entering the Reality.`) }}
       </div>
       <div class="c-v-info-text">
-        You have {{ formatInt(totalUnlocks) }} V-Achievements done.
+        {{ t("cel1.v.achievementsDone", "You have {0} V-Achievements done.", formatInt(totalUnlocks)) }}
         <span v-if="!isDoomed">
-          You gain {{ formatInt(1) }} Space Theorem for each completion,
-          allowing you to purchase Time Studies which are normally locked.
+          {{ t("cel1.v.spaceTheorem",
+               `You gain {0} Space Theorem for each completion, allowing you to purchase Time Studies which
+               are normally locked.`, formatInt(1)) }}
           <br>
-          Space Theorems can also be used as a Currency in the Automator.
+          {{ t("cel1.v.spaceTheoremAutomator",
+               "Space Theorems can also be used as a Currency in the Automator.") }}
         </span>
       </div>
       <br>
@@ -323,10 +335,10 @@ export default {
               has(milestone)}"
           >
             <div :class="{ 'o-pelle-disabled': isDoomed }">
-              <p>{{ milestone.description }}</p>
-              <p>Reward: {{ milestone.rewardText }}</p>
+              <p>{{ tr(milestone.description) }}</p>
+              <p>{{ t("cel1.v.reward", "Reward: {0}", tr(milestone.rewardText)) }}</p>
               <p v-if="milestone.formattedEffect">
-                Currently: <b>{{ milestone.formattedEffect }}</b>
+                {{ t("cel1.v.currentlyLabel", "Currently:") }} <b>{{ milestone.formattedEffect }}</b>
               </p>
             </div>
           </div>

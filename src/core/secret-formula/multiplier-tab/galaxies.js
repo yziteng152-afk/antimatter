@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
 
@@ -10,7 +12,7 @@ export const galaxies = {
     displayOverride: () => {
       const num = player.galaxies + GalaxyGenerator.galaxies;
       const mult = MultiplierTabHelper.globalGalaxyMult();
-      return `${formatInt(num)}, ${formatX(mult, 2, 2)} strength`;
+      return t("stats.mult.galaxyStrength", "{0}, {1} strength", formatInt(num), formatX(mult, 2, 2));
     },
     multValue: () => Decimal.pow10(player.galaxies + GalaxyGenerator.galaxies),
     isActive: true,
@@ -26,7 +28,7 @@ export const galaxies = {
       rg += Math.min(Replicanti.galaxies.bought, ReplicantiUpgrade.galaxies.value) *
           Effects.sum(EternityChallenge(8).reward);
       const mult = rg / Math.clampMin(num, 1) * MultiplierTabHelper.globalGalaxyMult();
-      return `${formatInt(num)}, ${formatX(mult, 2, 2)} strength`;
+      return t("stats.mult.galaxyStrength", "{0}, {1} strength", formatInt(num), formatX(mult, 2, 2));
     },
     multValue: () => {
       let rg = Replicanti.galaxies.bought;
@@ -45,7 +47,7 @@ export const galaxies = {
       const num = player.dilation.totalTachyonGalaxies;
       const mult = MultiplierTabHelper.globalGalaxyMult() *
           (1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue);
-      return `${formatInt(num)}, ${formatX(mult, 2, 2)} strength`;
+      return t("stats.mult.galaxyStrength", "{0}, {1} strength", formatInt(num), formatX(mult, 2, 2));
     },
     multValue: () => {
       const num = player.dilation.totalTachyonGalaxies;
@@ -57,7 +59,7 @@ export const galaxies = {
   },
   nerfPelle: {
     name: "Doomed Reality",
-    displayOverride: () => `All Galaxy strength /${formatInt(2)}`,
+    displayOverride: () => t("stats.mult.allGalaxyStrength", "All Galaxy strength /{0}", formatInt(2)),
     powValue: 0.5,
     isActive: () => Pelle.isDoomed,
     icon: MultiplierTabIcons.PELLE,

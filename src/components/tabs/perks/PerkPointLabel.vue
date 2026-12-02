@@ -16,11 +16,16 @@ export default {
   },
   computed: {
     layoutText() {
-      return PerkLayouts[this.treeLayout].buttonText;
+      return this.tr(PerkLayouts[this.treeLayout].buttonText);
     },
     physicsText() {
-      const enableStr = (this.physicsOverride ?? this.physicsEnabled) ? "Enabled" : "Disabled";
-      return `${enableStr}${this.physicsOverride === undefined ? "" : " (fixed)"}`;
+      const enableStr = (this.physicsOverride ?? this.physicsEnabled)
+        ? this.t("real2.perk.physicsEnabled", "Enabled")
+        : this.t("real2.perk.physicsDisabled", "Disabled");
+      const fixedStr = this.physicsOverride === undefined
+        ? ""
+        : this.t("real2.perk.physicsFixed", " (fixed)");
+      return `${enableStr}${fixedStr}`;
     }
   },
   created() {
@@ -70,37 +75,39 @@ export default {
 
 <template>
   <div class="c-perk-tab__header">
-    You have <span class="c-perk-tab__perk-points">{{ format(pp, 2) }}</span> {{ pluralize("Perk Point", pp) }}.
+    {{ t("real2.perk.havePrefix", "You have") }} <span
+      class="c-perk-tab__perk-points"
+    >{{ format(pp, 2) }}</span> {{ tr(pluralize("Perk Point", pp)) }}{{ t("real2.perk.haveSuffix", ".") }}
     <br>
-    Perk choices are permanent and cannot be respecced.
+    {{ t("real2.perk.respec", "Perk choices are permanent and cannot be respecced.") }}
     <br>
-    Diamond-shaped perks also give Automator Points.
+    {{ t("real2.perk.diamondAP", "Diamond-shaped perks also give Automator Points.") }}
     <br>
     <div class="perk-settings">
       <PrimaryButton
         class="o-primary-btn c-button-perk-layout"
         @click="cycleLayout"
       >
-        Perk Layout: {{ layoutText }}
+        {{ t("real2.perk.layout", "Perk Layout: {0}", layoutText) }}
       </PrimaryButton>
       <PrimaryButton
         :class="physicsClassObject()"
         @click="togglePhysics"
       >
-        Physics: {{ physicsText }}
+        {{ t("real2.perk.physics", "Physics: {0}", physicsText) }}
       </PrimaryButton>
       <br>
       <PrimaryButton
         class="o-primary-btn"
         @click="centerTree"
       >
-        Center Tree on START
+        {{ t("real2.perk.centerTree", "Center Tree on START") }}
       </PrimaryButton>
       <PrimaryButton
         class="o-primary-btn"
         @click="straightenEdges"
       >
-        Straighten Edges
+        {{ t("real2.perk.straightenEdges", "Straighten Edges") }}
       </PrimaryButton>
     </div>
   </div>

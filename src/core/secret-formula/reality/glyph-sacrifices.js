@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 export const glyphSacrifice = {
   "power": {
     id: "power",
@@ -12,9 +14,10 @@ export const glyphSacrifice = {
       const sacCap = GlyphSacrificeHandler.maxSacrificeForEffects;
       const nextDistantGalaxy = Math.pow(10, Math.pow((amount + 1) / 750, 1 / 1.2) * Math.log10(sacCap)) - 1;
       const nextGalaxyText = amount < 750
-        ? ` (next at ${format(nextDistantGalaxy, 2, 2)})`
+        ? t("real.sac.nextAt", " (next at {0})", format(nextDistantGalaxy, 2, 2))
         : "";
-      return `Distant Galaxy scaling starts ${formatInt(amount)} later${nextGalaxyText}`;
+      return t("real.sac.power.desc",
+        "Distant Galaxy scaling starts {0} later{1}", formatInt(amount), nextGalaxyText);
     },
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   },
@@ -26,7 +29,8 @@ export const glyphSacrifice = {
       const capped = Math.clampMax(sac, GlyphSacrificeHandler.maxSacrificeForEffects);
       return 1 + Math.log10(1 + Math.pow(capped, 0.2) / 100);
     },
-    description: amount => `${formatX(amount, 2, 2)} bigger multiplier when buying 8th Infinity Dimension`,
+    description: amount => t("real.sac.infinity.desc",
+      "{0} bigger multiplier when buying 8th Infinity Dimension", formatX(amount, 2, 2)),
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   },
   "time": {
@@ -37,7 +41,8 @@ export const glyphSacrifice = {
       const capped = Math.clampMax(sac, GlyphSacrificeHandler.maxSacrificeForEffects);
       return Math.pow(1 + Math.pow(capped, 0.2) / 100, 2);
     },
-    description: amount => `${formatX(amount, 2, 2)} bigger multiplier when buying 8th Time Dimension`,
+    description: amount => t("real.sac.time.desc",
+      "{0} bigger multiplier when buying 8th Time Dimension", formatX(amount, 2, 2)),
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   },
   "replication": {
@@ -53,9 +58,10 @@ export const glyphSacrifice = {
       const sacCap = GlyphSacrificeHandler.maxSacrificeForEffects;
       const nextDistantGalaxy = Math.pow(10, Math.pow((amount + 1) / 1500, 1 / 1.2) * Math.log10(sacCap)) - 1;
       const nextGalaxyText = amount < 1500
-        ? ` (next at ${format(nextDistantGalaxy, 2, 2)})`
+        ? t("real.sac.nextAt", " (next at {0})", format(nextDistantGalaxy, 2, 2))
         : "";
-      return `Replicanti Galaxy scaling starts ${formatInt(amount)} later${nextGalaxyText}`;
+      return t("real.sac.replication.desc",
+        "Replicanti Galaxy scaling starts {0} later{1}", formatInt(amount), nextGalaxyText);
     },
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   },
@@ -69,7 +75,8 @@ export const glyphSacrifice = {
         Math.log10(GlyphSacrificeHandler.maxSacrificeForEffects), 0.1);
       return Math.pow(Math.clampMin(capped, 1), exponent);
     },
-    description: amount => `Multiply Tachyon Particle gain by ${formatX(amount, 2, 2)}`,
+    description: amount => t("real.sac.dilation.desc",
+      "Multiply Tachyon Particle gain by {0}", formatX(amount, 2, 2)),
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   },
   "effarig": {
@@ -81,7 +88,8 @@ export const glyphSacrifice = {
       const capped = Math.clampMax(sac, 1e70);
       return 2 * Math.log10(capped / 1e20 + 1);
     },
-    description: amount => `+${formatPercents(amount / 100, 2)} additional Glyph rarity`,
+    description: amount => t("real.sac.effarig.desc",
+      "+{0} additional Glyph rarity", formatPercents(amount / 100, 2)),
     cap: () => 1e70
   },
   "reality": {
@@ -92,7 +100,8 @@ export const glyphSacrifice = {
       // This cap is only feasibly reached with the imaginary upgrade, but we still want to cap it at a nice number
       return Math.clampMax(1 + Math.sqrt(sac) / 15, 100);
     },
-    description: amount => `Multiply Memory Chunk gain by ${formatX(amount, 2, 3)}`,
+    description: amount => t("real.sac.reality.desc",
+      "Multiply Memory Chunk gain by {0}", formatX(amount, 2, 3)),
     cap: () => GlyphSacrificeHandler.maxSacrificeForEffects
   }
 };

@@ -30,7 +30,7 @@ export default {
 <template>
   <div class="l-effarig-tab__reward">
     <div class="c-effarig-tab__reward-label">
-      {{ unlock.config.label }}:
+      {{ tr(unlock.config.label) }}:
     </div>
     <div
       v-if="isUnlocked"

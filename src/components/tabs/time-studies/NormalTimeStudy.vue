@@ -30,7 +30,7 @@ export default {
       const id = this.study.id;
       if (!this.setup.path) return id;
       const pathEntry = NormalTimeStudies.pathList.find(p => p.path === this.setup.path);
-      return `${id} ${pathEntry.name}`;
+      return `${id} ${this.tr(pathEntry.name)}`;
     },
     isUseless() {
       return Pelle.uselessTimeStudies.includes(this.study.id) && Pelle.isDoomed;

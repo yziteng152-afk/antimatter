@@ -1,6 +1,6 @@
 import { BitUpgradeState } from "../game-mechanics";
-import { t } from "../i18n";
 import { GameDatabase } from "../secret-formula/game-database";
+import { t } from "../i18n";
 
 import { Quotes } from "./quotes";
 
@@ -9,7 +9,8 @@ export const ENSLAVED_UNLOCKS = {
     id: 0,
     price: TimeSpan.fromYears(1e35).totalMilliseconds,
     secondaryRequirement: () => true,
-    description: () => `Increase the softcap to Tickspeed upgrades from Time Dimensions by ${formatInt(1e5)}`,
+    description: () => t("cel1.enslavedUnlock.tickspeed",
+      "Increase the softcap to Tickspeed upgrades from Time Dimensions by {0}", formatInt(1e5)),
   },
   RUN: {
     id: 1,
@@ -22,8 +23,11 @@ export const ENSLAVED_UNLOCKS = {
     description() {
       const hasLevelRequirement = player.records.bestReality.glyphLevel >= 5000;
       const hasRarityRequirement = strengthToRarity(player.records.bestReality.glyphStrength) >= 100;
-      return `Unlock The Nameless Ones' Reality (requires ${hasLevelRequirement ? "[✓]" : "[✗]"} a level
-      ${formatInt(5000)} Glyph and ${hasRarityRequirement ? "[✓]" : "[✗]"} a ${formatRarity(100)} rarity Glyph)`;
+      return t("cel1.enslavedUnlock.run",
+        `Unlock The Nameless Ones' Reality (requires {0} a level
+      {1} Glyph and {2} a {3} rarity Glyph)`,
+        hasLevelRequirement ? "[✓]" : "[✗]", formatInt(5000),
+        hasRarityRequirement ? "[✓]" : "[✗]", formatRarity(100));
     }
   }
 };

@@ -34,13 +34,13 @@ export default {
     },
     nextECText() {
       return this.untilNextEC.totalMilliseconds === 0 && !this.autoEC
-        ? "Immediately upon unpausing"
-        : `${this.untilNextEC} (real time)`;
+        ? this.t("ts.ecTab.immediately", "Immediately upon unpausing")
+        : this.t("ts.ecTab.realTime", "{0} (real time)", this.untilNextEC);
     },
     allECText() {
       return this.untilAllEC.totalMilliseconds === 0 && !this.autoEC
-        ? "Immediately upon unpausing"
-        : `After ${this.untilAllEC} (real time)`;
+        ? this.t("ts.ecTab.immediately", "Immediately upon unpausing")
+        : this.t("ts.ecTab.after", "After {0} (real time)", this.untilAllEC);
     }
   },
   methods: {
@@ -77,8 +77,11 @@ export default {
   <div class="l-challenges-tab">
     <ChallengeTabHeader />
     <div v-if="isAutoECVisible">
-      Eternity Challenges are automatically completed sequentially, requiring all previous
-      Eternity Challenges to be fully completed before any progress is made.
+      {{
+        t("ts.ecTab.autoInfo",
+          "Eternity Challenges are automatically completed sequentially, requiring all previous " +
+            "Eternity Challenges to be fully completed before any progress is made.")
+      }}
     </div>
     <div
       v-if="isAutoECVisible && remainingECTiers > 0"
@@ -89,30 +92,51 @@ export default {
           v-if="hasUpgradeLock"
           class="l-emphasis"
         >
-          Auto EC is currently disabled because of the "{{ upgradeLockNameText }}" upgrade requirement lock.
+          {{
+            t("ts.ecTab.lock",
+              'Auto EC is currently disabled because of the "{0}" upgrade requirement lock.',
+              tr(upgradeLockNameText))
+          }}
         </span>
         <span v-if="remainingECTiers > 0">
-          Next Auto Eternity Challenge completion: {{ nextECText }}
+          {{ t("ts.ecTab.nextAuto", "Next Auto Eternity Challenge completion: {0}", nextECText) }}
         </span>
         <span>
-          All Auto Eternity Challenge completions: {{ allECText }}
+          {{ t("ts.ecTab.allAuto", "All Auto Eternity Challenge completions: {0}", allECText) }}
         </span>
         <br>
       </div>
     </div>
     <div>
-      Complete Eternity Challenges again for a bigger reward, maximum of {{ formatInt(5) }} times.<br>
-      The rewards are applied permanently with no need to have the respective Eternity Challenge Time Study purchased.
+      {{
+        t("ts.ecTab.repeat1",
+          "Complete Eternity Challenges again for a bigger reward, maximum of {0} times.", formatInt(5))
+      }}<br>
+      {{
+        t("ts.ecTab.repeat2",
+          "The rewards are applied permanently with no need to have the respective Eternity Challenge " +
+            "Time Study purchased.")
+      }}
     </div>
     <div v-if="!hasECR">
-      When you respec out of an unlocked Eternity Challenge, you don't need to redo the secondary requirement<br>
-      in order to unlock it again until you complete it; only the Time Theorems are required.
+      {{
+        t("ts.ecTab.respecNote1",
+          "When you respec out of an unlocked Eternity Challenge, you don't need to redo the " +
+            "secondary requirement")
+      }}<br>
+      {{
+        t("ts.ecTab.respecNote2",
+          "in order to unlock it again until you complete it; only the Time Theorems are required.")
+      }}
     </div>
     <div v-if="unlockedCount !== 12">
-      You have seen {{ formatInt(unlockedCount) }} out of {{ formatInt(12) }} Eternity Challenges.
+      {{
+        t("ts.ecTab.seenSome", "You have seen {0} out of {1} Eternity Challenges.",
+          formatInt(unlockedCount), formatInt(12))
+      }}
     </div>
     <div v-else>
-      You have seen all {{ formatInt(12) }} Eternity Challenges.
+      {{ t("ts.ecTab.seenAll", "You have seen all {0} Eternity Challenges.", formatInt(12)) }}
     </div>
     <ChallengeGrid
       v-slot="{ challenge }"

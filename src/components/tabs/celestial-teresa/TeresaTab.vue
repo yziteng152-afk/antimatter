@@ -73,7 +73,9 @@ export default {
       };
     },
     pourText() {
-      return this.isPouredAmountCapped ? "Filled" : "Pour RM";
+      return this.isPouredAmountCapped
+        ? this.t("cel1.teresa.filled", "Filled")
+        : this.t("cel1.teresa.pourRM", "Pour RM");
     },
     runDescription() {
       return GameDatabase.celestials.descriptions[0].effects();
@@ -121,7 +123,7 @@ export default {
     },
     startRun() {
       if (this.isDoomed) return;
-      Modal.celestials.show({ name: "Teresa's", number: 0 });
+      Modal.celestials.show({ name: this.t("cel1.teresa.possessive", "Teresa's"), number: 0 });
     },
     unlockDescriptionHeight(unlockInfo) {
       const maxPrice = TeresaUnlocks[Teresa.lastUnlock].price;
@@ -145,7 +147,7 @@ export default {
   <div class="l-teresa-celestial-tab">
     <CelestialQuoteHistory celestial="teresa" />
     <div>
-      You have {{ quantify("Reality Machine", rm, 2, 2) }}.
+      {{ t("cel1.have", "You have {0}.", quantify("Reality Machine", rm, 2, 2)) }}
     </div>
     <div class="l-mechanics-container">
       <div
@@ -154,7 +156,7 @@ export default {
       >
         <div class="c-teresa-unlock c-teresa-run-button">
           <span :class="{ 'o-pelle-disabled': isDoomed }">
-            Start Teresa's Reality.
+            {{ t("cel1.teresa.startRun", "Start Teresa's Reality.") }}
           </span>
           <div
             :class="runButtonClassObject"
@@ -165,22 +167,24 @@ export default {
           {{ runDescription }}
           <br><br>
           <div>
-            This Reality can be repeated for a stronger reward based on the antimatter gained within it.
+            {{ t("cel1.teresa.repeatable",
+                 "This Reality can be repeated for a stronger reward based on the antimatter gained within it.") }}
             <br><br>
             <span v-if="showRunReward">
-              Your record antimatter in Teresa's Reality is {{ format(bestAM, 2) }},
-              achieved with {{ lastMachinesString }}.
+              {{ t("cel1.teresa.recordAM",
+                   "Your record antimatter in Teresa's Reality is {0}, achieved with {1}.",
+                   format(bestAM, 2), lastMachinesString) }}
               <br><br>
-              Glyph Set used:
+              {{ t("cel1.teresa.glyphSetUsed", "Glyph Set used:") }}
               <GlyphSetPreview
-                text="Teresa's Best Glyph Set"
+                :text="t('cel1.teresa.bestGlyphSet', 'Teresa\'s Best Glyph Set')"
                 :text-hidden="true"
                 :force-name-color="false"
                 :glyphs="bestAMSet"
               />
             </span>
             <span v-else>
-              You have not completed Teresa's Reality yet.
+              {{ t("cel1.teresa.notCompleted", "You have not completed Teresa's Reality yet.") }}
             </span>
           </div>
         </div>
@@ -188,14 +192,17 @@ export default {
           v-if="showRunReward"
           class="c-teresa-unlock"
         >
-          Teresa Reality reward: Glyph Sacrifice power {{ formatX(runReward, 2, 2) }}
+          {{ t("cel1.teresa.reward",
+               "Teresa Reality reward: Glyph Sacrifice power {0}", formatX(runReward, 2, 2)) }}
         </div>
         <div
           v-if="hasEPGen"
           class="c-teresa-unlock"
         >
           <span :class="{ 'o-pelle-disabled': isDoomed }">
-            Every second, you gain {{ formatPercents(0.01) }} of your peaked Eternity Points per minute this Reality.
+            {{ t("cel1.teresa.epGen",
+                 "Every second, you gain {0} of your peaked Eternity Points per minute this Reality.",
+                 formatPercents(0.01)) }}
           </span>
         </div>
       </div>
@@ -220,7 +227,7 @@ export default {
             :style="{ height: percentage}"
           >
             <div class="c-rm-store-label">
-              {{ formatX(rmMult, 2, 2) }} RM gain
+              {{ t("cel1.teresa.rmGain", "{0} RM gain", formatX(rmMult, 2, 2)) }}
               <br>
               {{ format(pouredAmount, 2, 2) }}/{{ format(pouredAmountCap, 2, 2) }}
             </div>
@@ -244,7 +251,7 @@ export default {
             </template>
             <template #tooltipContent>
               <b :class="{ 'o-pelle-disabled': unlockInfo.pelleDisabled }">
-                {{ format(unlockInfo.price, 2, 2) }}: {{ unlockInfo.description }}
+                {{ format(unlockInfo.price, 2, 2) }}: {{ tr(unlockInfo.description) }}
               </b>
             </template>
           </CustomizeableTooltip>
@@ -255,14 +262,15 @@ export default {
         class="c-teresa-shop"
       >
         <span class="o-teresa-pp">
-          You have {{ quantify("Perk Point", perkPoints, 2, 0) }}.
+          {{ t("cel1.have", "You have {0}.", quantify("Perk Point", perkPoints, 2, 0)) }}
         </span>
         <PerkShopUpgradeButton
           v-for="upgrade in upgrades"
           :key="upgrade.id"
           :upgrade="upgrade"
         />
-        You can now modify the appearance of your Glyphs to look like Music Glyphs.
+        {{ t("cel1.teresa.musicGlyphUnlock",
+             "You can now modify the appearance of your Glyphs to look like Music Glyphs.") }}
       </div>
       <div
         v-else

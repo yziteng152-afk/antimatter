@@ -21,7 +21,8 @@ export default {
     milestones: () => GameDatabase.speedrunMilestones,
     spectateText() {
       return this.isSpectating
-        ? "Times here are unaffected by END so that you can see your final records"
+        ? this.t("stats.speedrun.spectateTabTimes",
+          "Times here are unaffected by END so that you can see your final records")
         : null;
     }
   },
@@ -35,8 +36,9 @@ export default {
       this.milestoneTimes = [...player.speedrun.records];
       this.maxMilestone = this.milestoneTimes.map(i => Boolean(i)).lastIndexOf(true) + 1;
       this.startTimeStr = player.speedrun.startDate === 0
-        ? "Speedrun not started yet."
-        : `Speedrun started at ${Time.toDateTimeString(player.speedrun.startDate)}`;
+        ? this.t("stats.speedrun.notStarted", "Speedrun not started yet.")
+        : this.t("stats.speedrun.startedAt", "Speedrun started at {0}",
+          Time.toDateTimeString(player.speedrun.startDate));
       this.displayAll = player.speedrun.displayAllMilestones;
       this.isSpectating = GameEnd.endState > END_STATE_MARKERS.SPECTATE_GAME;
     },
@@ -49,7 +51,7 @@ export default {
     <PrimaryToggleButton
       v-model="displayAll"
       class="o-primary-btn--subtab-option"
-      label="Describe all milestones:"
+      :label="t('stats.speedrun.describeAll', 'Describe all milestones:')"
     />
     <br>
     <b>{{ startTimeStr }}</b>

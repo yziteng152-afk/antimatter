@@ -27,8 +27,8 @@ export default {
     timeDisplayShort,
     completionString(time) {
       return time < Number.MAX_VALUE
-        ? `record time: ${timeDisplayShort(time)}`
-        : "has not yet been completed";
+        ? this.t("stats.challengeRecords.recordTime", "record time: {0}", timeDisplayShort(time))
+        : this.t("stats.challengeRecords.notCompleted", "has not yet been completed");
     }
   }
 };
@@ -41,14 +41,16 @@ export default {
       v-for="(time, i) in times"
       :key="i"
     >
-      <span>{{ name }} {{ start + i }} {{ completionString(time) }}</span>
+      <span>{{ tr(name) }} {{ start + i }} {{ completionString(time) }}</span>
     </div>
     <br>
     <div v-if="completedAllChallenges">
-      Sum of {{ name }} record times: {{ timeDisplayShort(timeSum) }}
+      {{
+        t("stats.challengeRecords.sumOf", "Sum of {0} record times: {1}", tr(name), timeDisplayShort(timeSum))
+      }}
     </div>
     <div v-else>
-      You have not completed all {{ name }}s yet.
+      {{ t("stats.challengeRecords.notAllCompleted", "You have not completed all {0}s yet.", tr(name)) }}
     </div>
   </div>
 </template>

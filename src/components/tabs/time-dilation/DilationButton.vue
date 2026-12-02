@@ -18,7 +18,9 @@ export default {
   computed: {
     disableText() {
       // Doesn't need to be reactive or check strike status; it's always permanent once entered in Doomed
-      return Pelle.isDoomed ? "Dilation is permanent." : "Disable Dilation.";
+      return Pelle.isDoomed
+        ? this.t("et.dilation.disablePermanent", "Dilation is permanent.")
+        : this.t("et.dilation.disable", "Disable Dilation.");
     }
   },
   methods: {
@@ -54,27 +56,30 @@ export default {
     :class="isUnlocked ? 'o-dilation-btn--unlocked' : 'o-dilation-btn--locked'"
     @click="dilate()"
   >
-    <span v-if="!isUnlocked">Purchase the Dilation Study to unlock.</span>
+    <span v-if="!isUnlocked">{{ t("et.dilation.unlock", "Purchase the Dilation Study to unlock.") }}</span>
     <span v-else-if="!isRunning">
-      Dilate time.
+      {{ t("et.dilation.dilate", "Dilate time.") }}
       <div v-if="showRequirement">
-        Requires {{ format(remnantRequirement, 2) }} Remnants
+        {{ t("et.dilation.requiresRemnants", "Requires {0} Remnants", format(remnantRequirement, 2)) }}
       </div>
     </span>
     <span v-else-if="canEternity && hasGain">
       {{ disableText }}
       <br>
-      Gain {{ quantify("Tachyon Particle", tachyonGain, 2, 1) }}.
+      {{ t("et.dilation.gain", "Gain {0}.", quantify("Tachyon Particle", tachyonGain, 2, 1)) }}
     </span>
     <span v-else-if="hasGain">
       {{ disableText }}
       <br>
-      Reach {{ quantify("Infinity Point", eternityGoal, 1, 0) }} to Eternity and gain Tachyon Particles.
+      {{ t("et.dilation.reachEternity",
+           "Reach {0} to Eternity and gain Tachyon Particles.",
+           quantify("Infinity Point", eternityGoal, 1, 0)) }}
     </span>
     <span v-else>
       {{ disableText }}
       <br>
-      Reach {{ format(requiredForGain, 2, 1) }} antimatter to gain more Tachyon Particles.
+      {{ t("et.dilation.reachAntimatter",
+           "Reach {0} antimatter to gain more Tachyon Particles.", format(requiredForGain, 2, 1)) }}
     </span>
   </button>
 </template>

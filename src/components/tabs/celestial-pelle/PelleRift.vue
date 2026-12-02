@@ -37,8 +37,9 @@ export default {
       return this.rift.id === 3;
     },
     infoTooltip() {
-      return `The Replicanti requirement for the 2nd Rift is based on the total amount you have ever filled, including
-        any amount drained to fill this Rift.`;
+      return this.t("cel3.rift.secondRiftRequirement",
+        "The Replicanti requirement for the 2nd Rift is based on the total amount you have ever filled, " +
+        "including any amount drained to fill this Rift.");
     }
   },
   methods: {
@@ -104,7 +105,7 @@ export default {
               {{ riftName() }}
             </h2>
             <div class="c-pelle-rift-rift-info-container">
-              Drains {{ drainResource() }} to fill.
+              {{ t("cel3.rift.drains", "Drains {0} to fill.", drainResource()) }}
               <span
                 v-if="specialRift"
                 :ach-tooltip="infoTooltip"
@@ -113,10 +114,10 @@ export default {
               </span>
               <br>
               <template v-if="!isMaxed">
-                Current Amount: {{ formatRift(resource) }}
+                {{ t("cel3.rift.currentAmount", "Current Amount: {0}", formatRift(resource)) }}
               </template>
               <br>
-              Total Filled: {{ formatRift(rift.totalFill) }}
+              {{ t("cel3.rift.totalFilled", "Total Filled: {0}", formatRift(rift.totalFill)) }}
             </div>
           </div>
         </div>

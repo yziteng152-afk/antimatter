@@ -83,21 +83,23 @@ export default {
     >
       EC{{ id }}
     </HintText>
-    Eternity Challenge {{ id }}
+    {{ t("ts.study.ec.name", "Eternity Challenge {0}", id) }}
     ({{ formatInt(completions) }}<span v-if="showTotalCompletions">/{{ formatInt(5) }}</span>)
     <template v-if="hasRequirement">
       <br>
-      Requirement:
+      {{ t("ts.study.requirement", "Requirement:") }}
       <br v-if="needsFirstLinebreak">
-      <span v-if="config.secondary.path">Use only the {{ config.secondary.path }} path</span>
+      <span v-if="config.secondary.path">
+        {{ t("ts.study.ec.usePath", "Use only the {0} path", tr(config.secondary.path)) }}
+      </span>
       <span v-else>
         {{ formatValue(requirement.current) }}/{{ formatValue(requirement.total) }}
         <br v-if="needsSecondLinebreak">
-        {{ config.secondary.resource }}
+        {{ tr(config.secondary.resource) }}
       </span>
     </template>
-    <span v-if="isUnlocked && !isRunning"><br>Double click to start</span>
-    <span v-else-if="isRunning"><br>Currently Running</span>
+    <span v-if="isUnlocked && !isRunning"><br>{{ t("ts.study.ec.doubleClick", "Double click to start") }}</span>
+    <span v-else-if="isRunning"><br>{{ t("ts.study.ec.running", "Currently Running") }}</span>
   </TimeStudyButton>
 </template>
 

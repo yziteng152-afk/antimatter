@@ -19,6 +19,11 @@ export default {
     },
     rows() {
       return Math.ceil(this.milestones.length / 3);
+    },
+    offlineNoteText() {
+      return this.t("et.milestone.offlineNote",
+        // eslint-disable-next-line max-len
+        "Offline generation milestones are only active under certain conditions, mouse-over to see these conditions.");
     }
   },
   methods: {
@@ -34,9 +39,9 @@ export default {
 
 <template>
   <div class="l-eternity-milestone-grid">
-    <div>You have {{ quantify("Eternity", eternityCount, 3) }}.</div>
+    <div>{{ t("et.milestone.youHave", "You have {0}.", quantify("Eternity", eternityCount, 3)) }}</div>
     <div>
-      Offline generation milestones are only active under certain conditions, mouse-over to see these conditions.
+      {{ offlineNoteText }}
     </div>
     <div
       v-for="row in rows"

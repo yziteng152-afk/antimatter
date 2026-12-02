@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabIcons } from "./icons";
 
@@ -45,7 +46,7 @@ export const EP = {
     icon: MultiplierTabIcons.DIVISOR("EP"),
   },
   eternityUpgrade: {
-    name: () => `Eternity Upgrade - Repeatable ${formatX(5)} EP`,
+    name: () => t("stats.mult.repeatableEternityUpgrade", "Eternity Upgrade - Repeatable {0} EP", formatX(5)),
     multValue: () => EternityUpgrade.epMult.effectOrDefault(1),
     isActive: () => PlayerProgress.eternityUnlocked() && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("eternity"),

@@ -52,7 +52,7 @@ export default {
       gapStr = `${this.currTime > ms ? "-" : "+"}${gapStr}`;
       return ms > 0
         ? `${timeStr}${showGap ? ` (${gapStr})` : ""}`
-        : "Not reached yet";
+        : this.t("stats.speedrun.notReached", "Not reached yet");
     },
     timeStyle(time) {
       const isFastest = time === [this.currTime, this.refTime, this.bestTime].filter(t => t !== 0).min();
@@ -68,15 +68,19 @@ export default {
 
 <template>
   <div :class="classObject">
-    <span class="l-milestone-title">{{ milestone.name }}</span>
-    <span :style="timeStyle(currTime)">Current run: {{ timeString(currTime) }}</span>
+    <span class="l-milestone-title">{{ tr(milestone.name) }}</span>
+    <span :style="timeStyle(currTime)">
+      {{ t("stats.speedrun.currentRun", "Current run: {0}", timeString(currTime)) }}
+    </span>
     <span
       v-if="refTime"
       :style="timeStyle(refTime)"
     >
-      Run {{ runIndices[0] }}: {{ timeString(refTime, true) }}
+      {{ t("stats.speedrun.runN", "Run {0}: {1}", runIndices[0], timeString(refTime, true)) }}
     </span>
-    <span :style="timeStyle(bestTime)">Best ({{ runIndices[1] }}): {{ timeString(bestTime, true) }}</span>
+    <span :style="timeStyle(bestTime)">
+      {{ t("stats.speedrun.bestN", "Best ({0}): {1}", runIndices[1], timeString(bestTime, true)) }}
+    </span>
   </div>
 </template>
 

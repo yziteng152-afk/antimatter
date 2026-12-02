@@ -1,5 +1,6 @@
 import { DC } from "../../constants";
 import { PlayerProgress } from "../../player-progress";
+import { t } from "../../i18n";
 
 import { MultiplierTabIcons } from "./icons";
 
@@ -11,7 +12,8 @@ import { MultiplierTabIcons } from "./icons";
 export const DT = {
   total: {
     name: "Dilated Time gain",
-    displayOverride: () => `${format(getDilationGainPerSecond().times(getGameSpeedupForDisplay()), 2, 2)}/sec`,
+    displayOverride: () => t("stats.mult.perSecond", "{0}/sec",
+      format(getDilationGainPerSecond().times(getGameSpeedupForDisplay()), 2, 2)),
     multValue: () => getDilationGainPerSecond().times(getGameSpeedupForDisplay()),
     isActive: () => PlayerProgress.realityUnlocked() ||
       (PlayerProgress.dilationUnlocked() && getDilationGainPerSecond().gt(0)),

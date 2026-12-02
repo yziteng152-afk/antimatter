@@ -22,12 +22,14 @@ export default {
   computed: {
     infoTooltip() {
       return this.isLaitela
-        ? "The physics of this Reality do not allow Black Hole Inversion"
-        : "Black Hole must be paused to activate Inversion";
+        ? this.t("hdr.bh.inversionTooltipPhysics",
+          "The physics of this Reality do not allow Black Hole Inversion")
+        : this.t("hdr.bh.inversionTooltipPause", "Black Hole must be paused to activate Inversion");
     },
     reqLockText() {
-      return `Inversion strength cannot be modified due to Lock for
-        "${ImaginaryUpgrade(24).name}"`;
+      return this.t("hdr.bh.inversionLocked",
+        'Inversion strength cannot be modified due to Lock for "{0}"',
+        this.tr(ImaginaryUpgrade(24).name));
     }
   },
   methods: {
@@ -68,8 +70,11 @@ export default {
       class="l-black-hole-sliders"
     >
       <b>
-        Inverted Black Hole divides game speed by {{ format(negativeBHDivisor, 2, 2) }}.
-        (Currently {{ isInverted ? "active" : "inactive" }}<span
+        {{ t("hdr.bh.invertedDivides", "Inverted Black Hole divides game speed by {0}.",
+             format(negativeBHDivisor, 2, 2)) }}
+        ({{ isInverted
+          ? t("hdr.bh.currentlyActive", "Currently active")
+          : t("hdr.bh.currentlyInactive", "Currently inactive") }}<span
           v-if="negativeSlider !== 0 && !isInverted"
           :ach-tooltip="infoTooltip"
         >
@@ -89,8 +94,9 @@ export default {
         {{ reqLockText }}
       </div>
       <br>
-      Inverting the Black Hole only affects its own speedup, no other upgrades or effects, although
-      it will also indirectly affect the Effarig Game speed power effect.
+      {{ t("hdr.bh.inversionNote",
+           "Inverting the Black Hole only affects its own speedup, no other upgrades or effects, " +
+             "although it will also indirectly affect the Effarig Game speed power effect.") }}
     </div>
   </div>
 </template>

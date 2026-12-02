@@ -35,9 +35,9 @@ export default {
       </template>
       <template #dropdown>
         <div class="c-pelle-strike-dropdown">
-          <span>Penalty: {{ strike.penalty }}</span>
+          <span>{{ t("cel3.strike.penalty", "Penalty: {0}", strike.penalty) }}</span>
           <br>
-          <span>Reward: {{ strikeReward }}</span>
+          <span>{{ t("cel3.strike.reward", "Reward: {0}", strikeReward) }}</span>
         </div>
       </template>
     </ExpandingControlBox>

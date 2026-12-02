@@ -54,10 +54,10 @@ export default {
     @click="handleClick"
   >
     <span>
-      ... you ... have great potential ...
+      {{ t("ts.study.enslaved.potential", "... you ... have great potential ...") }}
       <br>
       <br>
-      Cost: {{ format(-enslavedTT) }} Time Theorems
+      {{ t("ts.study.enslaved.cost", "Cost: {0} Time Theorems", format(-enslavedTT)) }}
     </span>
   </button>
 </template>

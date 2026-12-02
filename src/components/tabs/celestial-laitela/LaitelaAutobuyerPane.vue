@@ -25,18 +25,18 @@ export default {
   computed: {
     autobuyStr() {
       return this.maxAutobuy === 4
-        ? "ON (all DMD)"
-        : `ON (max. DMD ${this.maxAutobuy})`;
+        ? this.t("cel2.laitela.auto.onAllDmd", "ON (all DMD)")
+        : this.t("cel2.laitela.auto.onMaxDmd", "ON (max. DMD {0})", this.maxAutobuy);
     },
     autoAscendStr() {
       return this.maxAutoAscend === 4
-        ? "ON (all DMD)"
-        : `ON (max. DMD ${this.maxAutoAscend})`;
+        ? this.t("cel2.laitela.auto.onAllDmd", "ON (all DMD)")
+        : this.t("cel2.laitela.auto.onMaxDmd", "ON (max. DMD {0})", this.maxAutoAscend);
     },
     autoSingularityStr() {
       return this.autoSingularityFactor === 1
-        ? "At Cap"
-        : `Cap ${formatX(this.autoSingularityFactor, 2, 2)}`;
+        ? this.t("cel2.laitela.auto.atCap", "At Cap")
+        : this.t("cel2.laitela.auto.cap", "Cap {0}", formatX(this.autoSingularityFactor, 2, 2));
     },
   },
   watch: {
@@ -82,28 +82,28 @@ export default {
       v-if="hasDimension"
       v-model="dimension"
       class="c-laitela-automation-toggle"
-      label="Auto-buy DMD:"
+      :label="t('cel2.laitela.auto.buyDmd', 'Auto-buy DMD:')"
       :on="autobuyStr"
     />
     <PrimaryToggleButton
       v-if="hasAscension"
       v-model="ascension"
       class="c-laitela-automation-toggle"
-      label="Auto-Ascend:"
+      :label="t('cel2.laitela.auto.ascend', 'Auto-Ascend:')"
       :on="autoAscendStr"
     />
     <PrimaryToggleButton
       v-if="hasSingularity"
       v-model="singularity"
       class="c-laitela-automation-toggle"
-      label="Auto-Singularity:"
+      :label="t('cel2.laitela.auto.singularity', 'Auto-Singularity:')"
       :on="autoSingularityStr"
     />
     <PrimaryToggleButton
       v-if="hasAnnihilated"
       v-model="annihilation"
       class="c-laitela-automation-toggle"
-      label="Auto-Annihilation:"
+      :label="t('cel2.laitela.auto.annihilation', 'Auto-Annihilation:')"
     />
   </div>
 </template>

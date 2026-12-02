@@ -37,7 +37,8 @@ export default {
   },
   computed: {
     name() {
-      return `${DarkMatterDimension(this.tier).shortDisplayName} Dark Matter Dimension`;
+      return this.t("cel2.laitela.dmd.name", "{1} Dark Matter Dimension",
+        this.tier, DarkMatterDimension(this.tier).shortDisplayName);
     },
     ascensionText() {
       return `(⯅${formatInt(this.ascension)})`;
@@ -69,35 +70,41 @@ export default {
       const line1 = this.hoverOverAscension ? `<b>${str}</b>` : str;
 
       let line2;
-      if (this.isIntervalCapped) line2 = this.hoverOverAscension ? "On ascend ➜" : "Ascend!";
-      else line2 = `Cost: ${this.formatDMCost(this.intervalCost)} DM`;
+      if (this.isIntervalCapped) {
+        line2 = this.hoverOverAscension
+          ? this.t("cel2.laitela.dmd.onAscend", "On ascend ➜")
+          : this.t("cel2.laitela.dmd.ascend", "Ascend!");
+      } else {
+        line2 = this.t("cel2.laitela.dmd.costDM", "Cost: {0} DM", this.formatDMCost(this.intervalCost));
+      }
       return ` ${line1}<br>${line2}`;
     },
     darkMatterText() {
       const dm = this.powerDM.times(this.hoverOverAscension ? this.powerDMPerAscension : 1);
-      const str = `DM ${formatX(dm, 2, 2)}`;
+      const str = this.t("cel2.laitela.dmd.dm", "DM {0}", formatX(dm, 2, 2));
       const line1 = this.hoverOverAscension ? `<b>${str}</b>` : str;
 
       const ascMult = this.powerDMPerAscension * this.interval / this.intervalAfterAscension;
       const line2 = this.hoverOverAscension
-        ? `${formatX(ascMult, 2, 2)} / sec`
-        : `Cost: ${this.formatDMCost(this.powerDMCost)} DM`;
+        ? this.t("cel2.laitela.dmd.perSec", "{0} / sec", formatX(ascMult, 2, 2))
+        : this.t("cel2.laitela.dmd.costDM", "Cost: {0} DM", this.formatDMCost(this.powerDMCost));
       return `${line1}<br>${line2}`;
     },
     darkEnergyText() {
       const de = this.powerDE * (this.hoverOverAscension ? POWER_DE_PER_ASCENSION : 1);
-      const str = `DE +${format(de, 2, 4)}`;
+      const str = this.t("cel2.laitela.dmd.de", "DE +{0}", format(de, 2, 4));
       const line1 = this.hoverOverAscension ? `<b>${str}</b>` : str;
       const ascMult = POWER_DE_PER_ASCENSION * this.interval / this.intervalAfterAscension;
       const line2 = this.hoverOverAscension
-        ? `${formatX(ascMult, 2, 2)} / sec`
-        : `Cost: ${this.formatDMCost(this.powerDECost)} DM`;
+        ? this.t("cel2.laitela.dmd.perSec", "{0} / sec", formatX(ascMult, 2, 2))
+        : this.t("cel2.laitela.dmd.costDM", "Cost: {0} DM", this.formatDMCost(this.powerDECost));
       return `${line1}<br>${line2}`;
     },
     ascensionTooltip() {
-      return `Interval is capped at ${formatInt(DarkMatterDimension(this.tier).intervalPurchaseCap)}ms.
-        Ascension multiplies interval by ${formatInt(this.intervalAscensionBump)},
-        DM by ${formatInt(this.powerDMPerAscension)}, and DE by ${formatInt(POWER_DE_PER_ASCENSION)}.`;
+      return this.t("cel2.laitela.dmd.ascensionTooltip",
+        "Interval is capped at {0}ms. Ascension multiplies interval by {1}, DM by {2}, and DE by {3}.",
+        formatInt(DarkMatterDimension(this.tier).intervalPurchaseCap), formatInt(this.intervalAscensionBump),
+        formatInt(this.powerDMPerAscension), formatInt(POWER_DE_PER_ASCENSION));
     }
   },
   methods: {
@@ -166,8 +173,8 @@ export default {
       {{ name }}<span v-if="hasAscended"> {{ ascensionText }}</span>: {{ format(amount, 2) }}
     </div>
     <div>
-      Average gain: {{ format(productionPerSecond, 2, 2) }}/s
-      (+{{ formatPercents(percentPerSecond, 2, 2) }}/s)
+      {{ t("cel2.laitela.dmd.averageGain", "Average gain: {0}/s (+{1}/s)",
+           format(productionPerSecond, 2, 2), formatPercents(percentPerSecond, 2, 2)) }}
     </div>
     <div class="c-dark-matter-dimension-buttons">
       <button
@@ -198,13 +205,14 @@ export default {
       </button>
     </div>
     <div v-if="interval > 200">
-      Tick: {{ formatInt(timer) }} ms ({{ formatPercents(timerPercent, 1) }})
+      {{ t("cel2.laitela.dmd.tick", "Tick: {0} ms ({1})", formatInt(timer), formatPercents(timerPercent, 1)) }}
     </div>
     <div v-else>
-      {{ format(1000 / interval, 2, 2) }} ticks / sec
+      {{ t("cel2.laitela.dmd.ticksPerSec", "{0} ticks / sec", format(1000 / interval, 2, 2)) }}
     </div>
     <div>
-      Dark Energy: {{ format(darkEnergyPerSecond, 2, 4) }}/s ({{ formatPercents(portionDE, 1) }} of total)
+      {{ t("cel2.laitela.dmd.darkEnergy", "Dark Energy: {0}/s ({1} of total)",
+           format(darkEnergyPerSecond, 2, 4), formatPercents(portionDE, 1)) }}
     </div>
   </div>
 </template>

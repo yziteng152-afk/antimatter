@@ -52,13 +52,13 @@ export default {
     },
     TTgenRateText() {
       if (this.theoremGeneration.lt(1 / 3600)) {
-        return `one TT every ${TimeSpan.fromSeconds(
-          this.theoremGeneration.reciprocal().toNumber()).toStringShort(false)}`;
+        return this.t("ts.ttShop.oneTTEvery", "one TT every {0}",
+          TimeSpan.fromSeconds(this.theoremGeneration.reciprocal().toNumber()).toStringShort(false));
       }
       if (this.theoremGeneration.lt(0.1)) {
-        return `${format(this.theoremGeneration.times(3600), 2, 2)} TT/hour`;
+        return this.t("ts.ttShop.ttPerHour", "{0} TT/hour", format(this.theoremGeneration.times(3600), 2, 2));
       }
-      return `${format(this.theoremGeneration, 2, 2)} TT/sec`;
+      return this.t("ts.ttShop.ttPerSec", "{0} TT/sec", format(this.theoremGeneration, 2, 2));
     },
     totalTimeTheoremText() {
       return `${quantify("total Time Theorem", this.totalTimeTheorems, 2, 2, this.formatTimeTheoremType)}`;
@@ -70,7 +70,13 @@ export default {
       };
     },
     saveLoadText() {
-      return this.$viewModel.shiftDown ? "Save:" : "Load:";
+      return this.$viewModel.shiftDown
+        ? this.t("ts.ttShop.save", "Save:")
+        : this.t("ts.ttShop.load", "Load:");
+    },
+    ttGenTooltip() {
+      return this.t("ts.ttShop.genTooltip",
+        "This shows TT generation by default and total TT if you hold shift. Check this box to swap this behavior.");
     },
     shopBottomRowHeightStyle() {
       return {
@@ -175,8 +181,7 @@ export default {
             <span
               v-if="hasTTGen"
               class="checkbox-margin"
-              ach-tooltip="This shows TT generation by default and total TT if you hold shift.
-                Check this box to swap this behavior."
+              :ach-tooltip="ttGenTooltip"
             >
               <input
                 v-model="invertTTgenDisplay"
@@ -187,10 +192,10 @@ export default {
               >
             </span>
             <span v-if="showTTGen">
-              You are gaining {{ TTgenRateText }}.
+              {{ t("ts.ttShop.gaining", "You are gaining {0}.", TTgenRateText) }}
             </span>
             <span v-else>
-              You have {{ totalTimeTheoremText }}.
+              {{ t("ts.ttShop.have", "You have {0}.", totalTimeTheoremText) }}
             </span>
           </div>
         </div>
@@ -224,13 +229,13 @@ export default {
             class="o-tt-top-row-button c-tt-buy-button c-tt-buy-button--unlocked"
             @click="buyMaxTheorems"
           >
-            Buy max
+            {{ t("ts.ttShop.buyMax", "Buy max") }}
           </button>
           <PrimaryToggleButton
             v-if="!minimized && hasTTAutobuyer"
             v-model="isAutobuyerOn"
             class="o-tt-autobuyer-button c-tt-buy-button c-tt-buy-button--unlocked"
-            label="Auto:"
+            :label="t('ts.ttShop.auto', 'Auto:')"
           />
         </div>
       </div>

@@ -1,10 +1,12 @@
+import { t } from "../../i18n";
+
 import { MultiplierTabIcons } from "./icons";
 
 // See index.js for documentation
 export const AM = {
   total: {
     name: "Antimatter Production",
-    displayOverride: () => `${format(Currency.antimatter.productionPerSecond, 2, 2)}/sec`,
+    displayOverride: () => t("stats.mult.perSecond", "{0}/sec", format(Currency.antimatter.productionPerSecond, 2, 2)),
     multValue: () => new Decimal(Currency.antimatter.productionPerSecond).clampMin(1),
     isActive: true,
     overlay: ["<i class='fas fa-atom' />"],

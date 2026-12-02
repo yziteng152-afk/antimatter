@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 
 export const effarigUnlocks = {
   adjuster: {
@@ -41,26 +42,30 @@ export const effarigUnlocks = {
     id: 4,
     label: "Infinity",
     get description() {
-      return ` Replicanti cap is multiplied by a value based on Infinities
+      return t("cel1.effarig.unlock.infinity",
+        ` Replicanti cap is multiplied by a value based on Infinities
         Infinities increase your max Replicanti Galaxies
-        Base Infinity Point gain is capped at ${format(DC.E200)} in Effarig's Reality
-        Each type of Infinity Point multiplier is capped at ${format(DC.E50)} in Effarig's Reality`;
+        Base Infinity Point gain is capped at {0} in Effarig's Reality
+        Each type of Infinity Point multiplier is capped at {1} in Effarig's Reality`,
+        format(DC.E200), format(DC.E50));
     },
   },
   eternity: {
     id: 5,
     label: "Eternity",
     get description() {
-      return ` Eternities generates Infinities
+      return t("cel1.effarig.unlock.eternity",
+        ` Eternities generates Infinities
         Infinity Points are no longer limited in any way in Effarig's Reality
-        You have unlocked The Nameless Ones`;
+        You have unlocked The Nameless Ones`);
     },
   },
   reality: {
     id: 6,
     label: "Reality",
     get description() {
-      return " You have unlocked Effarig Glyphs (You may equip at most one and some effects are mutually exclusive)";
+      return t("cel1.effarig.unlock.reality",
+        " You have unlocked Effarig Glyphs (You may equip at most one and some effects are mutually exclusive)");
     },
   }
 };

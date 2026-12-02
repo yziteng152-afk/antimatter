@@ -1,4 +1,5 @@
 <script>
+import { isChinese } from "@/core/i18n";
 import { LAITELA_UPGRADE_DIRECTION } from "@/core/secret-formula";
 
 export default {
@@ -67,25 +68,31 @@ export default {
     },
     completionsDisplay() {
       const maxStr = Number.isFinite(this.limit) ? formatInt(this.maxCompletions) : "∞";
-      return `${formatInt(this.completions)}/${maxStr} ${pluralize("completion", this.completions)}`;
+      const unit = isChinese()
+        ? this.t("unit.completion", "completions")
+        : pluralize("completion", this.completions);
+      return `${formatInt(this.completions)}/${maxStr} ${unit}`;
     },
     progressDisplay() {
       const condenseCount = this.remainingSingularities / this.singularitiesPerCondense;
       let thisSingularityTime, extraTime, timeText;
       switch (this.milestoneMode) {
         case SINGULARITY_MILESTONE_RESOURCE.SINGULARITIES:
-          return `In ${quantify("Singularity", this.remainingSingularities, 2)}`;
+          return this.t("cel2.laitela.ms.inSing", "In {0}",
+            quantify("Singularity", this.remainingSingularities, 2));
         case SINGULARITY_MILESTONE_RESOURCE.CONDENSE_COUNT:
-          return `Condense ${quantify("time", condenseCount, 2, 2)}`;
+          return this.t("cel2.laitela.ms.condense", "Condense {0}", quantify("time", condenseCount, 2, 2));
         case SINGULARITY_MILESTONE_RESOURCE.MANUAL_TIME:
           thisSingularityTime = Math.clampMin(0, this.currentCondenseTime);
           extraTime = Math.ceil(condenseCount - 1) * this.baseCondenseTime;
-          return `In ${TimeSpan.fromSeconds(thisSingularityTime + extraTime).toStringShort()} (manual)`;
+          return this.t("cel2.laitela.ms.inTimeManual", "In {0} (manual)",
+            TimeSpan.fromSeconds(thisSingularityTime + extraTime).toStringShort());
         case SINGULARITY_MILESTONE_RESOURCE.AUTO_TIME:
           thisSingularityTime = Math.clampMin(0, this.currentCondenseTime + this.autoCondenseDelay);
           extraTime = Math.ceil(condenseCount - 1) * (this.baseCondenseTime + this.autoCondenseDelay);
-          timeText = `In ${TimeSpan.fromSeconds(thisSingularityTime + extraTime).toStringShort()}`;
-          return this.autoSingActive ? timeText : `Auto-Singularity is OFF`;
+          timeText = this.t("cel2.laitela.ms.inTime", "In {0}",
+            TimeSpan.fromSeconds(thisSingularityTime + extraTime).toStringShort());
+          return this.autoSingActive ? timeText : this.t("cel2.laitela.autoSingOff", "Auto-Singularity is OFF");
         default:
           throw new Error("Unrecognized Singularity Milestone mode");
       }
@@ -98,7 +105,7 @@ export default {
       this.isMaxed = this.milestone.isMaxed;
       this.progressToNext = this.milestone.progressToNext;
       this.remainingSingularities = this.milestone.remainingSingularities;
-      this.description = this.milestone.description;
+      this.description = this.tr(this.milestone.description);
       this.effectDisplay = this.milestone.effectDisplay;
       this.isUnique = this.milestone.isUnique;
       if (!this.isUnique && !this.isMaxed) this.nextEffectDisplay = this.milestone.nextEffectDisplay;

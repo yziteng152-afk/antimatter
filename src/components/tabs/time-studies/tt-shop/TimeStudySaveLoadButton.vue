@@ -74,7 +74,7 @@ export default {
         GameUI.notify.eternity(this.t("notify.timeStudy.presetLoaded", "{0} loaded from slot {1}",
           presetName, this.saveslot));
       } else {
-        Modal.message.show("This Time Study list currently contains no Time Studies.");
+        Modal.message.show(this.t("ts.preset.empty", "This Time Study list currently contains no Time Studies."));
       }
     },
     respecAndLoad() {
@@ -88,7 +88,7 @@ export default {
     deletePreset() {
       this.hideContextMenu();
       if (this.preset.studies) Modal.studyString.show({ id: this.saveslot - 1, deleting: true });
-      else Modal.message.show("This Time Study list currently contains no Time Studies.");
+      else Modal.message.show(this.t("ts.preset.empty", "This Time Study list currently contains no Time Studies."));
     },
     handleExport() {
       this.hideContextMenu();
@@ -119,7 +119,7 @@ export default {
     </template>
     <template #menu>
       <div class="l-tt-save-load-btn__menu c-tt-save-load-btn__menu">
-        <span ach-tooltip="Set a custom name (up to 4 ASCII characters)">
+        <span :ach-tooltip="t('ts.preset.renameTooltip', 'Set a custom name (up to 4 ASCII characters)')">
           <input
             type="text"
             size="4"
@@ -134,26 +134,26 @@ export default {
           class="l-tt-save-load-btn__menu-item c-tt-save-load-btn__menu-item"
           @click="edit"
         >
-          Edit
+          {{ t("ts.preset.edit", "Edit") }}
         </div>
         <div
           class="l-tt-save-load-btn__menu-item c-tt-save-load-btn__menu-item"
           @click="handleExport"
         >
-          Export
+          {{ t("ts.preset.export", "Export") }}
         </div>
         <div
           class="l-tt-save-load-btn__menu-item c-tt-save-load-btn__menu-item"
           @click="save"
         >
-          Save
+          {{ t("ts.preset.save", "Save") }}
         </div>
         <div class="l-tt-save-load-btn__menu-item">
           <div
             class="c-tt-save-load-btn__menu-item"
             @click="load"
           >
-            Load
+            {{ t("ts.preset.load", "Load") }}
           </div>
           <div class="c-tt-save-load-btn__menu-item__hover-options">
             <div
@@ -163,7 +163,7 @@ export default {
               }"
               @click="respecAndLoad"
             >
-              Respec and Load
+              {{ t("ts.preset.respecAndLoad", "Respec and Load") }}
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default {
           class="l-tt-save-load-btn__menu-item c-tt-save-load-btn__menu-item"
           @click="deletePreset"
         >
-          Delete
+          {{ t("ts.preset.delete", "Delete") }}
         </div>
       </div>
     </template>

@@ -37,7 +37,8 @@ export default {
       };
     },
     questionmarkTooltip() {
-      return "The score of a Glyph is its rarity percentage, plus the specified amount for each effect it has.";
+      return this.t("real.autosac.tooltip",
+        "The score of a Glyph is its rarity percentage, plus the specified amount for each effect it has.");
     },
     // This is an absolute value limit (ie. it's allowed to go negative down to negative this value)
     weightInputLimit() {
@@ -87,7 +88,8 @@ export default {
         >
           ?
         </div>
-        <b> Threshold score</b> (rarity % + effect scores)
+        <b> {{ t("real.autosac.threshold", "Threshold score") }}</b>
+        {{ t("real.autosac.thresholdSuffix", "(rarity % + effect scores)") }}
       </div>
       <input
         ref="scoreThreshold"
@@ -109,7 +111,7 @@ export default {
         class="c-auto-sac-type-tab__effect-desc l-auto-sac-type-tab__effect-desc"
         :style="descStyle"
       >
-        {{ effect.genericDesc }}
+        {{ tr(effect.genericDesc) }}
       </div>
       <input
         type="number"

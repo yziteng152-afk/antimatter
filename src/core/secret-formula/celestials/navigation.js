@@ -1,3 +1,4 @@
+import { t, tr } from "../../i18n";
 import { DC } from "../../constants";
 import wordShift from "../../word-shift";
 
@@ -13,8 +14,11 @@ export function vUnlockProgress(index) {
 
 export function vUnlockLegendLabel(complete, index) {
   const db = Object.values(GameDatabase.celestials.v.mainUnlock).find(e => e.id === index);
-  if (complete >= 1) return `${db.name} condition for V`;
-  return `Reach ${db.format(db.resource())} / ${db.format(db.requirement)} ${db.name}.`;
+  if (complete >= 1) {
+    return t("cel1.nav.vConditionDone", "{0} condition for V", tr(db.name));
+  }
+  return t("cel1.nav.vConditionProgress", "Reach {0} / {1} {2}.",
+    db.format(db.resource()), db.format(db.requirement), tr(db.name));
 }
 
 // Angle is defined/rescaled so that 0 is the first rift, 4 is the last one, and all 5 are equally spaced around
@@ -241,7 +245,7 @@ export const celestialNavigation = {
         text: () => {
           const rm = Teresa.pouredAmount;
           const cost = TeresaUnlocks.run.price;
-          return `Pour ${format(rm, 2)} / ${format(cost, 2)} RM`;
+          return t("cel1.nav.pourRM", "Pour {0} / {1} RM", format(rm, 2), format(cost, 2));
         },
         angle: 135,
         diagonal: 16,
@@ -304,7 +308,8 @@ export const celestialNavigation = {
           const cost = TeresaUnlocks.shop.price;
           return [
             "Teresa's Perk Point Shop",
-            `Pour ${format(rm, 2)} / ${format(cost, 2)} Reality Machines`
+            t("cel1.nav.pourRealityMachines", "Pour {0} / {1} Reality Machines",
+              format(rm, 2), format(cost, 2))
           ];
         },
         angle: -35,
@@ -339,7 +344,8 @@ export const celestialNavigation = {
           const cost = TeresaUnlocks.effarig.price;
           return [
             "Effarig",
-            `Pour ${format(rm, 2)} / ${format(cost, 2)} Reality Machines`
+            t("cel1.nav.pourRealityMachines", "Pour {0} / {1} Reality Machines",
+              format(rm, 2), format(cost, 2))
           ];
         },
         angle: -135,
@@ -376,7 +382,8 @@ export const celestialNavigation = {
           const cost = EffarigUnlock.run.cost;
           return [
             "Unlock Effarig's Reality",
-            `Reach ${format(rs, 2)} / ${format(cost, 2)} Relic Shards`
+            t("cel1.nav.reachRelicShards", "Reach {0} / {1} Relic Shards",
+              format(rs, 2), format(cost, 2))
           ];
         },
         angle: 75,
@@ -415,7 +422,7 @@ export const celestialNavigation = {
           const am = Effarig.isRunning ? Currency.antimatter.value : 0;
           return [
             "Effarig's Infinity",
-            `Reach ${format(am, 2)} / ${format(Number.MAX_VALUE, 2)}`,
+            t("cel1.nav.reach", "Reach {0} / {1}", format(am, 2), format(Number.MAX_VALUE, 2)),
             "Antimatter inside Effarig's Reality."
           ];
         },
@@ -456,7 +463,7 @@ export const celestialNavigation = {
           const ip = Effarig.isRunning ? Currency.infinityPoints.value : 0;
           return [
             "Effarig's Eternity",
-            `Reach ${format(ip, 2)} / ${format(Number.MAX_VALUE, 2)}`,
+            t("cel1.nav.reach", "Reach {0} / {1}", format(ip, 2), format(Number.MAX_VALUE, 2)),
             "Infinity Points inside Effarig's Reality."
           ];
         },
@@ -508,7 +515,7 @@ export const celestialNavigation = {
           const goal = DC.E4000;
           return [
             "Effarig's Reality",
-            `Reach ${format(ep, 2)} / ${format(goal, 2)}`,
+            t("cel1.nav.reach", "Reach {0} / {1}", format(ep, 2), format(goal, 2)),
             "Eternity Points inside Effarig's Reality."
           ];
         },
@@ -586,7 +593,8 @@ export const celestialNavigation = {
           const goal = 5000;
           return [
             "Break a chain",
-            `Reach Glyph level ${formatInt(Math.min(player.records.bestReality.glyphLevel, goal))}/${formatInt(goal)}`
+            t("cel1.nav.reachGlyphLevel", "Reach Glyph level {0}/{1}",
+              formatInt(Math.min(player.records.bestReality.glyphLevel, goal)), formatInt(goal))
           ];
         },
         angle: -45,
@@ -631,7 +639,8 @@ export const celestialNavigation = {
           const goal = 100;
           return [
             "Break a chain",
-            `Reach Glyph rarity ${formatPercents(complete * goal / 100, 1)}/${formatPercents(goal / 100, 1)}`
+            t("cel1.nav.reachGlyphRarity", "Reach Glyph rarity {0}/{1}",
+              formatPercents(complete * goal / 100, 1), formatPercents(goal / 100, 1))
           ];
         },
         angle: 45,
@@ -675,7 +684,7 @@ export const celestialNavigation = {
           const goal = DC.E4000;
           return [
             "The Nameless Ones' Reality",
-            `Reach ${format(ep, 2)} / ${format(goal, 2)}`,
+            t("cel1.nav.reach", "Reach {0} / {1}", format(ep, 2), format(goal, 2)),
             "Eternity Points inside The Nameless Ones' Reality."
           ];
         },
@@ -719,7 +728,8 @@ export const celestialNavigation = {
           const galaxies = player.requirementChecks.infinity.noAD8 ? player.galaxies : 0;
           return [
             "V's unlock Achievement",
-            `Reach ${formatInt(galaxies)} / ${formatInt(goal)} Antimatter Galaxies without buying`,
+            t("cel1.nav.vGalaxiesWithoutAD8", "Reach {0} / {1} Antimatter Galaxies without buying",
+              formatInt(galaxies), formatInt(goal)),
             "8th Antimatter Dimensions in your current Infinity"
           ];
         },
@@ -920,12 +930,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[0].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[0].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[0].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: -135,
@@ -956,12 +969,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[1].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[1].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[1].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: 20,
@@ -992,12 +1008,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[2].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[2].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[2].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: 315,
@@ -1028,12 +1047,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[3].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[3].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[3].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: 135,
@@ -1064,12 +1086,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[4].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[4].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[4].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: 60,
@@ -1100,12 +1125,15 @@ export const celestialNavigation = {
       },
       legend: {
         text: complete => {
-          const name = VRunUnlocks.all[5].config.name;
-          if (complete >= 1) return `V-Achievement "${name}"`;
+          const name = tr(VRunUnlocks.all[5].config.name);
+          if (complete >= 1) {
+            return t("cel1.nav.vAchievementDone", "V-Achievement \"{0}\"", name);
+          }
           const completions = VRunUnlocks.all[5].completions;
           return [
             "V-Achievement",
-            `Reach ${formatInt(completions)} / ${formatInt(6)} completions in ${name}.`
+            t("cel1.nav.vAchievementProgress", "Reach {0} / {1} completions in {2}.",
+              formatInt(completions), formatInt(6), name)
           ];
         },
         angle: 260,
@@ -1211,7 +1239,10 @@ export const celestialNavigation = {
         text: complete => {
           const unlocked = Ra.pets.teresa.level;
           const level = Ra.pets.effarig.level;
-          if (complete < 1) return `Ra's Teresa Memory level ${unlocked} / ${formatInt(8)}`;
+          if (complete < 1) {
+            return t("cel1.nav.raMemoryUnlocked", "Ra's {0} Memory level {1} / {2}",
+              tr("Teresa"), unlocked, formatInt(8));
+          }
           if (level === 25) return `Ra's Effarig Memories have all been returned`;
           return [
             "Ra's Effarig Memory level",
@@ -1262,7 +1293,10 @@ export const celestialNavigation = {
         text: complete => {
           const unlocked = Ra.pets.effarig.level;
           const level = Ra.pets.enslaved.level;
-          if (complete < 1) return `Ra's Effarig Memory level ${unlocked} / ${formatInt(8)}`;
+          if (complete < 1) {
+            return t("cel1.nav.raMemoryUnlocked", "Ra's {0} Memory level {1} / {2}",
+              tr("Effarig"), unlocked, formatInt(8));
+          }
           if (level === 25) return `Ra's Nameless Memories have all been returned`;
           return [
             "Ra's Nameless Memory level",
@@ -1313,7 +1347,10 @@ export const celestialNavigation = {
         text: complete => {
           const unlocked = Ra.pets.enslaved.level;
           const level = Ra.pets.v.level;
-          if (complete < 1) return `Ra's Nameless Memory level ${unlocked} / ${formatInt(8)}`;
+          if (complete < 1) {
+            return t("cel1.nav.raMemoryUnlocked", "Ra's {0} Memory level {1} / {2}",
+              tr("Nameless"), unlocked, formatInt(8));
+          }
           if (level === 25) return `Ra's V Memories have all been returned`;
           return [
             "Ra's V Memory level",
@@ -1515,20 +1552,23 @@ export const celestialNavigation = {
           const goal = dim.adjustedStartingCost;
           if (complete >= 1) return [
             dmdText,
-            `Dark Matter ${format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2)} / ${format(goal)}`
+            t("cel1.nav.darkMatter", "Dark Matter {0} / {1}",
+              format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2), format(goal))
           ];
 
           const upgrade = dim.unlockUpgrade;
           if (upgrade.isAvailableForPurchase) return [
             dmdText,
-            `Imaginary Machines
-            ${format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 1 : 2)}
-            / ${format(upgrade.cost, 1)}`
+            t("cel1.nav.imaginaryMachines", `Imaginary Machines
+            {0}
+            / {1}`,
+            format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 1 : 2),
+            format(upgrade.cost, 1))
           ];
 
           if (player.celestials.laitela.fastestCompletion > 30 && Laitela.difficultyTier < 0) return [
             dmdText,
-            `Beat Lai'tela's Reality in less that ${format(30)} seconds`
+            t("cel1.nav.beatLaitela", "Beat Lai'tela's Reality in less that {0} seconds", format(30))
           ];
           return [
             dmdText,
@@ -1613,15 +1653,18 @@ export const celestialNavigation = {
           const goal = dim.adjustedStartingCost;
           if (complete >= 1) return [
             dmdText,
-            `Dark Matter ${format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2)} / ${format(goal)}`
+            t("cel1.nav.darkMatter", "Dark Matter {0} / {1}",
+              format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2), format(goal))
           ];
 
           const upgrade = dim.unlockUpgrade;
           if (upgrade.isAvailableForPurchase) return [
             dmdText,
-            `Imaginary Machines
-            ${format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 0 : 2)}
-            / ${format(upgrade.cost)}`
+            t("cel1.nav.imaginaryMachines", `Imaginary Machines
+            {0}
+            / {1}`,
+            format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 0 : 2),
+            format(upgrade.cost))
           ];
 
           if (!player.auto.singularity.isActive) return [
@@ -1632,7 +1675,7 @@ export const celestialNavigation = {
 
           return [
             dmdText,
-            `Automatically Condense ${format(20)} Singularities at once`,
+            t("cel1.nav.autoCondense", "Automatically Condense {0} Singularities at once", format(20)),
             `${format(Math.clampMax(Singularity.singularitiesGained, 20))} / ${format(20)}`
           ];
         },
@@ -1685,21 +1728,24 @@ export const celestialNavigation = {
           const goal = dim.adjustedStartingCost;
           if (complete >= 1) return [
             dmdText,
-            `Dark Matter ${format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2)} / ${format(goal)}`
+            t("cel1.nav.darkMatter", "Dark Matter {0} / {1}",
+              format(Currency.darkMatter.max.min(goal), dim.isUnlocked ? 0 : 2), format(goal))
           ];
 
           const upgrade = dim.unlockUpgrade;
           if (upgrade.isAvailableForPurchase) return [
             dmdText,
-            `Imaginary Machines
-            ${format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 1 : 2)}
-            / ${format(upgrade.cost, 1)}`
+            t("cel1.nav.imaginaryMachines", `Imaginary Machines
+            {0}
+            / {1}`,
+            format(Math.min(upgrade.currency.value, upgrade.cost), upgrade.canBeBought ? 1 : 2),
+            format(upgrade.cost, 1))
           ];
 
           const allGalaxies = Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies;
           return [
             dmdText,
-            `Have ${format(80000)} total Galaxies`,
+            t("cel1.nav.totalGalaxies", "Have {0} total Galaxies", format(80000)),
             `${format(Math.clampMax(allGalaxies, 80000))} / ${format(80000)}`
           ];
         },
@@ -1773,7 +1819,8 @@ export const celestialNavigation = {
             "Destabilize Lai'tela's Reality",
             "To the point where you cannot",
             "use any Dimensions",
-            `${format(Laitela.difficultyTier)} / ${format(8)} Dimensions disabled`
+            t("cel1.nav.dimsDisabled", "{0} / {1} Dimensions disabled",
+              format(Laitela.difficultyTier), format(8))
           ];
           return [
             "Completely destabilized",
@@ -1829,7 +1876,8 @@ export const celestialNavigation = {
               "The Celestial of Antimatter"
             ];
           }
-          let laitelaString = `${format(Currency.eternityPoints.value)} / ${format("1e4000")} EP`;
+          let laitelaString = t("cel1.nav.pelleEP", "{0} / {1} EP",
+            format(Currency.eternityPoints.value), format("1e4000"));
           if (!Laitela.isRunning || Laitela.difficultyTier !== 8 || Glyphs.activeWithoutCompanion.length > 1) {
             laitelaString = "Lai'tela's Reality is still intact";
           } else if (ImaginaryUpgrade(25).isAvailableForPurchase) {
@@ -1883,8 +1931,10 @@ export const celestialNavigation = {
             Achievements.prePelleRows.length];
           const alchemy = [AlchemyResources.all.countWhere(r => r.capped), AlchemyResources.all.length];
           return [
-            `Complete ${formatInt(achievements[0])} / ${formatInt(achievements[1])} rows of Achievements`,
-            `Fill ${formatInt(alchemy[0])} / ${formatInt(alchemy[1])} Alchemy Resources`,
+            t("cel1.nav.pelleRows", "Complete {0} / {1} rows of Achievements",
+              formatInt(achievements[0]), formatInt(achievements[1])),
+            t("cel1.nav.pelleAlchemy", "Fill {0} / {1} Alchemy Resources",
+              formatInt(alchemy[0]), formatInt(alchemy[1])),
           ];
         },
         angle: 290,
@@ -1921,7 +1971,8 @@ export const celestialNavigation = {
       legend: {
         text: () => [
           "Galaxy Generator:",
-          `${format(GalaxyGenerator.generatedGalaxies, 2)} / ${format(GalaxyGenerator.generationCap, 2)} Galaxies`
+          t("cel1.nav.pelleGalaxies", "{0} / {1} Galaxies",
+            format(GalaxyGenerator.generatedGalaxies, 2), format(GalaxyGenerator.generationCap, 2))
         ],
         angle: 290,
         diagonal: 40,

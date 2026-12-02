@@ -1,4 +1,6 @@
 <script>
+import { t } from "@/core/i18n";
+
 import ImaginaryUpgradeButton from "./ImaginaryUpgradeButton";
 
 export default {
@@ -16,8 +18,9 @@ export default {
   },
   computed: {
     upgrades: () => ImaginaryUpgrades.all,
-    lockTooltip: () => `Requirement locks only prevent manual and automated actions. Any related upgrades
-      will not be disabled and may still cause requirements to be failed.`,
+    lockTooltip: () => t("real2.imaginary.lockTooltip",
+      "Requirement locks only prevent manual and automated actions. Any related upgrades will not be " +
+        "disabled and may still cause requirements to be failed."),
   },
   methods: {
     update() {
@@ -36,25 +39,47 @@ export default {
 <template>
   <div class="l-reality-upgrade-grid">
     <div class="c-cap-text">
-      Your Machine cap is <span class="c-reality-tab__reality-machines">{{ capStr }}</span>.
+      {{ t("real2.imaginary.capPrefix", "Your Machine cap is") }} <span
+        class="c-reality-tab__reality-machines"
+      >{{ capStr }}</span>{{ t("real2.imaginary.capSuffix", ".") }}
     </div>
     <div class="c-info-text">
-      You have reached the limits of Reality and cannot hold more than {{ format(capRM) }} Reality Machines.
+      {{
+        t("real2.imaginary.limit",
+          "You have reached the limits of Reality and cannot hold more than {0} Reality Machines.",
+          format(capRM))
+      }}
       <br>
-      Machines gained in excess of {{ format(baseRMCap) }} will raise the maximum amount of Imaginary Machines
-      you can have.
+      {{
+        t("real2.imaginary.excess",
+          "Machines gained in excess of {0} will raise the maximum amount of Imaginary Machines you can have.",
+          format(baseRMCap))
+      }}
       <br>
-      Imaginary Machines are gained passively over time up to the cap, but gain slows down exponentially
-      as you approach the cap.
+      {{
+        t("real2.imaginary.passive",
+          "Imaginary Machines are gained passively over time up to the cap, but gain slows down " +
+            "exponentially as you approach the cap.")
+      }}
       <br>
-      Every {{ formatInt(scaleTime) }} seconds the difference in iM between your current amount and the cap
-      will be cut in half.
+      {{
+        t("real2.imaginary.halving",
+          "Every {0} seconds the difference in iM between your current amount and the cap will be cut in half.",
+          formatInt(scaleTime))
+      }}
       <br>
       <br>
-      The first two rows of upgrades can be purchased endlessly and the rest of the upgrades are one-time upgrades
-      with requirements.
+      {{
+        t("real2.imaginary.rows",
+          "The first two rows of upgrades can be purchased endlessly and the rest of the upgrades are " +
+            "one-time upgrades with requirements.")
+      }}
       <br>
-      Upgrades here have the same gameplay and visual behavior as Reality Upgrades, but cost Imaginary Machines instead.
+      {{
+        t("real2.imaginary.behavior",
+          "Upgrades here have the same gameplay and visual behavior as Reality Upgrades, but cost " +
+            "Imaginary Machines instead.")
+      }}
       <span :ach-tooltip="lockTooltip">
         <i class="fas fa-question-circle" />
       </span>

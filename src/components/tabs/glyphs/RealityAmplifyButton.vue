@@ -11,10 +11,11 @@ export default {
   }),
   computed: {
     tooltip() {
-      if (this.isDoomed) return "You cannot amplify a Doomed Reality";
-      if (this.isDisabled) return "You cannot amplify Celestial Realities";
+      if (this.isDoomed) return this.t("real.amplify.tooltip.doomed", "You cannot amplify a Doomed Reality");
+      if (this.isDisabled) return this.t("real.amplify.tooltip.celestial", "You cannot amplify Celestial Realities");
       if (!this.canAmplify) {
-        return "Store more real time or complete the Reality faster to amplify";
+        return this.t("real.amplify.tooltip.notEnough",
+          "Store more real time or complete the Reality faster to amplify");
       }
       return null;
     },
@@ -51,16 +52,16 @@ export default {
     @click="toggleActive"
   >
     <div v-if="isDoomed">
-      You cannot amplify Doomed Realities.
+      {{ t("real.amplify.doomed", "You cannot amplify Doomed Realities.") }}
     </div>
     <div v-else-if="canAmplify">
-      <span v-if="isActive">Will be amplified:</span>
-      <span v-else>Amplify this Reality:</span>
+      <span v-if="isActive">{{ t("real.amplify.will", "Will be amplified:") }}</span>
+      <span v-else>{{ t("real.amplify.willNot", "Amplify this Reality:") }}</span>
       <br>
-      All rewards ×{{ formatInt(ratio) }}
+      {{ t("real.amplify.rewards", "All rewards ×{0}", formatInt(ratio)) }}
     </div>
     <div v-else>
-      Not enough stored real time to amplify.
+      {{ t("real.amplify.notEnough", "Not enough stored real time to amplify.") }}
     </div>
   </button>
 </template>

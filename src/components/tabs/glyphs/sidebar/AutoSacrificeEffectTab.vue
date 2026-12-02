@@ -34,9 +34,10 @@ export default {
       };
     },
     questionmarkTooltip() {
-      return `Glyph score is rarity, minus ${formatInt(200)} for every missing effect.
-        Glyphs with less than the specified rarity are sacrificed. Additional effects
-        beyond ones specified will not increase Glyph score.`;
+      return this.t("real.autosac.effectTooltip",
+        "Glyph score is rarity, minus {0} for every missing effect. Glyphs with less than the specified rarity " +
+        "are sacrificed. Additional effects beyond ones specified will not increase Glyph score.",
+        formatInt(200));
     }
   },
   methods: {
@@ -62,7 +63,7 @@ export default {
       >
         ?
       </span>
-      Selected Glyphs will have at least
+      {{ t("real.autosac.effectIntro", "Selected Glyphs will have at least") }}
       <input
         ref="effectCount"
         type="number"
@@ -72,7 +73,9 @@ export default {
         :value="effectCount"
         @blur="setEffectCount"
       >
-      effects total, which must include <i>all</i> of the following effects:
+      {{ t("real.autosac.effectIntroSuffix", "effects total, which must include") }}
+      <i>{{ t("real.autosac.all", "all") }}</i>
+      {{ t("real.autosac.effectIntroEnd", "of the following effects:") }}
     </div>
     <div
       v-for="effect in effects"
@@ -86,7 +89,7 @@ export default {
         :style="descStyle"
       />
     </div>
-    Click to toggle individual effects on/off
+    {{ t("real.autosac.clickToggle", "Click to toggle individual effects on/off") }}
   </div>
 </template>
 

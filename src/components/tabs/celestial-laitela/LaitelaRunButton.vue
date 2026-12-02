@@ -19,8 +19,9 @@ export default {
   },
   computed: {
     completionTime() {
-      if (this.tierNotCompleted) return "Not completed at this tier";
-      return `Fastest Completion: ${TimeSpan.fromSeconds(this.realityTime).toStringShort()}`;
+      if (this.tierNotCompleted) return this.t("cel2.laitela.notCompletedTier", "Not completed at this tier");
+      return this.t("cel2.laitela.fastestCompletion", "Fastest Completion: {0}",
+        TimeSpan.fromSeconds(this.realityTime).toStringShort());
     },
     runEffects() {
       return GameDatabase.celestials.descriptions[5].effects().split("\n");
@@ -42,7 +43,7 @@ export default {
     },
     startRun() {
       if (this.isDoomed) return;
-      Modal.celestials.show({ name: "Lai'tela's", number: 5 });
+      Modal.celestials.show({ name: this.t("cel2.laitela.possessive", "Lai'tela's"), number: 5 });
     },
     classObject() {
       return {
@@ -65,7 +66,7 @@ export default {
 <template>
   <button :class="classObject()">
     <span :class="{ 'o-pelle-disabled': isDoomed }">
-      <b>Start Lai'tela's Reality</b>
+      <b>{{ t("cel2.laitela.startReality", "Start Lai'tela's Reality") }}</b>
     </span>
     <div
       :class="runButtonClassObject()"
@@ -73,17 +74,18 @@ export default {
     />
     <div v-if="realityReward > 1">
       <b>
-        All Dark Matter multipliers are {{ formatX(realityReward, 2, 2) }} higher.
+        {{ t("cel2.laitela.rewardHigher", "All Dark Matter multipliers are {0} higher.",
+             formatX(realityReward, 2, 2)) }}
       </b>
       <span v-if="maxDimTier > 0">
         <br><br>
         {{ completionTime }}
         <br>
         <span v-if="maxDimTier <= 7">
-          <b>Highest active dimension: {{ formatInt(maxDimTier) }}</b>
+          <b>{{ t("cel2.laitela.highestActiveDim", "Highest active dimension: {0}", formatInt(maxDimTier)) }}</b>
         </span>
         <br><br>
-        Glyph Set:
+        {{ t("cel2.laitela.glyphSet", "Glyph Set:") }}
         <GlyphSetPreview
           text="Fastest Destabilization Glyph Set"
           :text-hidden="true"
@@ -94,10 +96,11 @@ export default {
       <span v-else>
         <br>
         <b>
-          You also gain an additional {{ formatX(8) }} Dark Energy.
+          {{ t("cel2.laitela.alsoDarkEnergy", "You also gain an additional {0} Dark Energy.", formatX(8)) }}
         </b>
         <br><br>
-        Lai'tela's Reality has been fully destabilized and cannot have its reward further improved.
+        {{ t("cel2.laitela.fullyDestabilized",
+             "Lai'tela's Reality has been fully destabilized and cannot have its reward further improved.") }}
       </span>
       <br>
     </div>

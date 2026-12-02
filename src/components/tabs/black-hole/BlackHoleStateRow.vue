@@ -42,18 +42,18 @@ export default {
 
 <template>
   <h3 v-if="isUnlocked">
-    {{ description }} State:
+    {{ t("hdr.bh.stateLabel", "{0} State:", description) }}
     <template v-if="isPermanent">
-      Permanently Active
+      {{ t("hdr.bh.permanentlyActive", "Permanently Active") }}
     </template>
     <template v-else-if="isActive">
-      Active ({{ nextChange }} remaining)
+      {{ t("hdr.bh.activeRemaining", "Active ({0} remaining)", nextChange) }}
     </template>
     <template v-else-if="id === 2 && isCharged">
-      Charged (Activates with Black Hole 1, {{ nextChange }} remaining)
+      {{ t("hdr.bh.charged", "Charged (Activates with Black Hole 1, {0} remaining)", nextChange) }}
     </template>
     <template v-else>
-      Inactive (Activation in {{ nextChange }})
+      {{ t("hdr.bh.inactiveIn", "Inactive (Activation in {0})", nextChange) }}
     </template>
   </h3>
 </template>

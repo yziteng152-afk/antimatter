@@ -19,7 +19,7 @@ export default {
       return this.unlock.pet.id;
     },
     petName() {
-      return this.unlock.pet.name;
+      return this.tr(this.unlock.pet.name);
     },
     icon() {
       return this.unlock.displayIcon;
@@ -40,7 +40,7 @@ export default {
       const unlock = this.unlock;
       this.isUnlocked = unlock.isUnlocked;
       this.level = unlock.level;
-      this.description = unlock.reward;
+      this.description = this.trNorm(unlock.reward);
     }
   }
 };
@@ -53,7 +53,7 @@ export default {
     />
     <div class="c-ra-pet-upgrade__tooltip">
       <div class="c-ra-pet-upgrade__tooltip__name">
-        {{ petName }} Level {{ formatInt(level) }}
+        {{ t("cel2.ra.pet.upgradeLevel", "{0} Level {1}", petName, formatInt(level)) }}
       </div>
       <div
         class="c-ra-pet-upgrade__tooltip__description"

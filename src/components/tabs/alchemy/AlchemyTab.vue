@@ -199,21 +199,23 @@ export default {
         class="o-primary-btn--subtab-option"
         @click="showAlchemyHowTo"
       >
-        Click for alchemy info
+        {{ t("cel2.alchemy.infoButton", "Click for alchemy info") }}
       </PrimaryButton>
       <PrimaryButton
         v-if="!isDoomed"
         class="o-primary-btn--subtab-option"
         @click="toggleAllReactions"
       >
-        {{ allReactionsDisabled ? "Enable" : "Disable" }} all reactions
+        {{ allReactionsDisabled
+          ? t("cel2.alchemy.enableAllReactions", "Enable all reactions")
+          : t("cel2.alchemy.disableAllReactions", "Disable all reactions") }}
       </PrimaryButton>
       <PrimaryButton
         v-if="realityCreationVisible"
         :class="realityGlyphCreationClass"
         onclick="Modal.realityGlyph.show()"
       >
-        View Reality Glyph creation
+        {{ t("cel2.alchemy.viewRealityGlyph", "View Reality Glyph creation") }}
       </PrimaryButton>
     </div>
     <AlchemyResourceInfo
@@ -221,12 +223,14 @@ export default {
       :resource="infoResource"
     />
     <br>
-    Glyphs can now be refined using your Glyph filter in the Glyphs tab.
+    {{ t("cel2.alchemy.refineHint", "Glyphs can now be refined using your Glyph filter in the Glyphs tab.") }}
     <br>
-    When refining a Glyph, it will only give you resources up to a cap
-    of {{ formatX(capFactor) }} its highest refinement value.
+    {{ t("cel2.alchemy.capFactor",
+         "When refining a Glyph, it will only give you resources up to a cap of {0} its highest refinement value.",
+         formatX(capFactor)) }}
     <span v-if="reactionsAvailable">
-      Reactions trigger once every time you Reality, unaffected by amplification from stored real time.
+      {{ t("cel2.alchemy.reactionsHint",
+           "Reactions trigger once every time you Reality, unaffected by amplification from stored real time.") }}
     </span>
     <div
       class="l-alchemy-circle"

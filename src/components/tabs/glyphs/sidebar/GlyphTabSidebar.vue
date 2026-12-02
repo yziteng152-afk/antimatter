@@ -65,28 +65,28 @@ export default {
         :class="sidebarClass(sidebarEnum.INVENTORY_MANAGEMENT)"
         @click="setSidebarState(sidebarEnum.INVENTORY_MANAGEMENT)"
       >
-        Manage Inventory
+        {{ t("real.sidebar.manage", "Manage Inventory") }}
       </button>
       <button
         v-if="unlockedFilter"
         :class="sidebarClass(sidebarEnum.FILTER_SETTINGS)"
         @click="setSidebarState(sidebarEnum.FILTER_SETTINGS)"
       >
-        Glyph Filter
+        {{ t("real.sidebar.filter", "Glyph Filter") }}
       </button>
       <button
         v-if="unlockedSets"
         :class="sidebarClass(sidebarEnum.SAVED_SETS)"
         @click="setSidebarState(sidebarEnum.SAVED_SETS)"
       >
-        Glyph Presets
+        {{ t("real.sidebar.presets", "Glyph Presets") }}
       </button>
       <button
         v-if="unlockedAlchemy"
         :class="sidebarClass(sidebarEnum.SACRIFICE_TYPE)"
         @click="setSidebarState(sidebarEnum.SACRIFICE_TYPE)"
       >
-        Sacrifice Type
+        {{ t("real.sidebar.sacrificeType", "Sacrifice Type") }}
       </button>
     </div>
     <GlyphInventoryManagementPanel

@@ -11,10 +11,14 @@ export default {
   },
   computed: {
     resetText() {
-      if (this.isDoomed) return "Start this Armageddon over";
-      if (this.isInCelestialReality && !this.resetCelestial) return "Exit this Celestial early";
-      if (this.isInCelestialReality && this.resetCelestial) return "Restart this Celestial";
-      return "Start this Reality over";
+      if (this.isDoomed) return this.t("real.reset.doomed", "Start this Armageddon over");
+      if (this.isInCelestialReality && !this.resetCelestial) {
+        return this.t("real.reset.exitCelestial", "Exit this Celestial early");
+      }
+      if (this.isInCelestialReality && this.resetCelestial) {
+        return this.t("real.reset.restartCelestial", "Restart this Celestial");
+      }
+      return this.t("real.reset.reality", "Start this Reality over");
     },
   },
   methods: {

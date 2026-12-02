@@ -1,0 +1,100 @@
+/* eslint-disable max-len */
+// 天界导航/特蕾莎/埃法里格/无名者/V（数据原文 tr 对照）。
+// key 必须与英文原文逐字符一致。
+export const zhCel1Text = {
+  // ---------------------------------------------------------------- 天界导航：节点图例
+  "Teresa's Reality": "特蕾莎的现实",
+  "Teresa's Perk Point Shop": "特蕾莎的特权点数商店",
+  "Effarig's Shop": "埃法里格的商店",
+  "Unlock Effarig's Reality": "解锁埃法里格的现实",
+  "Effarig's Infinity": "埃法里格的无限",
+  "Antimatter inside Effarig's Reality.": "埃法里格现实中的反物质。",
+  "Effarig's Eternity": "埃法里格的永恒",
+  "Infinity Points inside Effarig's Reality.": "埃法里格现实中的无限点数。",
+  "Eternity Points inside Effarig's Reality.": "埃法里格现实中的永恒点数。",
+  "Nameless": "无名者",
+  "Glyph level chain has been broken": "符文等级之链已被打破",
+  "Glyph rarity chain has been broken": "符文稀有度之链已被打破",
+  "Break a chain": "打破一条链",
+  "The Nameless Ones' Reality": "无名者的现实",
+  "Eternity Points inside The Nameless Ones' Reality.": "无名者现实中的永恒点数。",
+  "V's Reality": "V 的现实",
+  "V's unlock Achievement": "V 的解锁成就",
+  "8th Antimatter Dimensions in your current Infinity": "当前无限中的第 8 反物质维度",
+  "V-Achievement": "V 成就",
+  "Ra's Reality": "拉的现实",
+  "Ra's Teresa Memory level": "拉对特蕾莎的记忆等级",
+  "Ra's Teresa Memories have all been returned": "拉对特蕾莎的记忆已全部归还",
+  "Ra's Effarig Memory level": "拉对埃法里格的记忆等级",
+  "Ra's Effarig Memories have all been returned": "拉对埃法里格的记忆已全部归还",
+  "Ra's Nameless Memory level": "拉对无名者的记忆等级",
+  "Ra's Nameless Memories have all been returned": "拉对无名者的记忆已全部归还",
+  "Ra's V Memory level": "拉对 V 的记忆等级",
+  "Ra's V Memories have all been returned": "拉对 V 的记忆已全部归还",
+  "Lai'tela's Reality": "莱特拉的现实",
+  "The limits of Reality Machines bind you": "现实机器的极限束缚着你",
+  "The Power of Infinity Dimensions": "无限维度之力",
+  "blocks your path.": "阻挡了你的道路。",
+  "2nd Dark Matter Dimension": "第 2 暗物质维度",
+  "3rd Dark Matter Dimension": "第 3 暗物质维度",
+  "4th Dark Matter Dimension": "第 4 暗物质维度",
+  "Beat Lai'tela's Reality": "通关莱特拉的现实",
+  "Obtain a Singularity": "获得一个奇点",
+  "Condense your Dark Energy": "凝聚你的暗能量",
+  "Into a Singularity": "化为奇点",
+  "Unlock Automatic Singularities": "解锁自动奇点",
+  "Annihilate your": "湮灭你的",
+  "Destabilize Lai'tela's Reality": "使莱特拉的现实失稳",
+  "To the point where you cannot": "直到你无法",
+  "use any Dimensions": "使用任何维度",
+  "Completely destabilized": "彻底失稳",
+  "Unlock Pelle": "解锁佩勒",
+  "The Celestial of Antimatter": "反物质天界",
+  "Lai'tela's Reality is still intact": "莱特拉的现实仍然完好",
+  "Lai'tela's Reality has been destroyed": "莱特拉的现实已被摧毁",
+  "Doomed Reality": "毁灭现实",
+  "Doom your Reality": "让你的现实走向毁灭",
+  "Galaxy Generator:": "星系生成器：",
+
+  // ---------------------------------------------------------------- 天界导航：台词历史按钮
+  "Teresa's Quotes": "特蕾莎的引言",
+  "Effarig's Quotes": "埃法里格的引言",
+  "The Nameless Ones' Quotes": "无名者的引言",
+  "V's Quotes": "V 的引言",
+  "Ra's Quotes": "拉的引言",
+  "Lai'tela's Quotes": "莱特拉的引言",
+  "Pelle's Quotes": "佩勒的引言",
+
+  // ---------------------------------------------------------------- V：数据静态串
+  "Unlock V, The Celestial Of Achievements": "解锁 V，成就天界",
+  "Antimatter Dimension power based on total Space Theorems.": "根据空间定理总数提高反物质维度幂。",
+  "Achievement multiplier reduces Auto-EC completion time.": "成就倍率降低自动永恒挑战的完成时间。",
+  "Unlock the ability to Automatically Purge Glyphs on Reality.": "解锁在现实时自动清除符文的功能。",
+  "Achievement multiplier affects Black Hole power.": "成就倍率影响黑洞威力。",
+  "You can spend Perk Points to reduce the goal requirement of all tiers of each V-Achievement.": "你可以消耗特权点数来降低每项 V 成就所有层级的目标要求。",
+
+  // ---------------------------------------------------------------- 无名者：提示
+  "The Nameless Ones want to help, but the help takes a while.": "无名者想要帮忙，但帮忙需要时间。",
+  "That's odd, the Automatic Eternity Challenge perk seems to be having some trouble working properly.": "奇怪，自动永恒挑战特权似乎运作得不太正常。",
+  "Infinity seems to be more broken than usual in this Reality, but is that even fixable?": "在这个现实中，无限似乎比平常更残缺，但这真的能修好吗？",
+  "Some Challenges are harder, but also boost something in exchange. I wonder if there's a Challenge that's just strictly better than normal here.": "有些挑战更难，但会作为交换提供某种加成。我在想，这里是否存在某个纯粹比平常更好的挑战。",
+  "Is there a way to get Antimatter Galaxies without 8th Antimatter Dimensions?": "有没有办法在不使用第 8 反物质维度的情况下获得反物质星系？",
+  "Time Study 12? What's that?": "时间研究 12？那是什么？",
+  "It seems like certain parts of this Reality erode away if you wait long enough.": "似乎只要等得足够久，这个现实的某些部分就会逐渐侵蚀消失。",
+  "Could I possibly use one Challenge to get around a restriction in another Challenge?": "我能否用某个挑战来绕过另一个挑战中的限制？",
+
+  // ---------------------------------------------------------------- 无名者：商店提示条件（静态部分）
+  "Tried to Fix Infinity, but instead found and clicked the FEEL ETERNITY button": "尝试修复无限，却找到并点击了「感受永恒」按钮",
+  "Used Challenge 10 to get more than one Antimatter Galaxy with 6th Antimatter Dimensions": "使用挑战 10，以第 6 反物质维度获得不止一个反物质星系",
+  "Discharged to have more than a year of game time this Reality": "通过释放，使本次现实的游戏时间超过一年",
+  "Entered Challenge 10 while already inside of Eternity Challenge 6": "在已处于永恒挑战 6 中时进入挑战 10",
+
+  // ---------------------------------------------------------------- 无名者：符文提示
+  "Infinity and Dilation Glyphs seem confined too tightly to be useful at all.": "无限符文与膨胀符文似乎被限制得太紧，完全派不上用场。",
+  "Power and Time Glyphs are particularly strong here.": "力量符文与时间符文在这里格外强大。",
+  // 这条提示原文是多行模板字符串，渲染时经 trNorm 归一化空白后匹配，故 key 为归一化后的单行形式。
+  "Effarig Glyphs are only useful with the right effects, but you can complete the Reality without one. A Replication Glyph is very helpful, but it's not strictly necessary or quite as strong as Power and Time.": "埃法里格符文只有搭配正确的效果才有用，但没有它你也能完成这个现实。复制符文很有帮助，但它并非必需，也没有力量与时间符文那么强。",
+
+  // ---------------------------------------------------------------- 特权商店（静态项）
+  "Fill all empty slots in your inventory with Music Glyphs": "用音乐符文填满你物品栏中所有空位",
+};

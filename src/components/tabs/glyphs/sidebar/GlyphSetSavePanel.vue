@@ -20,11 +20,11 @@ export default {
   },
   computed: {
     questionmarkTooltip() {
-      return `Glyph Presets work like Time Study Loadouts, allowing you to equip a
-        full set of previously-saved Glyphs`;
+      return this.t("real.setsave.tooltip",
+        "Glyph Presets work like Time Study Loadouts, allowing you to equip a full set of previously-saved Glyphs");
     },
     noSet() {
-      return `No Glyph Preset saved in this slot`;
+      return this.t("real.setsave.noSet", "No Glyph Preset saved in this slot");
     },
   },
   watch: {
@@ -57,8 +57,8 @@ export default {
       this.glyphSets = player.reality.glyphs.sets.map(g => Glyphs.copyForRecords(g.glyphs));
     },
     setName(id) {
-      const name = this.names[id] === "" ? "" : `: ${this.names[id]}`;
-      return `Glyph Preset #${id + 1}${name}`;
+      const name = this.names[id] === "" ? "" : this.t("real.setsave.nameSuffix", ": {0}", this.names[id]);
+      return this.t("real.setsave.setName", "Glyph Preset #{0}{1}", String(id + 1), name);
     },
     saveGlyphSet(id) {
       if (!this.hasEquipped || player.reality.glyphs.sets[id].glyphs.length) return;
@@ -173,7 +173,8 @@ export default {
     },
     loadingTooltip(set) {
       return this.setLengthValid(set) && this.hasEquipped
-        ? "This set may not load properly because you already have some Glyphs equipped"
+        ? this.t("real.setsave.loadTooltip",
+          "This set may not load properly because you already have some Glyphs equipped")
         : null;
     },
     glyphSetKey(set, index) {
@@ -192,31 +193,32 @@ export default {
       ?
     </span>
     <div class="l-glyph-set-save__header">
-      When loading a preset, try to match the following attributes. "Exact" will only equip Glyphs
-      identical to the ones in the preset. The other settings will, loosely speaking, allow "better" Glyphs to be
-      equipped in their place.
+      {{ t("real.setsave.header",
+           "When loading a preset, try to match the following attributes. \"Exact\" will only equip Glyphs " +
+             "identical to the ones in the preset. The other settings will, loosely speaking, allow \"better\" " +
+             "Glyphs to be equipped in their place.") }}
     </div>
     <div class="c-glyph-set-save-container">
       <ToggleButton
         v-model="effects"
         class="c-glyph-set-save-setting-button"
-        label="Effects:"
-        on="Including"
-        off="Exact"
+        :label="t('real.setsave.effects', 'Effects:')"
+        :on="t('real.setsave.including', 'Including')"
+        :off="t('real.setsave.exact', 'Exact')"
       />
       <ToggleButton
         v-model="level"
         class="c-glyph-set-save-setting-button"
-        label="Level:"
-        on="Increased"
-        off="Exact"
+        :label="t('real.setsave.level', 'Level:')"
+        :on="t('real.setsave.increased', 'Increased')"
+        :off="t('real.setsave.exact', 'Exact')"
       />
       <ToggleButton
         v-model="rarity"
         class="c-glyph-set-save-setting-button"
-        label="Rarity:"
-        on="Increased"
-        off="Exact"
+        :label="t('real.setsave.rarity', 'Rarity:')"
+        :on="t('real.setsave.increased', 'Increased')"
+        :off="t('real.setsave.exact', 'Exact')"
       />
     </div>
     <div
@@ -235,13 +237,13 @@ export default {
         />
       </div>
       <div class="c-glyph-single-set-save-flexbox">
-        <div ach-tooltip="Set a custom name (up to 20 characters)">
+        <div :ach-tooltip="t('real.setsave.nameTooltip', 'Set a custom name (up to 20 characters)')">
           <input
             :id="id"
             type="text"
             size="20"
             maxlength="20"
-            placeholder="Custom set name"
+            :placeholder="t('real.setsave.namePlaceholder', 'Custom set name')"
             class="c-glyph-sets-save-name__input"
             :value="names[id]"
             @blur="nicknameBlur"
@@ -253,7 +255,7 @@ export default {
             :class="{'c-glyph-set-save-button--unavailable': !hasEquipped || set.length}"
             @click="saveGlyphSet(id)"
           >
-            Save
+            {{ t("real.setsave.save", "Save") }}
           </button>
           <button
             v-tooltip="loadingTooltip(set)"
@@ -261,14 +263,14 @@ export default {
             :class="{'c-glyph-set-save-button--unavailable': !setLengthValid(set)}"
             @click="loadGlyphSet(set, id)"
           >
-            Load
+            {{ t("real.setsave.load", "Load") }}
           </button>
           <button
             class="c-glyph-set-save-button"
             :class="{'c-glyph-set-save-button--unavailable': !set.length}"
             @click="deleteGlyphSet(id)"
           >
-            Delete
+            {{ t("real.setsave.delete", "Delete") }}
           </button>
         </div>
       </div>

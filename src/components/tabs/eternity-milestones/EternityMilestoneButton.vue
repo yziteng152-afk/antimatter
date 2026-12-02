@@ -58,14 +58,16 @@ export default {
     class="l-eternity-milestone"
   >
     <span class="o-eternity-milestone__goal">
-      {{ quantifyInt("Eternity", eternities) }}:
+      {{ t("et.milestone.goal", "{0}:", quantifyInt("Eternity", eternities)) }}
     </span>
     <button
       v-tooltip="activeCondition"
       :class="rewardClassObject"
     >
       <span :class="{ 'o-pelle-disabled': isUseless }">
-        {{ reward }} {{ (isLocked && !isReached) ? "(Locked behind a Pelle Upgrade)" : "" }}
+        {{ reward }}{{ (isLocked && !isReached)
+          ? t("et.milestone.lockedPelle", " (Locked behind a Pelle Upgrade)")
+          : "" }}
       </span>
     </button>
   </div>

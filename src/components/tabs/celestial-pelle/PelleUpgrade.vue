@@ -48,7 +48,9 @@ export default {
     },
     effectText() {
       if (!this.config.formatEffect) return false;
-      const prefix = this.isCapped ? "Capped:" : "Currently:";
+      const prefix = this.isCapped
+        ? this.t("cel3.upgrade.capped", "Capped:")
+        : this.t("cel3.upgrade.currently", "Currently:");
       const formattedEffect = x => this.config.formatEffect(this.config.effect(x));
       const value = formattedEffect(this.purchases);
       const next = (!this.isCapped && this.hovering)
@@ -58,7 +60,9 @@ export default {
     },
     timeEstimate() {
       if (!this.hasTimeEstimate || !this.hasRemnants) return null;
-      if (this.notAffordable) return "Never affordable due to Generated Galaxy cap";
+      if (this.notAffordable) {
+        return this.t("cel3.upgrade.neverAffordable", "Never affordable due to Generated Galaxy cap");
+      }
       return this.currentTimeEstimate;
     },
     hasTimeEstimate() {

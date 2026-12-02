@@ -21,28 +21,35 @@ export default {
     suggestions() {
       const arr = [];
       if (this.purchasableTS > 0) {
-        arr.push(`Purchase more Time Studies (${formatInt(this.purchasableTS)} available)`);
+        arr.push(this.t("real.reminder.moreTS",
+          "Purchase more Time Studies ({0} available)", formatInt(this.purchasableTS)));
       }
       if (this.missingAchievements > 0) {
-        arr.push(`Complete the rest of your Achievements (${formatInt(this.missingAchievements)} left)`);
+        arr.push(this.t("real.reminder.achievements",
+          "Complete the rest of your Achievements ({0} left)", formatInt(this.missingAchievements)));
       }
       if (this.unpurchasedDilationUpgrades > 0) {
-        arr.push(`Purchase the remaining Dilation Upgrades (${formatInt(this.unpurchasedDilationUpgrades)} left)`);
+        arr.push(this.t("real.reminder.dilationUpgrades",
+          "Purchase the remaining Dilation Upgrades ({0} left)", formatInt(this.unpurchasedDilationUpgrades)));
       }
       if (this.currLog10EP > 1.3 * this.cheapestLog10TD) {
-        arr.push(`Purchase more TDs (cheapest: ${format(Decimal.pow10(this.cheapestLog10TD))} EP)`);
+        arr.push(this.t("real.reminder.moreTD",
+          "Purchase more TDs (cheapest: {0} EP)", format(Decimal.pow10(this.cheapestLog10TD))));
       }
       if (this.currLog10EP > 1.3 * this.multEPLog10Cost) {
-        arr.push(`Purchase more ${formatX(5)} EP (cost: ${format(Decimal.pow10(this.multEPLog10Cost))} EP)`);
+        arr.push(this.t("real.reminder.moreEP",
+          "Purchase more {0} EP (cost: {1} EP)", formatX(5), format(Decimal.pow10(this.multEPLog10Cost))));
       }
       if (this.ecCount < 60) {
-        arr.push(`Finish the rest of your ECs (Done: ${formatInt(this.ecCount)}/${formatInt(60)})`);
+        arr.push(this.t("real.reminder.ecs",
+          "Finish the rest of your ECs (Done: {0}/{1})", formatInt(this.ecCount), formatInt(60)));
       }
       if (!this.hasDilated) {
-        arr.push("Perform a Dilated Eternity");
+        arr.push(this.t("real.reminder.dilatedEternity", "Perform a Dilated Eternity"));
       }
       if (this.availableCharges > 0) {
-        arr.push(`Charge more Infinity Upgrades (${formatInt(this.availableCharges)} available)`);
+        arr.push(this.t("real.reminder.charges",
+          "Charge more Infinity Upgrades ({0} available)", formatInt(this.availableCharges)));
       }
       return arr;
     },
@@ -59,7 +66,14 @@ export default {
       };
     },
     clickText() {
-      return `(click to ${this.isExpanded ? "collapse" : "expand"})`;
+      return this.isExpanded
+        ? this.t("real.reminder.clickCollapse", "(click to collapse)")
+        : this.t("real.reminder.clickExpand", "(click to expand)");
+    },
+    suggestionCountText() {
+      return this.suggestions.length === 1
+        ? this.t("real.reminder.thingOne", "1 thing")
+        : this.t("real.reminder.thingMany", "{0} things", formatInt(this.suggestions.length));
     },
     realityReminderClass() {
       return {
@@ -108,15 +122,16 @@ export default {
     @click="clicked"
   >
     <span v-if="!canReality">
-      You still need to unlock Reality in the Time Study Tree.
+      {{ t("real.reminder.needReality", "You still need to unlock Reality in the Time Study Tree.") }}
     </span>
     <span v-else-if="suggestions.length === 0">
-      Ready to Reality! You have unlocked every available upgrade within this Reality.
+      {{ t("real.reminder.ready",
+           "Ready to Reality! You have unlocked every available upgrade within this Reality.") }}
     </span>
     <span v-else>
       <i :class="dropDownIconClass" />
-      You have {{ quantifyInt("thing", suggestions.length) }}
-      you may want to do before Reality. {{ clickText }}
+      {{ t("real.reminder.havePrefix", "You have {0} you may want to do before Reality.", suggestionCountText) }}
+      {{ clickText }}
       <div
         v-if="isExpanded"
         class="l-suggestions"

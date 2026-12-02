@@ -31,9 +31,9 @@ export default {
     class="l-reality-upgrade-btn c-reality-upgrade-btn c-reality-upgrade-btn--black-hole-unlock"
     @click="unlock"
   >
-    Unleash the Black Hole
+    {{ t("hdr.bh.unleash", "Unleash the Black Hole") }}
     <br>
-    Cost: {{ formatInt(100) }} Reality Machines
+    {{ t("hdr.bh.unlockCost", "Cost: {0} Reality Machines", formatInt(100)) }}
   </button>
 </template>
 

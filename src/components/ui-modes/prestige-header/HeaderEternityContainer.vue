@@ -39,10 +39,12 @@ export default {
       v-if="showEP"
       class="c-eternity-points"
     >
-      You have
+      {{ t("header.youHave", "You have") }}
       <span class="c-game-header__ep-amount">{{ format(eternityPoints, 2) }}</span>
-      {{ pluralize("Eternity Point", eternityPoints) }}.
-      <span v-if="showNextEP">(Next EP at {{ format(nextEP, 1) }} IP)</span>
+      {{ t("hdr.eternityPointsUnit", "{0}.", pluralize("Eternity Point", eternityPoints)) }}
+      <span v-if="showNextEP">
+        {{ t("hdr.eternity.nextEP", "(Next EP at {0} IP)", format(nextEP, 1)) }}
+      </span>
     </div>
     <UnlockInfinityDimButton />
     <EternityButton />

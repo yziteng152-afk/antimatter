@@ -1,4 +1,5 @@
 import { DC } from "../../constants";
+import { t } from "../../i18n";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
@@ -11,8 +12,8 @@ export const tickspeed = {
       const tickRate = Tickspeed.perSecond;
       const activeDims = MultiplierTabHelper.activeDimCount("AD");
       const dimString = MultiplierTabHelper.pluralizeDimensions(activeDims);
-      return `${format(tickRate, 2, 2)}/sec on ${formatInt(activeDims)} ${dimString}
-        ➜ ${formatX(tickRate.pow(activeDims), 2, 2)}`;
+      return t("stats.mult.tickspeedOnDimensions", "{0}/sec on {1} {2} ➜ {3}",
+        format(tickRate, 2, 2), formatInt(activeDims), dimString, formatX(tickRate.pow(activeDims), 2, 2));
     },
     // This is necessary to make multValue entries from the other props scale properly, which are also all pow10
     // due to the multiplier tab splitting up entries logarithmically
@@ -34,7 +35,7 @@ export const tickspeed = {
         Achievement(66),
         Achievement(83)
       );
-      return `${format(val, 2, 2)}/sec`;
+      return t("stats.mult.perSecond", "{0}/sec", format(val, 2, 2));
     },
     multValue: () => new Decimal.pow10(100 * MultiplierTabHelper.decomposeTickspeed().base),
     isActive: () => [36, 45, 66, 83].some(a => Achievement(a).canBeApplied),
@@ -42,7 +43,7 @@ export const tickspeed = {
   },
   upgrades: {
     name: "Tickspeed Upgrades",
-    displayOverride: () => `${formatInt(Tickspeed.totalUpgrades)} Total`,
+    displayOverride: () => t("stats.mult.totalCount", "{0} Total", formatInt(Tickspeed.totalUpgrades)),
     multValue: () => new Decimal.pow10(100 * MultiplierTabHelper.decomposeTickspeed().tickspeed),
     isActive: true,
     icon: MultiplierTabIcons.PURCHASE("AD"),
@@ -53,7 +54,7 @@ export const tickspeed = {
       const ag = player.galaxies + GalaxyGenerator.galaxies;
       const rg = Replicanti.galaxies.total;
       const tg = player.dilation.totalTachyonGalaxies;
-      return `${formatInt(ag + rg + tg)} Total`;
+      return t("stats.mult.totalCount", "{0} Total", formatInt(ag + rg + tg));
     },
     multValue: () => new Decimal.pow10(100 * MultiplierTabHelper.decomposeTickspeed().galaxies),
     isActive: true,

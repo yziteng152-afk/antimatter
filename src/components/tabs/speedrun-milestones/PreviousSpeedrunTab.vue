@@ -58,7 +58,8 @@ export default {
     },
     spectateText() {
       return this.isSpectating
-        ? "Numbers here are unaffected by END so that you can see your final records."
+        ? this.t("stats.speedrun.spectatePreviousTimes",
+          "Numbers here are unaffected by END so that you can see your final records.")
         : null;
     }
   },
@@ -82,9 +83,24 @@ export default {
 
 <template>
   <div class="c-previous-runs">
-    <b>You have completed {{ quantify("speedrun", numRuns, 0, 0, x => x) }} prior to this playthrough.</b>
-    <b>Statistics of previous runs are below, mouseover icons for more details.</b>
-    <b>Click the magnifying glass to compare the milestones on a particular run to this run.</b>
+    <b>
+      {{
+        t("stats.speedrun.completedPrior", "You have completed {0} prior to this playthrough.",
+          quantify("speedrun", numRuns, 0, 0, x => x))
+      }}
+    </b>
+    <b>
+      {{
+        t("stats.speedrun.previousStatsHint",
+          "Statistics of previous runs are below, mouseover icons for more details.")
+      }}
+    </b>
+    <b>
+      {{
+        t("stats.speedrun.compareHint",
+          "Click the magnifying glass to compare the milestones on a particular run to this run.")
+      }}
+    </b>
     <b>{{ spectateText }}</b>
     <br>
     <div
@@ -96,7 +112,10 @@ export default {
         :class="{ 'o-primary-btn--disabled' : runPage === 0 }"
         @click="changePage(-1)"
       />
-      Showing runs {{ 10 * runPage + 1 }} to {{ 10 * (runPage + 1) }} ({{ highestIndex }} total runs)
+      {{
+        t("stats.speedrun.showingRuns", "Showing runs {0} to {1} ({2} total runs)",
+          10 * runPage + 1, 10 * (runPage + 1), highestIndex)
+      }}
       <PrimaryButton
         class="o-primary-btn--subtab-option fas fa-arrow-right"
         :class="{ 'o-primary-btn--disabled' : runPage + 1 > highestIndex / 10 }"
@@ -128,16 +147,17 @@ export default {
     <br>
     <div class="c-legend">
       <div class="c-legend-cell">
-        <span class="o-box l-milestone-none" /> Not reached this run
+        <span class="o-box l-milestone-none" /> {{ t("stats.speedrun.legend.notReached", "Not reached this run") }}
       </div>
       <div class="c-legend-cell">
-        <span class="o-box l-milestone-slow" /> Slower than comparison
+        <span class="o-box l-milestone-slow" /> {{ t("stats.speedrun.legend.slower", "Slower than comparison") }}
       </div>
       <div class="c-legend-cell">
-        <span class="o-box l-milestone-fast" /> Faster than comparison
+        <span class="o-box l-milestone-fast" /> {{ t("stats.speedrun.legend.faster", "Faster than comparison") }}
       </div>
       <div class="c-legend-cell">
-        <span class="o-box l-milestone-fastest" /> Faster than best
+        <span class="o-box l-milestone-fastest" />
+        {{ t("stats.speedrun.legend.fasterThanBest", "Faster than best") }}
       </div>
     </div>
     <div class="l-speedrun-milestone-tab">

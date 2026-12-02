@@ -38,11 +38,13 @@ export default {
       if (!this.hasEffarig && !this.hasReality) return "";
       const uniqueGlyphs = [];
       if (this.hasEffarig) uniqueGlyphs.push(
-        `<span style="color: ${GlyphAppearanceHandler.getBorderColor("effarig")};">Effarig</span>`);
+        `<span style="color: ${GlyphAppearanceHandler.getBorderColor("effarig")};">${this.tr("Effarig")}</span>`);
       if (this.hasReality) uniqueGlyphs.push(
-        `<span style="animation: a-reality-glyph-description-cycle 10s infinite;">Reality</span>`);
-      return `You cannot have more than one ${uniqueGlyphs.join(" or ")}
-        Glyph equipped${uniqueGlyphs.length > 1 ? " each." : "."}`;
+        `<span style="animation: a-reality-glyph-description-cycle 10s infinite;">${this.tr("Reality")}</span>`);
+      const names = uniqueGlyphs.join(this.t("real.effects.or", " or "));
+      return uniqueGlyphs.length > 1
+        ? this.t("real.effects.uniqueMany", "You cannot have more than one {0} Glyph equipped each.", names)
+        : this.t("real.effects.uniqueSingle", "You cannot have more than one {0} Glyph equipped.", names);
     },
     noEffects() {
       return !this.effects.length;
@@ -52,8 +54,8 @@ export default {
     },
     pelleGlyphText() {
       return Pelle.isDoomed
-        ? `Glyph Rarity is set to ${formatPercents(strengthToRarity(Pelle.glyphStrength))}
-          and Level is capped at ${formatInt(Pelle.glyphMaxLevel)}`
+        ? this.t("real.effects.pelleRarity", "Glyph Rarity is set to {0} and Level is capped at {1}",
+          formatPercents(strengthToRarity(Pelle.glyphStrength)), formatInt(Pelle.glyphMaxLevel))
         : "";
     },
     showChaosText() {
@@ -96,7 +98,7 @@ export default {
       {{ pelleGlyphText }}
     </div>
     <div class="c-current-glyph-effects__header">
-      Currently active Glyph effects:
+      {{ t("real.effects.header", "Currently active Glyph effects:") }}
     </div>
     <GlyphSetName :glyph-set="glyphSet" />
     <br v-if="isSoftcapActive || hasEffarig || hasReality">
@@ -105,12 +107,12 @@ export default {
       v-if="isSoftcapActive"
       class="l-current-glyph-effects__capped-header"
     >
-      <span class="c-current-glyph-effects__effect--capped">Italic</span> effects have been slightly reduced
-      due to a softcap
+      <span class="c-current-glyph-effects__effect--capped">{{ t("real.effects.italic", "Italic") }}</span>
+      {{ t("real.effects.softcap", " effects have been slightly reduced due to a softcap") }}
     </div>
     <br>
     <div v-if="noEffects">
-      None (equip Glyphs to get their effects)
+      {{ t("real.effects.none", "None (equip Glyphs to get their effects)") }}
     </div>
     <CurrentGlyphEffect
       v-for="effect in effects"
@@ -122,7 +124,7 @@ export default {
       v-if="showChaosText"
       class="pelle-current-glyph-effects"
     >
-      {{ chaosEffect }}
+      {{ tr(chaosEffect) }}
     </div>
   </div>
 </template>

@@ -47,10 +47,14 @@ export default {
     </div>
     <EPMultiplierButton />
     <div>
-      The cost for the {{ formatX(5) }} multiplier jumps at {{ format(costIncreases[0]) }},
-      {{ formatPostBreak(costIncreases[1], 2) }}, and {{ formatPostBreak(costIncreases[2]) }} Eternity Points.
+      {{ t("et.costJumps",
+           "The cost for the {0} multiplier jumps at {1}, {2}, and {3} Eternity Points.",
+           formatX(5), format(costIncreases[0]), formatPostBreak(costIncreases[1], 2),
+           formatPostBreak(costIncreases[2])) }}
       <br>
-      The cost increases super-exponentially after {{ formatPostBreak(costIncreases[3]) }} Eternity Points.
+      {{ t("et.costSuperExponential",
+           "The cost increases super-exponentially after {0} Eternity Points.",
+           formatPostBreak(costIncreases[3])) }}
     </div>
   </div>
 </template>

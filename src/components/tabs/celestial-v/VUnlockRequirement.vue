@@ -50,6 +50,6 @@ export default {
       class="c-v-unlock-bar__progress"
       :style="barProgressStyle"
     />
-    {{ dbEntry.format(resource) }} / {{ dbEntry.format(dbEntry.requirement) }} {{ dbEntry.name }}
+    {{ dbEntry.format(resource) }} / {{ dbEntry.format(dbEntry.requirement) }} {{ tr(dbEntry.name) }}
   </div>
 </template>

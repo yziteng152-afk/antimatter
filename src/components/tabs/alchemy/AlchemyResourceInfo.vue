@@ -63,10 +63,33 @@ export default {
     resourceCap() {
       return formatFloat(this.cap, 1);
     },
+    amountDisplay() {
+      return this.t("cel2.alchemy.amount", "{0}: {1}/{2}",
+        this.capped
+          ? this.t("cel2.alchemy.capped", "Capped")
+          : this.t("cel2.alchemy.current", "Current"),
+        this.resourceAmount, this.resourceCap);
+    },
+    recentChangeText() {
+      return this.t("cel2.alchemy.recentChange", "(Recent change: {0})", this.formattedFlow);
+    },
+    reactionLine() {
+      const state = this.isReactionActive
+        ? this.t("cel2.alchemy.active", "Active")
+        : this.t("cel2.alchemy.inactive", "Inactive");
+      return this.t("cel2.alchemy.reaction", "Reaction: {0} ({1})", state, this.reactionText);
+    },
+    unlockText() {
+      const resource = this.resource;
+      return this.t("cel2.alchemy.unlockRequirement", "Unlock requirement: {0}",
+        this.t("cel2.alchemy.lockLevel", "{0} Level {1}",
+          this.tr(resource.unlockedWith.name), formatInt(resource.unlockedAt)));
+    },
     formattedFlow() {
       const sign = this.flow >= 0 ? "+" : "-";
-      if (Math.abs(this.flow) < 0.01) return "None";
-      const resourceText = `${sign}${format(Math.abs(this.flow), 2, 2)}/sec`;
+      if (Math.abs(this.flow) < 0.01) return this.t("cel2.alchemy.none", "None");
+      const resourceText = this.t("cel2.alchemy.perSecond", "{0}/sec",
+        `${sign}${format(Math.abs(this.flow), 2, 2)}`);
       const color = this.flow > 0 ? "9CCC65" : "CC6666";
       return `<span style="color:#${color}">${resourceText}</span>`;
     },
@@ -96,17 +119,17 @@ export default {
     :class="classObject"
   >
     <span class="c-alchemy-resource-info__title">
-      {{ resource.symbol }} {{ resource.name }} {{ resource.symbol }}
+      {{ resource.symbol }} {{ tr(resource.name) }} {{ resource.symbol }}
     </span>
     <span v-if="isDoomed">
-      Destroyed by Pelle
+      {{ t("cel2.alchemy.destroyedByPelle", "Destroyed by Pelle") }}
     </span>
     <span v-else>
-      {{ capped ? "Capped" : "Current" }}: {{ resourceAmount }}/{{ resourceCap }}
-      (Recent change: <span v-html="formattedFlow" />)
+      {{ amountDisplay }}
+      <span v-html="recentChangeText" />
     </span>
-    <span v-if="isBaseResource">Base Resource</span>
-    <span v-else>Reaction: {{ isReactionActive ? "Active" : "Inactive" }} ({{ reactionText }})</span>
+    <span v-if="isBaseResource">{{ t("cel2.alchemy.baseResource", "Base Resource") }}</span>
+    <span v-else>{{ reactionLine }}</span>
     <span :class="{ 'o-pelle-disabled': isDoomed }">
       <EffectDisplay
         label="Effect"
@@ -118,7 +141,7 @@ export default {
     v-else
     :class="classObject"
   >
-    Unlock requirement: {{ unlockRequirement }}
+    {{ unlockText }}
   </div>
 </template>
 

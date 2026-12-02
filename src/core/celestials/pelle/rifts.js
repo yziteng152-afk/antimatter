@@ -1,4 +1,4 @@
-import { t } from "../../i18n";
+import { t, tr } from "../../i18n";
 import { GameMechanicState } from "../../utils";
 
 class RiftMilestoneState extends GameMechanicState {
@@ -31,7 +31,7 @@ class RiftMilestoneState extends GameMechanicState {
 
   get description() {
     const d = this.config.description;
-    return typeof d === "function" ? d() : d;
+    return typeof d === "function" ? d() : tr(d);
   }
 
   get formattedEffect() {
@@ -59,7 +59,7 @@ class RiftState extends GameMechanicState {
   }
 
   get name() {
-    return this.config.name;
+    return this.config.name.map(name => tr(name));
   }
 
   get reducedTo() {
@@ -109,7 +109,8 @@ class RiftState extends GameMechanicState {
   }
 
   get drainResource() {
-    return this.config.drainResource;
+    const resource = this.config.drainResource;
+    return Array.isArray(resource) ? resource.map(name => tr(name)) : tr(resource);
   }
 
   get effects() {
@@ -133,7 +134,7 @@ class RiftState extends GameMechanicState {
   }
 
   get galaxyGeneratorText() {
-    return this.config.galaxyGeneratorText;
+    return tr(this.config.galaxyGeneratorText);
   }
 
   toggle() {

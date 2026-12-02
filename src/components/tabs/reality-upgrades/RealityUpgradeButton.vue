@@ -98,7 +98,7 @@ export default {
         type="realityUpgrades"
         class="l-hint-text--reality-upgrade c-hint-text--reality-upgrade"
       >
-        {{ config.name }}
+        {{ tr(config.name) }}
       </HintText>
       <span :class="{ 'o-pelle-disabled': isUseless }">
         <DescriptionDisplay :config="config" />
@@ -106,7 +106,7 @@ export default {
           <br>
           <DescriptionDisplay
             :config="requirementConfig"
-            label="Requirement:"
+            :label="t('real.upg.requirementLabel', 'Requirement:')"
             class="c-reality-upgrade-btn__requirement"
           />
         </template>
@@ -123,7 +123,7 @@ export default {
           />
         </template>
         <b v-if="automatorPoints && !isBought">
-          (+{{ formatInt(automatorPoints) }} AP)
+          {{ t("real.upg.automatorPoints", "(+{0} AP)", formatInt(automatorPoints)) }}
         </b>
       </span>
     </button>
@@ -143,7 +143,7 @@ export default {
     <PrimaryToggleButton
       v-if="isRebuyable && isAutoUnlocked"
       v-model="isAutobuyerOn"
-      label="Auto:"
+      :label="t('real.upg.autoLabel', 'Auto:')"
       class="l--spoon-btn-group__little-spoon-reality-btn o-primary-btn--reality-upgrade-toggle"
     />
   </div>

@@ -68,7 +68,7 @@ export const zhModalMisc = {
   "misc.pelle.nerf.raTeresa": "拉提供的特蕾莎等级 {0} 效果被禁用",
   "misc.pelle.nerf.charge": "无限升级无法充能",
   "misc.pelle.nerf.triad": "三重研究与空间定理被禁用",
-  "misc.pelle.nerf.imaginary": "幻想升级被禁用，与暗物质维度及天界解锁相关的除外",
+  "misc.pelle.nerf.imaginary": "想象升级被禁用，与暗物质维度及天界解锁相关的除外",
   "misc.pelle.nerf.continuum": "连续体与奇点奖励被禁用",
 
   // ---------------------------------------------------------------- 奇点里程碑（SingularityMilestonesModal）

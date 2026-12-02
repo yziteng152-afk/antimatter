@@ -70,7 +70,7 @@ export default {
         class="c-collapse-icon-clickable"
         @click="toggleCollapse"
       />
-      Pelle Upgrades
+      {{ t("cel3.upgrades.title", "Pelle Upgrades") }}
     </div>
     <div
       v-if="!isCollapsed"
@@ -89,10 +89,14 @@ export default {
         </div>
         <div class="c-armageddon-resources-container">
           <div>
-            You have <span class="c-remnants-amount">{{ format(remnants, 2) }}</span> Remnants.
+            {{ t("cel3.upgrades.youHave", "You have") }}
+            <span class="c-remnants-amount">{{ format(remnants, 2) }}</span>
+            {{ t("cel3.upgrades.remnantsSuffix", "Remnants.") }}
           </div>
           <div>
-            You have <span class="c-remnants-amount">{{ format(realityShards, 2) }}</span> Reality Shards.
+            {{ t("cel3.upgrades.youHave", "You have") }}
+            <span class="c-remnants-amount">{{ format(realityShards, 2) }}</span>
+            {{ t("cel3.upgrades.shardsSuffix", "Reality Shards.") }}
             <span class="c-remnants-amount">+{{ format(shardRate, 2, 2) }}/s</span>
           </div>
         </div>
@@ -109,7 +113,9 @@ export default {
         class="o-pelle-button"
         @click="toggleBought"
       >
-        {{ showBought ? "Showing bought upgrades" : "Bought upgrades hidden" }}
+        {{ showBought
+          ? t("cel3.upgrades.showingBought", "Showing bought upgrades")
+          : t("cel3.upgrades.boughtHidden", "Bought upgrades hidden") }}
       </button>
       <div
         v-if="allUpgrades.length"
@@ -129,7 +135,7 @@ export default {
         />
       </div>
       <div v-else>
-        No upgrades to show!
+        {{ t("cel3.upgrades.none", "No upgrades to show!") }}
       </div>
     </div>
   </div>

@@ -23,30 +23,36 @@ export default {
   },
   computed: {
     formatMachinesGained() {
-      if (this.machinesGained.gt(0)) return `Machines gained: ${format(this.machinesGained, 2)}`;
-      return "No Machines gained";
+      if (this.machinesGained.gt(0)) {
+        return this.t("hdr.reality.machinesGained", "Machines gained: {0}", format(this.machinesGained, 2));
+      }
+      return this.t("hdr.reality.noMachines", "No Machines gained");
     },
     formatMachineStats() {
       if (!PlayerProgress.realityUnlocked() && this.nextMachineEP.gt("1e8000")) {
-        return `(Capped this Reality!)`;
+        return this.t("hdr.reality.capped", "(Capped this Reality!)");
       }
       if (this.machinesGained.gt(0) && this.machinesGained.lt(100)) {
-        return `(Next at ${format(this.nextMachineEP, 2)} EP)`;
+        return this.t("hdr.reality.nextAt", "(Next at {0} EP)", format(this.nextMachineEP, 2));
       }
       if (this.machinesGained.eq(0) && this.newIMCap === 0) {
-        return `(Projected: ${format(this.projectedRM, 2)} RM)`;
+        return this.t("hdr.reality.projected", "(Projected: {0} RM)", format(this.projectedRM, 2));
       }
       if (this.newIMCap !== 0) {
-        return `(iM Cap: ${formatMachines(0, this.newIMCap)})`;
+        return this.t("hdr.reality.imCap", "(iM Cap: {0})", formatMachines(0, this.newIMCap));
       }
       if (this.machinesGained.lt(Number.MAX_VALUE)) {
-        return `(${format(this.machinesGained.divide(this.realityTime), 2, 2)} RM/min)`;
+        return this.t("hdr.reality.rmPerMin", "({0} RM/min)",
+          format(this.machinesGained.divide(this.realityTime), 2, 2));
       }
       return "";
     },
     formatGlyphLevel() {
-      if (this.glyphLevel >= 10000) return `Glyph level: ${formatInt(this.glyphLevel)}`;
-      return `Glyph level: ${formatInt(this.glyphLevel)} (${this.nextGlyphPercent} to next)`;
+      if (this.glyphLevel >= 10000) {
+        return this.t("hdr.reality.glyphLevel", "Glyph level: {0}", formatInt(this.glyphLevel));
+      }
+      return this.t("hdr.reality.glyphLevelNext", "Glyph level: {0} ({1} to next)",
+        formatInt(this.glyphLevel), this.nextGlyphPercent);
     },
     showShardsRate() {
       return this.currentShardsRate;
@@ -105,13 +111,13 @@ export default {
       this.bestShardRateVal = player.records.thisReality.bestRSminVal * multiplier;
 
       const teresaReward = this.formatScalingMultiplierText(
-        "Glyph Sacrifice",
+        this.t("hdr.reality.glyphSacrifice", "Glyph Sacrifice"),
         Teresa.runRewardMultiplier,
         Math.max(Teresa.runRewardMultiplier, Teresa.rewardMultiplier(Currency.antimatter.value)));
       const teresaThreshold = this.formatThresholdText(
         Teresa.rewardMultiplier(Currency.antimatter.value) > Teresa.runRewardMultiplier,
         player.celestials.teresa.bestRunAM,
-        "antimatter");
+        this.t("hdr.reality.antimatter", "antimatter"));
       this.celestialRunText = [
         [Teresa.isRunning, teresaReward, teresaThreshold]];
     },
@@ -125,7 +131,8 @@ export default {
     },
     formatThresholdText(condition, threshold, resourceName) {
       if (condition) return "";
-      return `(${format(threshold, 2, 2)} ${resourceName} to improve)`;
+      return this.t("hdr.reality.threshold", "({0} {1} to improve)",
+        format(threshold, 2, 2), resourceName);
     },
     // Make the button have a visual animation if Realitying will give a reward
     hasSpecialReward() {
@@ -149,27 +156,33 @@ export default {
       <div class="l-reality-button__contents">
         <template v-if="canReality">
           <div class="c-reality-button__header">
-            Make a new Reality
+            {{ t("hdr.reality.makeNew", "Make a new Reality") }}
           </div>
           <div>{{ formatMachinesGained }} {{ formatMachineStats }}</div>
           <div>{{ formatGlyphLevel }}</div>
         </template>
         <template v-else-if="hasRealityStudy">
-          <div>Get {{ format("1e4000") }} Eternity Points to unlock a new Reality</div>
+          <div>
+            {{ t("hdr.reality.unlockEP", "Get {0} Eternity Points to unlock a new Reality", format("1e4000")) }}
+          </div>
         </template>
         <template v-else>
-          <div>Purchase the study in the Eternity tab to unlock a new Reality</div>
+          <div>
+            {{ t("hdr.reality.purchaseStudy",
+                 "Purchase the study in the Eternity tab to unlock a new Reality") }}
+          </div>
         </template>
         <div
           v-if="canReality"
           class="infotooltiptext"
         >
-          <div>Other resources gained:</div>
+          <div>{{ t("hdr.reality.otherResources", "Other resources gained:") }}</div>
           <div>{{ quantifyInt("Perk Point", ppGained) }}</div>
           <div v-if="shardsGained !== 0">
-            {{ shardsGainedText }} ({{ format(currentShardsRate, 2) }}/min)
+            {{ t("hdr.reality.shardsRate", "{0} ({1}/min)", shardsGainedText, format(currentShardsRate, 2)) }}
             <br>
-            Peak: {{ format(bestShardRate, 2) }}/min at {{ format(bestShardRateVal, 2) }} RS
+            {{ t("hdr.reality.peakShards", "Peak: {0}/min at {1} RS",
+                 format(bestShardRate, 2), format(bestShardRateVal, 2)) }}
           </div>
           <div
             v-for="(celestialInfo, i) in celestialRunText"

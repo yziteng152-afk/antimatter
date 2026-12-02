@@ -195,72 +195,77 @@ const EP_BUTTON_DISPLAY_TYPE = {
   >
     <!-- Cannot Eternity -->
     <template v-if="type === -1">
-      Reach {{ format(eternityGoal, 2, 2) }}
+      {{ t("hdr.eternity.reach", "Reach {0}", format(eternityGoal, 2, 2)) }}
       <br>
-      Infinity Points
+      {{ t("hdr.eternity.infinityPoints", "Infinity Points") }}
     </template>
 
     <!-- First time -->
     <template v-else-if="type === 0">
-      Other times await... I need to become Eternal
+      {{ t("hdr.eternity.otherTimes", "Other times await... I need to become Eternal") }}
     </template>
 
     <!-- Normal -->
     <template v-else-if="type === 1">
-      Eternity for
+      {{ t("hdr.eternity.for", "Eternity for") }}
       <span :style="amountStyle">{{ format(gainedEP, 2) }}</span>
-      <span v-if="showEPRate"> EP</span>
-      <span v-else> Eternity {{ pluralize("Point", gainedEP) }}</span>
+      <span v-if="showEPRate"> {{ t("hdr.eternity.ep", "EP") }}</span>
+      <span v-else> {{ t("hdr.eternity.points", "Eternity {0}", pluralize("Point", gainedEP)) }}</span>
       <br>
       <template v-if="showEPRate">
-        Current: {{ format(currentEPRate, 2, 2) }} EP/min
+        {{ t("hdr.eternity.currentRate", "Current: {0} EP/min", format(currentEPRate, 2, 2)) }}
         <br>
-        Peak: {{ format(peakEPRate, 2, 2) }} EP/min
+        {{ t("hdr.eternity.peakRate", "Peak: {0} EP/min", format(peakEPRate, 2, 2)) }}
         <br>
-        at {{ format(peakEPRateVal, 2, 2) }} EP
+        {{ t("hdr.eternity.atEP", "at {0} EP", format(peakEPRateVal, 2, 2)) }}
       </template>
     </template>
 
     <!-- Challenge -->
     <template v-else-if="type === 2 || (type === 6 && !canEternity)">
-      Other challenges await... I need to become Eternal
+      {{ t("hdr.eternity.otherChallenges", "Other challenges await... I need to become Eternal") }}
     </template>
 
     <!-- Dilation -->
     <template v-else-if="type === 3">
-      Eternity for <span :style="tachyonAmountStyle">{{ format(gainedTachyons, 2, 1) }}</span>
-      {{ pluralize("Tachyon Particle", gainedTachyons) }}
+      {{ t("hdr.eternity.for", "Eternity for") }}
+      <span :style="tachyonAmountStyle">{{ format(gainedTachyons, 2, 1) }}</span>
+      {{ t("hdr.eternity.tachyonUnit", "Tachyon {0}", pluralize("Particle", gainedTachyons)) }}
     </template>
 
     <!-- New content available -->
     <template v-else-if="type === 4 || type === 5">
       <template v-if="type === 4">
-        Eternity for <span :style="amountStyle">{{ format(gainedEP, 2, 2) }}</span> EP
+        {{ t("hdr.eternity.for", "Eternity for") }}
+        <span :style="amountStyle">{{ format(gainedEP, 2, 2) }}</span> EP
       </template>
       <template v-else>
-        Eternity for <span :style="tachyonAmountStyle">{{ format(gainedTachyons, 2, 1) }}</span> TP
+        {{ t("hdr.eternity.for", "Eternity for") }}
+        <span :style="tachyonAmountStyle">{{ format(gainedTachyons, 2, 1) }}</span> TP
       </template>
       <br>
-      You should explore a bit and look at new content before clicking me!
+      {{ t("hdr.eternity.explore",
+           "You should explore a bit and look at new content before clicking me!") }}
     </template>
 
     <!-- Challenge with multiple completions -->
     <template v-else-if="type === 6">
-      Other challenges await...
+      {{ t("hdr.eternity.otherChallengesShort", "Other challenges await...") }}
       <template v-if="fullyCompleted">
         <br>
-        (This challenge is already fully completed)
+        {{ t("hdr.eternity.fullyCompleted", "(This challenge is already fully completed)") }}
       </template>
       <template v-else>
         <br>
-        {{ quantifyInt("completion", gainedCompletions) }} on Eternity
+        {{ t("hdr.eternity.completionsOnEternity", "{0} {1} on Eternity",
+             formatInt(gainedCompletions), pluralize("completion", gainedCompletions)) }}
         <template v-if="failedRestriction">
           <br>
-          {{ failedRestriction }}
+          {{ tr(failedRestriction) }}
         </template>
         <template v-else-if="hasMoreCompletions">
           <br>
-          Next goal at {{ format(nextGoalAt) }} IP
+          {{ t("hdr.eternity.nextGoal", "Next goal at {0} IP", format(nextGoalAt)) }}
         </template>
       </template>
     </template>

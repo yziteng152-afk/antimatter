@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 function rebuyableCost(initialCost, increment, id) {
   return initialCost * Math.pow(increment, player.celestials.teresa.perkShop[id]);
 }
@@ -22,7 +24,8 @@ export const perkShop = {
     id: 0,
     initialCost: 1,
     increment: 2,
-    description: () => `Increase pre-instability Glyph levels by ${formatPercents(0.05)}`,
+    description: () => t("cel1.perk.glyphLevel",
+      "Increase pre-instability Glyph levels by {0}", formatPercents(0.05)),
     effect: bought => Math.pow(1.05, bought),
     formatEffect: value => formatX(value, 2, 2),
     formatCost: value => format(value, 2),
@@ -55,8 +58,9 @@ export const perkShop = {
     id: 3,
     initialCost: 1000,
     increment: 2,
-    description: () => `Infinity Dimension, Time Dimension, Dilation,
-      and Replicanti autobuyers are ${formatX(2)} faster.`,
+    description: () => t("cel1.perk.autoSpeed",
+      `Infinity Dimension, Time Dimension, Dilation,
+      and Replicanti autobuyers are {0} faster.`, formatX(2)),
     effect: bought => Math.pow(2, bought),
     formatEffect: value => formatX(value, 2),
     formatCost: value => format(value, 2),
@@ -65,8 +69,9 @@ export const perkShop = {
   }),
   musicGlyph: rebuyable({
     id: 4,
-    description: () => `Receive a Music Glyph of a random type that is ${formatPercents(0.8)} of your highest level.
-      (Try clicking it!)`,
+    description: () => t("cel1.perk.musicGlyph",
+      `Receive a Music Glyph of a random type that is {0} of your highest level.
+      (Try clicking it!)`, formatPercents(0.8)),
     cost: () => 1,
     formatCost: value => formatInt(value),
     costCap: () => Number.MAX_VALUE,

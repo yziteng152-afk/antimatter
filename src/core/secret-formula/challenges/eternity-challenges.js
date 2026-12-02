@@ -1,7 +1,9 @@
 import { DC } from "../../constants";
 
+import { t } from "../../i18n";
+
 const specialInfinityGlyphDisabledEffectText = () => (PelleRifts.chaos.milestones[1].canBeApplied
-  ? "The Pelle-Specific effect from Infinity Glyphs is also disabled."
+  ? t("ts.ec.pelleGlyphDisabled", "The Pelle-Specific effect from Infinity Glyphs is also disabled.")
   : "");
 
 export const eternityChallenges = [
@@ -39,7 +41,8 @@ export const eternityChallenges = [
     pelleGoal: DC.E925,
     goalIncrease: DC.E75,
     reward: {
-      description: () => `Increase the multiplier for buying ${formatInt(10)} Antimatter Dimensions`,
+      description: () => t("ts.ec.3.reward",
+        "Increase the multiplier for buying {0} Antimatter Dimensions", formatInt(10)),
       effect: completions => completions * 0.72,
       formatEffect: value => `+${format(value, 2, 2)}`
     }
@@ -53,8 +56,8 @@ export const eternityChallenges = [
     restriction: completions => Math.max(16 - 4 * completions, 0),
     checkRestriction: restriction => Currency.infinities.lte(restriction),
     formatRestriction: restriction => (restriction === 0
-      ? "without any Infinities"
-      : `in ${quantifyInt("Infinity", restriction)} or less`),
+      ? t("ts.ec.4.restriction.none", "without any Infinities")
+      : t("ts.ec.4.restriction.infinities", "in {0} or less", quantifyInt("Infinity", restriction))),
     failedRestriction: "(Too many Infinities for more)",
     reward: {
       description: "Infinity Dimension multiplier based on unspent IP",
@@ -65,24 +68,29 @@ export const eternityChallenges = [
   },
   {
     id: 5,
-    description: () => `Antimatter Galaxy cost increase scaling starts immediately (normally at ${formatInt(100)}
-      Galaxies). Dimension Boost costs scaling is massively increased.`,
+    description: () => t("ts.ec.5.desc",
+      "Antimatter Galaxy cost increase scaling starts immediately (normally at {0} Galaxies). " +
+      "Dimension Boost costs scaling is massively increased.", formatInt(100)),
     goal: DC.E750,
     pelleGoal: DC.E1400,
     goalIncrease: DC.E400,
     reward: {
       description: "Distant Galaxy cost scaling starts later",
       effect: completions => completions * 5,
-      formatEffect: value => `${formatInt(value)} AG later`
+      formatEffect: value => t("ts.ec.5.reward.effect", "{0} AG later", formatInt(value))
     }
   },
   {
     id: 6,
     // The asterisk, if present, will get replaced with strings generated from the scramble text
     description: () => {
-      if (Enslaved.isRunning) return "you *. The cost of upgrading your max Replicanti Galaxies is massively reduced.";
-      return "you cannot gain Antimatter Galaxies normally. The cost of upgrading your max Replicanti" +
-              " Galaxies is massively reduced.";
+      if (Enslaved.isRunning) {
+        return t("ts.ec.6.desc.enslaved",
+          "you *. The cost of upgrading your max Replicanti Galaxies is massively reduced.");
+      }
+      return t("ts.ec.6.desc",
+        "you cannot gain Antimatter Galaxies normally. The cost of upgrading your max Replicanti " +
+        "Galaxies is massively reduced.");
     },
     goal: DC.E850,
     pelleGoal: DC.E1500,
@@ -92,7 +100,7 @@ export const eternityChallenges = [
       effect: completions => completions * 0.2,
       formatEffect: value => {
         const total = Math.round(Player.dimensionMultDecrease + Effects.sum(EternityChallenge(6).reward)) - value;
-        return `-${format(value, 2, 1)} (${formatX(total, 2, 1)} total)`;
+        return t("ts.ec.6.reward.effect", "-{0} ({1} total)", format(value, 2, 1), formatX(total, 2, 1));
       }
     },
     scrambleText: ["cannot gain Antimatter Galaxies normally", "c㏰'퐚 gai鸭 Anti꟢at랜erﻪﶓa⁍axie㮾 䂇orma㦂l"],
@@ -109,13 +117,15 @@ export const eternityChallenges = [
     reward: {
       description: "1st Time Dimension produces 8th Infinity Dimensions",
       effect: completions => TimeDimension(1).productionPerSecond.pow(completions * 0.2).minus(1).clampMin(0),
-      formatEffect: value => `${format(value, 2, 1)} per second`
+      formatEffect: value => t("ts.ec.7.reward.effect", "{0} per second", format(value, 2, 1))
     }
   },
   {
     id: 8,
-    description: () => `you can only upgrade Infinity Dimensions ${formatInt(50)} times and Replicanti
-      upgrades ${formatInt(40)} times. Infinity Dimension and Replicanti upgrade autobuyers are disabled.`,
+    description: () => t("ts.ec.8.desc",
+      "you can only upgrade Infinity Dimensions {0} times and Replicanti upgrades {1} times. " +
+      "Infinity Dimension and Replicanti upgrade autobuyers are disabled.",
+      formatInt(50), formatInt(40)),
     goal: DC.E1300,
     pelleGoal: DC.E2800,
     goalIncrease: DC.E900,
@@ -130,8 +140,9 @@ export const eternityChallenges = [
   },
   {
     id: 9,
-    description: () => `you cannot buy Tickspeed upgrades. Infinity Power instead multiplies
-      Time Dimensions with greatly reduced effect. ${specialInfinityGlyphDisabledEffectText()}`,
+    description: () => t("ts.ec.9.desc",
+      "you cannot buy Tickspeed upgrades. Infinity Power instead multiplies Time Dimensions " +
+      "with greatly reduced effect. {0}", specialInfinityGlyphDisabledEffectText()),
     goal: DC.E1750,
     pelleGoal: DC.E2900,
     goalIncrease: DC.E250,
@@ -145,9 +156,12 @@ export const eternityChallenges = [
   {
     id: 10,
     description: () => {
-      let description = `Time Dimensions and Infinity Dimensions are disabled. You gain an immense boost from
-        Infinities to Antimatter Dimensions (Infinities${formatPow(950)}). ${specialInfinityGlyphDisabledEffectText()}`;
-      EternityChallenge(10).applyEffect(v => description += ` Currently: ${formatX(v, 2, 1)}`);
+      let description = t("ts.ec.10.desc",
+        "Time Dimensions and Infinity Dimensions are disabled. You gain an immense boost from Infinities " +
+        "to Antimatter Dimensions (Infinities{0}). {1}",
+        formatPow(950), specialInfinityGlyphDisabledEffectText());
+      EternityChallenge(10).applyEffect(v => description += t("ts.ec.10.desc.currently",
+        " Currently: {0}", formatX(v, 2, 1)));
       return description;
     },
     goal: DC.E3000,
@@ -164,15 +178,17 @@ export const eternityChallenges = [
         // Since TS31 is already accounted for in the effect prop, we need to "undo" it to display the base value here
         const mult = formatX(value, 2, 1);
         return TimeStudy(31).canBeApplied
-          ? `${formatX(value.pow(1 / TimeStudy(31).effectValue), 2, 1)} (After TS31: ${mult})`
+          ? t("ts.ec.10.reward.effect", "{0} (After TS31: {1})",
+            formatX(value.pow(1 / TimeStudy(31).effectValue), 2, 1), mult)
           : mult;
       }
     }
   },
   {
     id: 11,
-    description: () => `all Dimension multipliers and powers are disabled except for the multipliers from
-      Infinity Power and Dimension Boosts (to Antimatter Dimensions). ${specialInfinityGlyphDisabledEffectText()}`,
+    description: () => t("ts.ec.11.desc",
+      "all Dimension multipliers and powers are disabled except for the multipliers from Infinity Power " +
+      "and Dimension Boosts (to Antimatter Dimensions). {0}", specialInfinityGlyphDisabledEffectText()),
     goal: DC.E450,
     pelleGoal: DC.E11200,
     goalIncrease: DC.E200,
@@ -182,28 +198,32 @@ export const eternityChallenges = [
       effect: completions => completions * 0.07,
       formatEffect: value => {
         const total = Math.round(Player.tickSpeedMultDecrease + Effects.sum(EternityChallenge(11).reward)) - value;
-        return `-${format(value, 2, 2)} (${formatX(total, 2, 2)} total)`;
+        return t("ts.ec.11.reward.effect", "-{0} ({1} total)", format(value, 2, 2), formatX(total, 2, 2));
       }
     }
   },
   {
     id: 12,
     description: () => (PlayerProgress.realityUnlocked()
-      ? `the game runs ×${formatInt(1000)} slower; all other game speed effects are disabled. The goal must be reached
-        within a certain amount of time or you will fail the Challenge. ${specialInfinityGlyphDisabledEffectText()}`
-      : `the game runs ×${formatInt(1000)} slower. The goal must be reached
-        within a certain amount of time or you will fail the Challenge.`),
+      ? t("ts.ec.12.desc.reality",
+        "the game runs ×{0} slower; all other game speed effects are disabled. The goal must be reached " +
+        "within a certain amount of time or you will fail the Challenge. {1}",
+        formatInt(1000), specialInfinityGlyphDisabledEffectText())
+      : t("ts.ec.12.desc",
+        "the game runs ×{0} slower. The goal must be reached within a certain amount of time or you will " +
+        "fail the Challenge.", formatInt(1000))),
     goal: DC.E110000,
     pelleGoal: DC.E208000,
     goalIncrease: DC.E12000,
     restriction: completions => Math.max(10 - 2 * completions, 1) / 10,
     checkRestriction: restriction => Time.thisEternity.totalSeconds < restriction,
-    formatRestriction: restriction => `in ${quantify("in-game second", restriction, 0, 1)} or less.`,
+    formatRestriction: restriction => t("ts.ec.12.restriction", "in {0} or less.",
+      quantify("in-game second", restriction, 0, 1)),
     failedRestriction: "(Too slow for more)",
     reward: {
       description: "Infinity Dimension cost multipliers are reduced",
       effect: completions => 1 - completions * 0.008,
-      formatEffect: value => `x${formatPow(value, 3, 3)}`
+      formatEffect: value => t("ts.ec.12.reward.effect", "x{0}", formatPow(value, 3, 3))
     }
   }
 ];

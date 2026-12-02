@@ -80,7 +80,9 @@ export default {
       this.currentDT.copyFrom(Currency.dilatedTime.value);
       this.currentDTGain.copyFrom(getDilationGainPerSecond());
       this.hideEstimate = this.isAffordable || this.isCapped || this.upgrade.isBought || this.isUseless;
-      this.timeEstimate = this.hideEstimate ? null : getDilationTimeEstimate(this.upgrade.cost);
+      this.timeEstimate = this.hideEstimate
+        ? null
+        : this.tr(getDilationTimeEstimate(this.upgrade.cost));
       if (this.isRebuyable) {
         this.isAffordable = upgrade.isAffordable;
         this.isCapped = upgrade.isCapped;
@@ -141,7 +143,7 @@ export default {
     <PrimaryToggleButton
       v-if="isRebuyable && isAutoUnlocked"
       v-model="isAutobuyerOn"
-      label="Auto:"
+      :label="t('et.dilation.auto', 'Auto:')"
       class="l--spoon-btn-group__little-spoon o-primary-btn--dilation-upgrade-toggle"
     />
   </div>

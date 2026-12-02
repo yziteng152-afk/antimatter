@@ -27,7 +27,7 @@ export default {
         : undefined;
     },
     effectStringTemplate() {
-      return this.effectConfig.singleDesc;
+      return this.tr(this.effectConfig.singleDesc);
     },
     primaryEffectText() {
       const value = this.effectConfig.formatSingleEffect(this.value);

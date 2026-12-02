@@ -782,7 +782,7 @@ export default {
       v-if="isNew"
       class="l-corner-icon l-new-glyph"
     >
-      New!
+      {{ t("real.glyph.new", "New!") }}
     </div>
     <div
       v-else-if="isUnequipped"
