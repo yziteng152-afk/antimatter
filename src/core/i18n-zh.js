@@ -24,6 +24,7 @@ import { zhReal } from "./i18n-zh-real";
 import { zhReal2 } from "./i18n-zh-real2";
 import { zhSt2 } from "./i18n-zh-st2";
 import { zhStats } from "./i18n-zh-stats";
+import { zhTdim } from "./i18n-zh-tdim";
 import { zhTs } from "./i18n-zh-ts";
 //
 // Rules for this file:
@@ -849,6 +850,6 @@ for (const [name, entry] of Object.entries(h2pEntries)) {
   if (entry.body !== undefined) h2pFlat[`h2p.${name}.body`] = entry.body;
 }
 
-export const zh = { ...zhCel1, ...zhCel2, ...zhCel3, ...zhEt, ...zhHdr, ...zhReal, ...zhReal2, ...zhSt2, ...zhTs, ...zhInf1, ...zhInf2, ...zhInf3, ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...zhH2p2, ...h2pFlat };
+export const zh = { ...zhCel1, ...zhCel2, ...zhCel3, ...zhEt, ...zhHdr, ...zhReal, ...zhReal2, ...zhSt2, ...zhTs, ...zhTdim, ...zhInf1, ...zhInf2, ...zhInf3, ...base, ...zhStats, ...zhModals, ...zhModals2, ...zhModalPrestige, ...zhModalSave, ...zhModalGlyph, ...zhModalMisc, ...zhAutobuyers, ...zhAutomator, ...zhAchievements2, ...zhNotify, ...zhH2p2, ...h2pFlat };
 
 export const h2pZh = h2pEntries;

@@ -44,7 +44,8 @@ export default {
       return ui.view.shiftDown;
     },
     name() {
-      return `${TimeDimension(this.tier).shortDisplayName} Time Dimension`;
+      return this.t("tdim.name", "{0} Time Dimension",
+        TimeDimension(this.tier).shortDisplayName, this.tier);
     },
     buttonContents() {
       if (this.showTTCost) {
@@ -54,17 +55,21 @@ export default {
     },
     tooltipContents() {
       if (this.showTTCost) return `${this.formattedEPCost}<br>${this.timeEstimate}`;
-      if (this.isCapped) return `Nameless prevents the purchase of more than ${format(1)} Time Dimension`;
-      return `Purchased ${quantifyInt("time", this.bought)}`;
+      if (this.isCapped) {
+        return this.t("tdim.namelessCap", "Nameless prevents the purchase of more than {0} Time Dimension", format(1));
+      }
+      return this.t("tdim.purchased", "Purchased {0}", quantifyInt("time", this.bought));
     },
     showRow() {
       return this.realityUnlocked || this.isUnlocked || this.requirementReached;
     },
     formattedTTCost() {
-      return `Unlock: ${format(this.ttCost)} TT`;
+      return this.t("tdim.unlockCost", "Unlock: {0} TT", format(this.ttCost));
     },
     formattedEPCost() {
-      return this.isCapped ? "Capped" : `${this.showCostTitle ? "Cost: " : ""}${format(this.cost, 2)} EP`;
+      return this.isCapped
+        ? this.t("dim.capped", "Capped")
+        : `${this.showCostTitle ? this.t("dim.cost", "Cost: ") : ""}${format(this.cost, 2)} EP`;
     },
     hasLongText() {
       return this.buttonContents.length > 20;
@@ -75,7 +80,9 @@ export default {
     timeEstimate() {
       if (!this.showTTCost || this.ttGen.eq(0)) return "";
       const time = Decimal.sub(this.ttCost, this.currTT).dividedBy(this.ttGen);
-      return time.gt(0) ? `Enough TT in ${TimeSpan.fromSeconds(time.toNumber()).toStringShort()}` : "";
+      return time.gt(0)
+        ? this.t("tdim.enoughTT", "Enough TT in {0}", TimeSpan.fromSeconds(time.toNumber()).toStringShort())
+        : "";
     }
   },
   watch: {
@@ -151,7 +158,7 @@ export default {
         v-if="areAutobuyersUnlocked"
         v-model="isAutobuyerOn"
         class="o-primary-btn--buy-td-auto"
-        label="Auto:"
+        :label="t('infdim.auto', 'Auto:')"
       />
       <PrimaryButton
         v-else
@@ -159,7 +166,7 @@ export default {
         class="o-primary-btn--buy-td-auto"
         @click="buyMaxTimeDimension"
       >
-        Buy Max
+        {{ t("infdim.buyMax", "Buy Max") }}
       </PrimaryButton>
     </div>
   </div>
