@@ -31,14 +31,15 @@ export default {
         return this.challenge.config;
       }
       return {
-        description: `Infinity ${formatInt(this.challenge.config.lockedAt)} times to unlock.`
+        description: this.t("nc.lockedAt", "Infinity {0} times to unlock.",
+          formatInt(this.challenge.config.lockedAt))
       };
     },
     name() {
       return `C${this.challenge.id}`;
     },
     overrideLabel() {
-      return this.isBroken ? "Broken" : "";
+      return this.isBroken ? this.t("challenge.broken", "Broken") : "";
     },
   },
   methods: {
