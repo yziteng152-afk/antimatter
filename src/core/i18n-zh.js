@@ -607,6 +607,12 @@ const base = {
   "header.currentlyIn": "你当前处于{0}。",
   "header.retryChallenge": "重试挑战",
   "header.exitChallenge": "退出挑战",
+  // ---------------------------------------------------------------- big crunch screen / infinite formatting
+  "notation.infinite": "无限",
+  "notation.negativeInfinite": "-无限",
+  "crunch.collapsed": "世界因反物质过剩而坍缩。",
+  "crunch.collapsedAlt": "世界因反物质过剩而坍缩。",
+  "crunch.button": "大坍缩",
   // ---------------------------------------------------------------- normal challenges
   "nc.desc.2": "购买反物质维度或加速升级会使所有反物质维度的产量停止。产量会在 {0} 分钟内逐渐恢复正常。",
   "nc.desc.5": "加速升级的购买倍率改为从 {0} 开始，而非 {1}。",

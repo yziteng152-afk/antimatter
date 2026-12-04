@@ -8,9 +8,16 @@ function isEND() {
   return player.celestials.pelle.doomed && Math.random() < threshold;
 }
 
+function localizeSpecialFormat(text) {
+  if (!isChinese()) return text;
+  if (text === "Infinite") return t("notation.infinite", "Infinite");
+  if (text === "-Infinite") return t("notation.negativeInfinite", "-Infinite");
+  return text;
+}
+
 window.format = function format(value, places = 0, placesUnder1000 = 0) {
   if (isEND()) return "END";
-  return Notations.current.format(value, places, placesUnder1000, 3);
+  return localizeSpecialFormat(Notations.current.format(value, places, placesUnder1000, 3));
 };
 
 window.formatInt = function formatInt(value) {
